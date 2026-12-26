@@ -43,7 +43,7 @@
   const ART = { w: 1536, h: 1024, sky: 352, moonX: 860, moonY: 108 };
   const FLIGHT = 3.1; // seconds Lumen takes to bring the letter in
 
-  let dialog, world, canvas, ctx, sky, envelope, frame, stage, letterId, automatic;
+  let dialog, busy = false, wentFull = false, world, canvas, ctx, sky, envelope, frame, stage, letterId, automatic;
   let clock = 0, lastStamp = 0, landedAt = Infinity, openedAt = Infinity;
   let view = {}, fireflies = [], sparks = [], petals = [], trail = [];
 
@@ -108,8 +108,14 @@
     dialog.querySelector('.letter-done').addEventListener('click', () => dialog.close());
     envelope.addEventListener('click', openEnvelope);
     dialog.addEventListener('click', () => { if (stage === 'gather') { clock = Math.max(clock, landingTime()); land(); } });
+    // Browsers allow full screen only just after a click or key press. If the opening was too late for that, the first tap does it.
+    dialog.addEventListener('click', event => {
+      if (stage !== 'read' && !event.target.closest('.letter-close')) fillScreen();
+    }, true);
     dialog.addEventListener('close', () => {
       cancelAnimationFrame(frame);
+      if (wentFull && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      wentFull = false;
       document.body.classList.remove('letter-open');
       addReopenButtons();
     });
@@ -120,9 +126,19 @@
   const lanternsGone = () => 1.9 + LETTERS[letterId].nodes.length * .62 + 1.1;
   const landingTime = () => lanternsGone() + FLIGHT;
 
+  // Nothing but the letter: no tabs, no address bar. The letter still fills the window if the browser says no.
+  function fillScreen() {
+    const root = document.documentElement;
+    if (wentFull || document.fullscreenElement || !root.requestFullscreen) return Promise.resolve();
+    return root.requestFullscreen({ navigationUI: 'hide' }).then(() => { wentFull = true; }, () => {});
+  }
+
   async function show(id, options = {}) {
     if (!dialog) build();
-    if (dialog.open) return;
+    if (dialog.open || busy) return;
+    busy = true;
+    await Promise.race([fillScreen(), new Promise(done => setTimeout(done, 700))]);
+    busy = false;
     letterId = id;
     automatic = Boolean(options.automatic);
     const letter = LETTERS[id];
@@ -482,16 +498,22 @@
     });
   }
 
-  // Delivery: wait for any open quiz, walkthrough or check-in to close first.
-  let deliveryTimer;
+  // Delivery: about five seconds after the last tick, so its own celebration finishes first.
+  // The fade-in fills the rest. Browsers forget the click after five seconds, and full screen needs it.
+  const AFTER_TICK = 4300;
+  let deliveryTimer, notBefore = 0;
+  const nextLetter = () => Object.keys(LETTERS).map(Number).find(id => isUnlocked(id) && !wasSeen(id));
   function deliver(delay) {
     clearTimeout(deliveryTimer);
     deliveryTimer = setTimeout(() => {
       addReopenButtons();
-      if (document.querySelector('dialog[open]')) return;
-      const next = Object.keys(LETTERS).map(Number).find(id => isUnlocked(id) && !wasSeen(id));
-      if (next) show(next, { automatic: true });
-    }, delay);
+      const next = nextLetter();
+      if (!next) return;
+      // The finished check makes way. A walkthrough or the buddy's check-in is left alone until she closes it.
+      const check = document.querySelector('.learn-dialog[open]');
+      if (check && !check.querySelector('#learnSuccess').hidden) check.close();
+      if (!document.querySelector('dialog[open]')) show(next, { automatic: true });
+    }, Math.max(delay, notBefore - Date.now()));
   }
   function addReopenButtons() {
     Object.keys(LETTERS).map(Number).forEach(id => {
@@ -506,7 +528,9 @@
     });
   }
   document.addEventListener('change', event => {
-    if (event.target.matches('.problem-row input[type="checkbox"]')) deliver(500);
+    if (!event.target.matches('.problem-row input[type="checkbox"]')) return;
+    notBefore = nextLetter() ? Date.now() + AFTER_TICK : 0;
+    deliver(500);
   });
   document.addEventListener('close', event => {
     if (event.target !== dialog) deliver(500);

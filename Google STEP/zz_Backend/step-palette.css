@@ -33,11 +33,13 @@
   --accent-text: var(--accent);
   --selection-bg: var(--accent);
   --selection-fg: var(--on-accent);
-  --p1: var(--accent); --p1-on: var(--on-accent);
+  /* One hue per sprint phase, kept far apart so the day tiles are easy to tell apart. */
+  --p1: light-dark(#2B67C9, #6DB5FF); --p1-on: light-dark(#FFFFFF, #10233D);
   --p2: var(--mint); --p2-on: #14293A;
-  --p3: light-dark(#B19AF4, #C8B5FF); --p3-on: #1C2040;
+  --p3: light-dark(#A84BA8, #F08BDD); --p3-on: light-dark(#FFFFFF, #35122F);
   --p4: var(--ember); --p4-on: var(--on-ember);
-  --p5: var(--coral); --p5-on: #241729;
+  --p5: light-dark(#F27059, #FF7E66); --p5-on: #241729;
+  --late: light-dark(#B3261E, #FFA08F); --on-late: light-dark(#FFFFFF, #3A0F0A); /* pending days */
   --shadow: 0 8px 28px -10px light-dark(#22345C33, #030816B3);
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;

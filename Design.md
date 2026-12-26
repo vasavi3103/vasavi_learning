@@ -9,7 +9,7 @@ Use this system for learning guides made for Vasavi. Learner projects keep their
 - Keep the sunrise and moonlight landscapes, gold action button, simple geometric headings, handwritten personal touches and illustrated milestones. Give prose one quiet reading column.
 - Use this language on the roadmap, sprint tracker, STL guide and mentor guide. Each page keeps its own controls and content. Reserve the full journey illustration for the roadmap.
 - **Colors:** Dinesh chose **Sage** for light mode and **Graphite** for dark mode. There is no color picker, only the sun/moon button.
-- **Where the look lives:** in `Google STEP/zz_Backend/`. `step-palette.css` holds the colors for all four pages. `step-roadmap.css` and `step-roadmap.js` belong to the roadmap. `step-pages.css` styles the tracker, STL guide and teaching guide. The landscapes are `step-sunrise.webp` and `step-moonlight.webp`, with their prompts in `step-artwork.md`.
+- **Where the look lives:** in `Google STEP/zz_Backend/`. `step-palette.css` holds the colors for all four pages. `step-roadmap.css` and `step-roadmap.js` belong to the roadmap. All four pages load `step-scene.js`, which makes the landscape move using data files built by `scripts/build_step_scene.py`, and `step-motion.css`/`step-motion.js`, which animate the drawings beside headings. Give a drawing’s moving parts an `a-*` class group. Pending days use `--late` with stripes and a number, never colour alone. `step-pages.css` styles the tracker, STL guide and teaching guide. The landscapes are `step-sunrise.webp` and `step-moonlight.webp`, with their prompts in `step-artwork.md`.
 
 ## Required shared assets for new HTML pages
 
@@ -162,7 +162,7 @@ Every HTML guide, lesson or reference page uses a **single reading column**: one
 - Draw inline SVG symbols in a 96 × 96 viewBox. Use slightly uneven paths, round caps and joins, a navy outline about 3 units wide and two or three flat fills. A thin ivory sticker edge keeps the outline visible at night. Reuse symbols with local `<use>` references so a double-clicked HTML file works offline.
 - Keep drawings beside section headings, away from the text. A single looping trail can connect related steps. On phones, stack the links vertically and move the trail with them.
 - Use a marker underline, paper tape or pen strokes sparingly. Keep body text on a plain surface. Leave interactive icons such as the theme switch and disclosure arrows simple.
-- The roadmap’s inline `.sketchbook` contains symbols for a laptop, backpack, books, letter, campus, summit, alarm clock, compass, magnifier, coffee and video. The `sticker-edge` filter keeps them visible on dark paper. Keep IDs unique per document. The chapter drawings are 92px on desktop and 55–60px on phones. Keep the phone heading below the drawing.
+- The roadmap’s inline `.sketchbook` contains symbols for a laptop, backpack, books, letter, campus, summit, alarm clock, compass, magnifier, coffee and video. The tracker has its own set, one per topic: indexed boxes (arrays), name beads (strings), a coupled train (linked lists), pancakes (stacks) and a microphone (mock interview). The `sticker-edge` filter keeps them visible on dark paper. Keep IDs unique per document. The chapter drawings are 92px on desktop and 55–60px on phones. Keep the phone heading below the drawing.
 - Mark purely decorative SVGs `aria-hidden="true"` and `focusable="false"`. Keep their pointer events off and their parent link or button keyboard accessible.
 
 ## Component patterns

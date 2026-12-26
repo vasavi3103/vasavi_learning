@@ -26,19 +26,48 @@ body.learning-open { overflow: hidden; }
 .learn-option:has(input:checked) { border-color: var(--accent); background: var(--lav); color: var(--on-lav); }
 .learn-option input { accent-color: var(--accent); margin: .25em 0 0; width: 18px; height: 18px; flex-shrink: 0; }
 .learn-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--ember-soft); color: var(--ink); }
-.learn-success { text-align: center; padding: 12px 0; }
+/* A finished check: the patch lands on the landscape, its sun rises and the tick is stitched on. */
+.learn-success { text-align: center; }
 .learn-success .learn-actions { justify-content: center; }
-.learn-medal { margin: 0 auto 18px; width: 80px; height: 80px; display: grid; place-items: center; border-radius: 24px; background: var(--lav); color: var(--on-lav); font-size: 2rem; font-weight: 700; position: relative; }
-.learn-medal::after { content: ""; position: absolute; bottom: -7px; width: 50px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #4285f4 25%, #ea4335 25% 50%, #fbbc05 50% 75%, #34a853 75%); }
+.learn-summit {
+  display: grid; place-items: center; height: 200px; margin: -26px -26px 22px;
+  background: linear-gradient(transparent 62%, var(--surface)), var(--scene) 70% 22% / cover, var(--hero-bg);
+}
+.learn-medal { width: 150px; height: 150px; overflow: visible; filter: drop-shadow(0 8px 12px #0007); animation: medal-land .8s cubic-bezier(.25,1.5,.5,1) both; }
+.learn-medal * { transform-box: view-box; transform-origin: 60px 60px; }
+.learn-medal path, .learn-medal circle { stroke-linejoin: round; stroke-linecap: round; }
+.medal-cloth { fill: #FFF6DD; stroke: #182744; stroke-width: 3; }
+.medal-stitch { fill: none; stroke: #F27059; stroke-width: 2.4; stroke-dasharray: 6 5; animation: medal-turn 3s ease-out both; }
+.medal-sky { fill: light-dark(#FFD9A0, #2B3A78); }
+.medal-sun { fill: light-dark(#FF9E5A, #FFE9A8); animation: medal-rise 1.3s .3s cubic-bezier(.2,.8,.3,1) both; }
+.medal-far { fill: #8EA2EA; stroke: #182744; stroke-width: 2.4; }
+.medal-snow { fill: #FFFEF4; stroke: #182744; stroke-width: 2; }
+.medal-near { fill: #2F9A80; stroke: #182744; stroke-width: 2.4; }
+.medal-rim { fill: none; stroke: #182744; stroke-width: 3; }
+.medal-tick, .medal-tick-edge { fill: none; stroke: #FFFDF4; stroke-width: 9; stroke-dasharray: 1; animation: medal-tick .5s .85s ease-out both; }
+.medal-tick-edge { stroke: #182744; stroke-width: 15; }
+@keyframes medal-land { from { opacity: 0; transform: translateY(-60px) scale(1.7) rotate(-28deg); } }
+@keyframes medal-turn { from { transform: rotate(-120deg); } }
+@keyframes medal-rise { from { transform: translateY(46px); } }
+@keyframes medal-tick { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+.learn-day { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 7px 16px; border-radius: 30px; background: var(--lav); color: var(--on-lav); font-size: .95rem; }
+.learn-day span { display: flex; gap: 6px; }
+.learn-day i { width: 13px; height: 13px; border: 2px solid var(--accent); border-radius: 50%; }
+.learn-day .is-done { background: var(--accent); }
+.learn-day .is-new { background: var(--ember); border-color: var(--ember); animation: dot-pop .6s 1.3s cubic-bezier(.3,1.9,.5,1) both; }
+@keyframes dot-pop { from { transform: scale(0); } }
 .learn-explanation { max-width: 60ch; margin-inline: auto !important; }
 .learn-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; border-radius: 0 0 22px 22px; }
-.learn-particle { position: absolute; top: 22%; left: 50%; width: 13px; height: 13px; color: var(--particle-color); background: var(--particle-color); border-radius: 3px; animation: learn-burst 1.8s ease-out both; }
-.learn-particle.is-g { width: 23px; height: 23px; padding: 3px; border-radius: 50%; background: white; }
-.learn-particle.is-g img { display: block; width: 100%; height: 100%; }
-.learn-particle.is-code { background: transparent; width: auto; height: auto; font: 700 17px var(--font-mono); }
-.learn-particle.is-chrome { width: 21px; height: 21px; border-radius: 50%; background: conic-gradient(#ea4335 0 120deg, #34a853 120deg 240deg, #fbbc05 240deg); }
-.learn-particle.is-chrome::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #4285f4; border: 1px solid white; }
-@keyframes learn-burst { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: 1; } 65% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--spin)); opacity: 0; } }
+.learn-particle { position: absolute; top: -20px; left: var(--x); width: var(--size); height: var(--size); background: var(--particle-color); animation: learn-drift 2.3s ease-in both; }
+.learn-particle.is-leaf { border-radius: 0 80% 0 80%; }
+.learn-particle.is-petal { height: calc(var(--size) * .65); border-radius: 50%; }
+.learn-particle.is-snow { width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 0 1px #18274433; }
+.learn-particle.is-star { clip-path: polygon(50% 0,63% 35%,100% 38%,70% 61%,81% 98%,50% 76%,19% 98%,30% 61%,0 38%,37% 35%); }
+@keyframes learn-drift {
+  0% { transform: none; opacity: 0; } 10%, 70% { opacity: 1; }
+  50% { transform: translate(calc(var(--dx) * -.3), calc(var(--dy) * .45)) rotate(calc(var(--spin) * .5)); }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--spin)); opacity: 0; }
+}
 .walk-summary { background: var(--lav); color: var(--on-lav); padding: 16px 18px; border-radius: 14px; margin-bottom: 20px; }
 .walk-summary p { margin: 0; }
 .walk-complexity { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -76,6 +105,8 @@ body.learning-open { overflow: hidden; }
 @media (max-width: 540px) {
   .learn-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); border-radius: 16px; }
   .learn-head, .learn-body { padding: 18px 16px; }
+  .learn-summit { height: 170px; margin: -18px -16px 18px; }
+  .learn-medal { width: 128px; height: 128px; }
   .learn-head { gap: 8px; }
   .learn-option { padding: 12px; }
   .walk-stage { padding: 12px; }
@@ -88,5 +119,6 @@ body.learning-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .learn-particle { display: none; }
+  .learn-medal, .learn-medal *, .learn-day i { animation: none !important; }
   .walk-cell { animation: none; transition: none; }
 }

@@ -361,7 +361,10 @@ main { padding-block: 28px 48px; min-width: 0; }
 <link rel="stylesheet" href="zz_Backend/sprint-letters.css">
 <script defer src="zz_Backend/sprint-letters.js"></script>
 <link rel="stylesheet" href="zz_Backend/step-pages.css">
+<link rel="stylesheet" href="zz_Backend/step-motion.css">
 <link rel="stylesheet" href="zz_Backend/step-palette.css">
+<script defer src="zz_Backend/step-scene.js"></script>
+<script defer src="zz_Backend/step-motion.js"></script>
 </head>
 <body class="edition tracker">
 
@@ -373,59 +376,117 @@ main { padding-block: 28px 48px; min-width: 0; }
       <feComposite in2="edge" operator="in"/>
       <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <symbol id="sk-laptop" viewBox="0 0 96 96">
+    <symbol id="sk-arrays" viewBox="0 0 96 96">
       <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
-        <path fill="#A7B9FF" d="M19 62 15 25q-.6-6 6-7l48-4q5 0 5 5l4 39z"/>
-        <path fill="#FEFDF4" d="m22 25 45-4 3 32-45 4z"/>
-        <path fill="#819AF4" d="m19 62 59-4 10 10q0 6-4 7L21 81q-6 0-8-5l-2-5z"/>
-        <path fill="#C2D4FF" d="m19 62 59-4 10 10-77 5z"/>
-        <path d="m44 70 1-4 13-1 2 4m-39 7 7-.5M36 33l-7 7 9 5m14-15 10 6-8 7m-8-14-3 18"/>
-        <path fill="#FFCC58" d="m77 5 3 9 9 2-8 4-1 10-5-8-9-2 8-5z"/>
-        <path d="m8 37-5-3m6-4-3-7m72 57 4 4m-11-3 1 6"/>
+        <g class="a-box">
+          <path fill="#C2D4FF" d="m7 36 8-11 25-2-6 12z"/>
+          <path fill="#A7B9FF" d="m7 36 27-1 1 28-27 1z"/>
+          <path d="M17 44q8-4 8 1 0 4-5 4 6 0 5 5-2 4-9 1"/>
+        </g>
+        <g class="a-box" style="--i:1">
+          <path fill="#FFE09A" d="m34 35 6-12 24-1-3 12z"/>
+          <path fill="#FFCA58" d="m34 35 27-1v28l-26 1z"/>
+          <path d="M43 43l10-1-6 15"/>
+        </g>
+        <g class="a-box" style="--i:2">
+          <path fill="#B5EBDC" d="m61 34 3-12 25 1-2 11z"/>
+          <path fill="#86D7C0" d="m61 34 26 0 1 27-27 1z"/>
+          <path d="M73 44l4-3v15"/>
+        </g>
+        <g class="a-point">
+          <path fill="#FF785F" d="m48 68 10 11-6 0 0 10-8 0 0-10-6 0z"/>
+        </g>
+        <g class="a-spark">
+          <path d="m25 13-3-6m25 7V7m22 7 4-6"/>
+        </g>
       </g>
     </symbol>
-    <symbol id="sk-bag" viewBox="0 0 96 96">
+    <symbol id="sk-strings" viewBox="0 0 96 96">
       <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
-        <path fill="none" d="M35 21Q32 5 44 6q11-2 11 12" stroke-width="6"/>
-        <path fill="#86D7C0" d="M19 50q-10-3-10 4l-1 15q1 7 14 6m52-28q12-3 12 3l1 18q0 6-12 6"/>
-        <path fill="#FC835F" d="M16 71q-2-20 4-39 5-17 27-17 23 0 27 16 4 16 4 41 1 11-12 12-22 2-41-1-9 0-9-12Z"/>
-        <path fill="#FFCA57" d="M20 34q10-8 28-8 17 0 26 7l-3 12q-23 8-48 0z"/>
-        <path fill="#FDF6D5" d="m40 34 9-5 8 6-9 6z"/>
-        <path fill="#FFB06C" d="M28 76q-2-20 3-21 17-4 33-1 5 2 4 19-18 4-40 3Z"/>
-        <path d="m29 62 38-2m-8 1 1 6m-40-27-3 19m22 20 15 1M10 22 5 16m12-1-3-7m65 7 5-6m-3 13 9-3"/>
+        <path d="M7 13q3 34 41 36 38-2 41-36M7 13q-5-6 1-8 6 1-1 8Zm82 0q-5-7 1-8 6 1-1 8Z"/>
+        <g class="a-swing">
+          <path d="M48 58v10"/>
+          <path fill="#FF7D72" d="M48 90Q30 79 36 70q7-5 12 3 5-8 12-3 6 9-12 20Z"/>
+        </g>
+        <g class="a-bead" style="--i:0">
+          <path fill="#86D7C0" d="M22.6 33.4q.6 9.6-9.6 10.4-9.8-.4-9.8-9.8.4-9.8 9.8-10 9 .2 9.6 9.4Z"/>
+          <path d="M9 29.5l4 9 4-9"/>
+        </g>
+        <g class="a-bead" style="--i:1">
+          <path fill="#FFCA58" d="M39.1 44.4q.6 9.6-9.6 10.4-9.8-.4-9.8-9.8.4-9.8 9.8-10 9 .2 9.6 9.4Z"/>
+          <path d="M25.5 49.5l4-9 4 9M27 46.6h5"/>
+        </g>
+        <g class="a-bead" style="--i:2">
+          <path fill="#A7B9FF" d="M57.6 48.4q.6 9.6-9.6 10.4-9.8-.4-9.8-9.8.4-9.8 9.8-10 9 .2 9.6 9.4Z"/>
+          <path d="M51 45.4q-6-3-6.5.6 0 2.6 3.4 3.2 3.6.6 3.3 3-1 3.4-6.6 1"/>
+        </g>
+        <g class="a-bead" style="--i:3">
+          <path fill="#FFCA58" d="M76.1 44.4q.6 9.6-9.6 10.4-9.8-.4-9.8-9.8.4-9.8 9.8-10 9 .2 9.6 9.4Z"/>
+          <path d="M62.5 49.5l4-9 4 9M64 46.6h5"/>
+        </g>
+        <g class="a-bead" style="--i:4">
+          <path fill="#86D7C0" d="M92.6 33.4q.6 9.6-9.6 10.4-9.8-.4-9.8-9.8.4-9.8 9.8-10 9 .2 9.6 9.4Z"/>
+          <path d="M79 29.5l4 9 4-9"/>
+        </g>
       </g>
     </symbol>
-    <symbol id="sk-books" viewBox="0 0 96 96">
+    <symbol id="sk-links" viewBox="0 0 96 96">
       <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
-        <path fill="#9CAFFF" d="M12 60q-5 17 5 19l50 6 18-10-1-13-51-5z"/>
-        <path fill="#FFFEF3" d="m16 65 49 6 19-9-1 10-16 9-51-6z"/>
-        <path fill="#71CDBB" d="m13 47 52-5 18 3q8 10-2 17l-54 6-15-11z"/>
-        <path fill="#FFFDF3" d="m13 47 15 6 51-6q-3 5 0 11l-51 6-15-7z"/>
-        <path fill="#FFCA59" d="M14 31q-5 12 3 17l49 5 16-12-1-11-49-4z"/>
-        <path fill="#FFFCEF" d="m18 35 47 5 16-10-1 10-15 10-47-6z"/>
-        <path fill="#FFCA59" d="m14 31 16-9 51 7-16 11z"/>
-        <path fill="#FF785F" d="m35 40 9 1-1 16-4-5-6 4z"/>
-        <path d="m65 41 1 8M30 55l-1 7m28 13-21-2M45 13l1-7m8 10 5-7M33 16l-5-6"/>
+        <path d="M4 80q44-3 88 0"/>
+        <g class="a-train">
+          <path d="M38 60h13" stroke-width="5"/>
+          <path fill="#A7B9FF" d="m7 41 31-1 1 26-31 1z"/>
+          <path fill="#FFFDF4" d="m14 47 17-1v13l-17 1z"/>
+          <path fill="#86D7C0" d="m66 44 21 1q4 9 1 21l-37 1V44z"/>
+          <path fill="#FF785F" d="m50 28 19-1 1 39-19 1z"/>
+          <path fill="#FFCA58" d="m46 28 1-6 25-1 1 6z"/>
+          <path fill="#FFFDF4" d="m55 34 9-1v11l-9 1z"/>
+          <path fill="#FFCA58" d="m77 44-1-12 9-1v13z"/>
+          <path d="m18 53 9-1m-3-3 4 3-4 4"/>
+          <g fill="#FFCC60"><circle cx="16" cy="71" r="6.5"/><circle cx="31" cy="71" r="6.5"/><circle cx="59" cy="70" r="7.5"/><circle cx="80" cy="71" r="6.5"/></g>
+        </g>
+        <g class="a-smoke">
+          <path fill="#FFFDF4" d="M79 23q-7-4-1-8 0-8 8-5 8 0 5 7-2 7-12 6Z"/>
+        </g>
       </g>
     </symbol>
-    <symbol id="sk-summit" viewBox="0 0 96 96">
+    <symbol id="sk-stack" viewBox="0 0 96 96">
       <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
-        <path fill="#A4B7F8" d="M6 78q6-9 24-37l12 12L57 29l32 49z"/>
-        <path fill="#6EC9BB" d="M8 79q13-17 22-38l19 29 13-13 26 21z"/>
-        <path fill="#FFFEF4" d="m19 61 11-20 10 16-7-2-4 6-5-5zM42 53l15-24 16 26-10-3-4 6-6-11-6 9z"/>
-        <path fill="#FF785D" d="M57 30 55 6q11-4 22 6L56 20"/>
-        <path d="m34 64 5 7m29-10 6 10M10 85l29-1m29 0 12-1m-40-56-9-4m16-3-3-9"/>
-        <path fill="#FFCB58" d="m12 31 2-8 4 7 7 1-6 4-2 7-4-6-7-1z"/>
+        <path fill="#A7B9FF" d="M7 77q41-9 82 0-4 11-41 11T7 77Z"/>
+        <path fill="#FFB455" d="M16 69q0-8 9-8l47 0q9 1 9 8 0 9-9 9l-47 1q-9-1-9-10Z"/>
+        <path fill="#FFCA58" d="M14 54q0-8 9-8l49-1q9 1 9 9 0 8-9 8l-48 1q-10-1-10-9Z"/>
+        <g class="a-pop">
+          <path fill="#FFB455" d="M17 39q1-9 10-9l42-1q9 1 9 9 0 9-9 9l-43 1q-9-1-9-9Z"/>
+          <path fill="#FF785F" d="M21 34q27-9 53 0-1 5-5 5-3 0-3 9-1 5-5 4-4 0-3-9 0-4-5-3l-17 0q-3 1-3 7-1 4-4 3-4-1-3-8 0-3-6-8Z"/>
+          <path fill="#FFF1A8" d="m38 28 11-5 12 4-10 6z"/>
+        </g>
+        <g class="a-up">
+          <path d="M49 16V4m-6 6 6-6 6 6"/>
+        </g>
+        <g class="a-spark">
+          <path d="M22 20l-4-6m57 6 5-6"/>
+        </g>
       </g>
     </symbol>
-    <symbol id="sk-compass" viewBox="0 0 96 96">
+    <symbol id="sk-review" viewBox="0 0 96 96">
       <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
-        <path fill="#FFCB58" d="M36 21C28-3 57 0 55 20l-7 2q4-15-5-10-3 1 1 10z"/>
-        <path fill="#FFCC60" d="M81 50q4 30-28 36C6 93-5 22 44 19q32-4 37 31Z"/>
-        <path fill="#FCFCF2" d="M74 49c4 33-43 40-50 10-8-38 44-46 50-10Z"/>
-        <path fill="#FB7A65" d="m63 34-9 23-12-9z"/>
-        <path fill="#83B3F9" d="M42 48 31 70l23-13z"/>
-        <path d="m47 30 1 4m0 35v3m-20-19h4m32-2h5m7-34 5-8m0 15 9-2"/>
+        <path fill="#FFFDF4" d="M50 9q19-5 35 0 6 3 5 15 0 12-7 13l-13 1-10 9 0-9q-12 0-13-6-2-19 3-23Z"/>
+        <g class="a-draw">
+          <path stroke="#2E9C82" stroke-width="5" d="m58 23 8 7 13-15"/>
+        </g>
+        <g class="a-mic">
+          <path fill="#A7B9FF" d="m24 51 16-1-2 31q-6 4-11 0z"/>
+          <path fill="#FFCA58" d="m19 45 26-2-1 10-23 1z"/>
+          <path fill="#FF785F" d="M13 32q0-17 17-18 18 0 19 17-1 15-17 16-17 0-19-15Z"/>
+          <path d="M15 27q15 5 32-1M15 37q17 4 32-1M26 15q-5 15 1 31m10-31q5 15-1 31"/>
+          <path d="m32 61 0 6" stroke-width="5"/>
+        </g>
+        <g class="a-star" style="--at:70px 72px">
+          <path fill="#FFCA58" d="m70 55 5 10 11 1-8 8 2 11-10-5-10 6 2-12-8-7 11-2z"/>
+        </g>
+        <g class="a-spark">
+          <path d="m9 57-5 4m4 10-5 1"/>
+        </g>
       </g>
     </symbol>
   </svg>
@@ -475,7 +536,7 @@ main { padding-block: 28px 48px; min-width: 0; }
     <ul class="rail-list">
       <li class="rail-item"><a href="#phase1" id="nav-p1"><span><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14m6-14v14"/></svg> Arrays</span> <span class="rail-badge" id="badge-p1">0/24</span></a></li>
       <li class="rail-item"><a href="#phase2" id="nav-p2"><span><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 18 4-12 4 12M4.5 14h5M15 7h6m-6 5h6m-6 5h6"/></svg> Strings</span> <span class="rail-badge" id="badge-p2">0/15</span></a></li>
-      <li class="rail-item"><a href="#phase3" id="nav-p3"><span><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 13 4-4m-6 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0"/></svg> Linked Lists</span> <span class="rail-badge" id="badge-p3">0/18</span></a></li>
+      <li class="rail-item"><a href="#phase3" id="nav-p3"><span><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Linked Lists</span> <span class="rail-badge" id="badge-p3">0/18</span></a></li>
       <li class="rail-item"><a href="#phase4" id="nav-p4"><span><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4m-18 5 9 4 9-4"/></svg> Stacks & Queues</span> <span class="rail-badge" id="badge-p4">0/18</span></a></li>
       <li class="rail-item"><a href="#phase5" id="nav-p5"><span><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-2 9 5.5-3 5.5 3-2-9m-5-4 1 1 2-2"/></svg> Review</span> <span class="rail-badge" id="badge-p5">0/5</span></a></li>
     </ul>
@@ -545,7 +606,7 @@ main { padding-block: 28px 48px; min-width: 0; }
 
     <!-- ═══════════════════ PHASE 1: ARRAYS ═══════════════════ -->
     <section class="sec" id="phase1">
-      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-laptop"/></svg>
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-arrays"/></svg>
       <p class="kicker">Day 1 to Day 7 · 26 Problems</p>
       <h2><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14m6-14v14"/></svg> Phase 1: Arrays Mastery</h2>
       <p>Arrays form the backbone of memory and indexing. Master two-pointer moves, prefix sums, and in-place transformations.</p>
@@ -803,7 +864,7 @@ main { padding-block: 28px 48px; min-width: 0; }
 
     <!-- ═══════════════════ PHASE 2: STRINGS ═══════════════════ -->
     <section class="sec" id="phase2">
-      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-books"/></svg>
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-strings"/></svg>
       <p class="kicker">Day 8 to Day 12 · 15 Problems</p>
       <h2><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 18 4-12 4 12M4.5 14h5M15 7h6m-6 5h6m-6 5h6"/></svg> Phase 2: Strings Mastery</h2>
       <p>Strings are simply arrays of characters with ASCII values. Master tokenization, frequency tables of size 26, and center-expansion palindromes.</p>
@@ -971,9 +1032,9 @@ main { padding-block: 28px 48px; min-width: 0; }
 
     <!-- ═══════════════════ PHASE 3: LINKED LISTS ═══════════════════ -->
     <section class="sec" id="phase3">
-      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-compass"/></svg>
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-links"/></svg>
       <p class="kicker">Day 13 to Day 18 · 22 Problems</p>
-      <h2><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 13 4-4m-6 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0"/></svg> Phase 3: Linked Lists</h2>
+      <h2><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Phase 3: Linked Lists</h2>
       <p>Transition from contiguous arrays to dynamic pointer chains in heap memory. Draw every node and pointer on paper first!</p>
 
       <!-- Day 13 -->
@@ -1193,7 +1254,7 @@ main { padding-block: 28px 48px; min-width: 0; }
 
     <!-- ═══════════════════ PHASE 4: STACKS & QUEUES ═══════════════════ -->
     <section class="sec" id="phase4">
-      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-bag"/></svg>
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-stack"/></svg>
       <p class="kicker">Day 19 to Day 23 · 18 Problems</p>
       <h2><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4m-18 5 9 4 9-4"/></svg> Phase 4: Stacks & Queues</h2>
       <p>LIFO (Last-In-First-Out) and FIFO (First-In-First-Out) power expression parsers, browser history, and the famous Monotonic Stack pattern.</p>
@@ -1373,7 +1434,7 @@ main { padding-block: 28px 48px; min-width: 0; }
 
     <!-- ═══════════════════ PHASE 5: GRAND REVIEW ═══════════════════ -->
     <section class="sec" id="phase5">
-      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-summit"/></svg>
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-review"/></svg>
       <p class="kicker">Day 24 · 5 Milestones</p>
       <h2><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-2 9 5.5-3 5.5 3-2-9m-5-4 1 1 2-2"/></svg> Phase 5: Grand Review & Mock Simulation</h2>
       <p>You have laid a foundation that few freshmen in the country possess. Consolidate your confidence, simulate a live interview, and celebrate your victory!</p>

@@ -1,0 +1,88 @@
+/* Motion shared by all four STEP pages: the living hero, the opening, and the hand-drawn pictures.
+   step-scene.js draws the landscape. step-motion.js plays each drawing only while it is on screen. */
+.hero { position: relative; isolation: isolate; }
+.hero::before, .scene { content: ""; position: absolute; z-index: -1; inset: 0; }
+.scene { opacity: 0; transition: opacity .9s; overflow: hidden; }
+.scene.is-live { opacity: 1; }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene::after { content: ""; position: absolute; inset: 0; background: var(--veil); }
+
+/* The opening: words rise and the underline is drawn. */
+.hero-in > *, .tracker .hero-in > div > * { animation: hero-rise .8s cubic-bezier(.2,.75,.3,1) both; }
+.hero-in > div { animation: none; }
+.hero-in :nth-child(2) { animation-delay: .1s; }
+.hero-in :nth-child(3) { animation-delay: .24s; }
+.hero-in :nth-child(4) { animation-delay: .36s; }
+@keyframes hero-rise { from { opacity: 0; translate: 0 22px; } }
+.edition .hero h1 span::after { transform-origin: 0 50%; animation: hero-line .8s .75s ease-in-out backwards; }
+@keyframes hero-line { from { scale: 0 1; } }
+
+/* Drawings beside the headings. They pop in, then their own parts move. Positions use the 96 x 96 drawing. */
+.chapter-art { overflow: visible; }
+.chapter-art.is-waiting { opacity: 0; }
+.chapter-art.has-popped { animation: art-pop .7s cubic-bezier(.3,1.6,.5,1); }
+@keyframes art-pop { from { opacity: 0; scale: .4; rotate: -25deg; } }
+[class^="a-"] { animation: 4s ease-in-out infinite var(--play, paused); transform-box: view-box; }
+.chapter-art, .is-playing { --play: running; }
+.chapter-art.is-waiting, .has-popped:not(.is-playing) { --play: paused; }
+
+.a-spark { animation-name: a-spark; animation-duration: 1.8s; }
+.a-star { animation-name: a-star; transform-origin: var(--at); }
+.a-beat { animation-name: a-beat; animation-duration: 1.7s; transform-origin: var(--at); }
+.a-hop { animation-name: a-hop; animation-duration: 2.8s; transform-origin: 48px 86px; }
+.a-code { animation-name: a-code; }
+.a-lift { animation-name: a-lift; --up: -9px; }
+.a-low { --up: -4px; }
+.a-letter { animation-name: a-letter; }
+.a-glow { animation-name: a-glow; }
+.a-flag { animation-name: a-flag; animation-duration: 1.6s; transform-origin: 56px 18px; }
+.a-ring { animation-name: a-ring; animation-duration: 3.4s; transform-origin: 46px 82px; }
+.a-hand { animation-name: a-turn; animation-duration: 9s; animation-timing-function: linear; transform-origin: 47px 51px; }
+.a-needle { animation-name: a-needle; animation-duration: 5s; transform-origin: 48px 53px; }
+.a-look { animation-name: a-look; animation-duration: 5s; }
+.a-steam { animation-name: a-steam; animation-duration: 2.6s; }
+.a-nod { animation-name: a-nod; transform-origin: 48px 14px; }
+.a-circle { animation-name: a-circle; stroke-dasharray: 60; }
+.a-seek { animation-name: a-seek; animation-duration: 5s; }
+.a-box { animation-name: a-box; animation-duration: 4.5s; animation-delay: calc(var(--i, 0) * 1.5s); }
+.a-point { animation-name: a-point; animation-duration: 4.5s; }
+.a-bead { animation-name: a-bead; animation-duration: 3s; animation-delay: calc(var(--i) * .16s); }
+.a-swing { animation-name: a-swing; animation-duration: 2.4s; transform-origin: 48px 57px; }
+.a-train { animation-name: a-train; animation-duration: .9s; }
+.a-smoke { animation-name: a-smoke; animation-duration: 2.4s; animation-timing-function: ease-out; transform-origin: 82px 28px; }
+.a-pop { animation-name: a-pop; animation-duration: 3.6s; }
+.a-up { animation-name: a-up; animation-duration: 3.6s; }
+.a-mic { animation-name: a-mic; animation-duration: 3.2s; transform-origin: 32px 82px; }
+.a-draw { animation-name: a-draw; stroke-dasharray: 32; }
+
+@keyframes a-spark { 0%, 100% { opacity: 1; } 50% { opacity: .1; } }
+@keyframes a-star { 0%, 55%, 100% { transform: none; } 75% { transform: rotate(72deg) scale(1.22); } 95% { transform: rotate(144deg); } }
+@keyframes a-beat { 0%, 45%, 100% { transform: none; } 15% { transform: scale(1.18); } 28% { transform: scale(.98); } 36% { transform: scale(1.1); } }
+@keyframes a-hop { 0%, 45%, 100% { transform: none; } 8% { transform: scale(1.05,.93); } 22% { transform: translateY(-8px) scale(.98,1.03) rotate(-3deg); } 34% { transform: scale(1.05,.95); } }
+@keyframes a-code { 0%, 100% { opacity: 1; transform: none; } 45% { opacity: 1; } 50%, 58% { opacity: 0; } 63%, 70% { opacity: 1; } 74%, 80% { opacity: 0; } 85% { opacity: 1; } }
+@keyframes a-lift { 0%, 40%, 100% { transform: none; } 60%, 72% { transform: translateY(var(--up)) rotate(-1deg); } }
+@keyframes a-letter { 0%, 25%, 100% { transform: none; } 45%, 75% { transform: translate(-1px,-9px); } }
+@keyframes a-glow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes a-flag { 0%, 100% { transform: none; } 35% { transform: skewY(6deg) scaleX(.92); } 70% { transform: skewY(-5deg) scaleX(1.05); } }
+@keyframes a-ring { 0%, 36%, 100% { transform: none; } 4%, 12%, 20%, 28% { transform: rotate(-6deg); } 8%, 16%, 24%, 32% { transform: rotate(6deg); } }
+@keyframes a-turn { to { transform: rotate(360deg); } }
+@keyframes a-needle { 0%, 100% { transform: rotate(-14deg); } 22% { transform: rotate(38deg); } 40% { transform: rotate(-26deg); } 55% { transform: rotate(12deg); } 70%, 85% { transform: rotate(-4deg); } }
+@keyframes a-look { 0%, 100% { transform: none; } 25% { transform: translate(6px,3px) rotate(3deg); } 50% { transform: translate(8px,-3px); } 75% { transform: translate(1px,-4px) rotate(-3deg); } }
+@keyframes a-steam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-7px); } }
+@keyframes a-nod { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(3deg); } 80% { transform: rotate(-2.5deg); } 90% { transform: rotate(1deg); } }
+@keyframes a-circle { 0%, 12% { stroke-dashoffset: 60; } 38%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes a-seek { 0% { transform: translate(-18px,1px); } 85%, 95% { transform: translate(27px,-1.5px); } 100% { transform: translate(-18px,1px); } }
+@keyframes a-box { 0%, 28%, 100% { transform: none; } 10%, 18% { transform: translateY(-4px); } }
+@keyframes a-point { 0%, 27%, 100% { transform: translate(-28px,1px); } 33%, 60% { transform: none; } 66%, 93% { transform: translate(27px,-1px); } }
+@keyframes a-bead { 0%, 40%, 100% { transform: none; } 14% { transform: translateY(-6px); } 27% { transform: translateY(1.5px); } }
+@keyframes a-swing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes a-train { 0%, 100% { transform: none; } 30% { transform: translate(1.4px,-1.6px); } 60% { transform: translate(-.8px,0); } 80% { transform: translate(.6px,-.8px); } }
+@keyframes a-smoke { 0% { opacity: 0; transform: translateY(7px) scale(.35); } 35% { opacity: 1; } 100% { opacity: 0; transform: translate(-13px,-7px) scale(1.25); } }
+@keyframes a-pop { 0%, 40%, 100% { transform: none; } 55%, 66% { transform: translateY(-9px) rotate(-3deg); } 80% { transform: translateY(1.5px); } }
+@keyframes a-up { 0%, 40%, 100% { transform: none; } 55%, 66% { transform: translateY(-4px); } }
+@keyframes a-mic { 0%, 45%, 100% { transform: none; } 10%, 28% { transform: rotate(-7deg); } 19%, 37% { transform: rotate(6deg); } }
+@keyframes a-draw { 0%, 10% { stroke-dashoffset: 32; } 30%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *, .hero *::after, .chapter-art, [class^="a-"] { animation: none !important; }
+}
