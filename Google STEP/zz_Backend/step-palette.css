@@ -1,0 +1,55 @@
+/* Colors for the Google STEP pages: Sage in light mode, Graphite in dark mode. */
+/* The shared guide UI sets color-scheme from the saved choice or the system.
+   Keep this stylesheet after guide-ui.css so both modes use the same roles. */
+:root[data-guide-ui], :root[data-guide-ui][data-theme] {
+  --bg: light-dark(#E7F2E9, #1B1B1E);
+  --surface: light-dark(#F9FDF8, #27272B);
+  --border: light-dark(#C4DACA, #44444A);
+  --ink: light-dark(#19362E, #FAF9F5);
+  --ink-2: light-dark(#315449, #E0DEDE);
+  --muted: light-dark(#47695E, #BDBBC1);
+  --accent: light-dark(#11644F, #B9C9FF);
+  --on-accent: light-dark(#FFFFFF, #182441);
+  --lav: light-dark(#D4EBE0, #39384A);
+  --on-lav: light-dark(#133F34, #F1EDFF);
+  --surface-2: color-mix(in srgb, var(--surface) 50%, var(--bg));
+  --syn-key: #C8B5FF;
+  --syn-str: #FFD26C;
+  --syn-num: #7FDEC7;
+  --syn-attr: #A8BFFF;
+  --syn-dim: #ABBDD7;
+  --ember: light-dark(#FFCB58, #FFD26C);
+  --ember-soft: light-dark(#FFF0CA, #45351E);
+  --on-ember: #252030;
+  --coral: light-dark(#F27059, #FF937B);
+  --mint: light-dark(#63C7AE, #7FDEC7);
+  --hero-bg: light-dark(#004542, #002631);
+  --hero-fg: light-dark(#FFFEF8, #F7FAFF);
+  --hero-fg-2: light-dark(#E1F3F2, #DCE8FB);
+  --hero-chip: light-dark(#115754, #133747);
+  --hero-line: light-dark(#578884, #486777);
+  --code-bg: light-dark(#16243C, #0B1425);
+  --code-fg: #F5F7FF;
+  --accent-text: var(--accent);
+  --selection-bg: var(--accent);
+  --selection-fg: var(--on-accent);
+  --p1: var(--accent); --p1-on: var(--on-accent);
+  --p2: var(--mint); --p2-on: #14293A;
+  --p3: light-dark(#B19AF4, #C8B5FF); --p3-on: #1C2040;
+  --p4: var(--ember); --p4-on: var(--on-ember);
+  --p5: var(--coral); --p5-on: #241729;
+  --shadow: 0 8px 28px -10px light-dark(#22345C33, #030816B3);
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("../../assets/letters/caveat.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+[data-guide-ui] .hero ::selection { color: var(--on-ember); background: var(--ember); }
+[data-guide-ui] :focus-visible { outline-color: var(--accent); }
+[data-guide-ui] .hero :focus-visible, [data-guide-ui] .finale :focus-visible { outline-color: var(--hero-fg); }

@@ -14,13 +14,66 @@
   <script defer src="sprint-learning-data.js"></script>
   <script defer src="teaching-guide-data.js"></script>
   <script defer src="teaching-guide.js"></script>
+<link rel="stylesheet" href="step-pages.css">
+<link rel="stylesheet" href="step-palette.css">
 </head>
-<body>
+<body class="edition mentor">
   <a class="skip-link" href="#main">Skip to teaching guide</a>
+  <svg class="sketchbook" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="sticker-edge" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.7" result="edge"/>
+      <feFlood flood-color="#FFFDF6"/>
+      <feComposite in2="edge" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <symbol id="sk-laptop" viewBox="0 0 96 96">
+      <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path fill="#A7B9FF" d="M19 62 15 25q-.6-6 6-7l48-4q5 0 5 5l4 39z"/>
+        <path fill="#FEFDF4" d="m22 25 45-4 3 32-45 4z"/>
+        <path fill="#819AF4" d="m19 62 59-4 10 10q0 6-4 7L21 81q-6 0-8-5l-2-5z"/>
+        <path fill="#C2D4FF" d="m19 62 59-4 10 10-77 5z"/>
+        <path d="m44 70 1-4 13-1 2 4m-39 7 7-.5M36 33l-7 7 9 5m14-15 10 6-8 7m-8-14-3 18"/>
+        <path fill="#FFCC58" d="m77 5 3 9 9 2-8 4-1 10-5-8-9-2 8-5z"/>
+        <path d="m8 37-5-3m6-4-3-7m72 57 4 4m-11-3 1 6"/>
+      </g>
+    </symbol>
+    <symbol id="sk-alarm" viewBox="0 0 96 96">
+      <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path fill="#FFCA58" d="M12 36q-11-7-1-19 10-11 20-2zm53-21q9-12 21 0 9 12-2 20z"/>
+        <path d="M37 16h18m-9 1v7M27 72l-5 11m46-10 6 9" stroke-width="5"/>
+        <path fill="#FE8466" d="M79 49q1 30-28 32C8 84 4 24 45 21q30-2 34 28Z"/>
+        <path fill="#FFFEF1" d="M71 50c0 30-45 32-46 2-2-31 45-32 46-2Z"/>
+        <path d="M47 37v14l11 6M29 51h3m32-1h3m-20 17v3M14 10l-4-6m10 1-1-4m61 6 4-5"/>
+      </g>
+    </symbol>
+    <symbol id="sk-compass" viewBox="0 0 96 96">
+      <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path fill="#FFCB58" d="M36 21C28-3 57 0 55 20l-7 2q4-15-5-10-3 1 1 10z"/>
+        <path fill="#FFCC60" d="M81 50q4 30-28 36C6 93-5 22 44 19q32-4 37 31Z"/>
+        <path fill="#FCFCF2" d="M74 49c4 33-43 40-50 10-8-38 44-46 50-10Z"/>
+        <path fill="#FB7A65" d="m63 34-9 23-12-9z"/>
+        <path fill="#83B3F9" d="M42 48 31 70l23-13z"/>
+        <path d="m47 30 1 4m0 35v3m-20-19h4m32-2h5m7-34 5-8m0 15 9-2"/>
+      </g>
+    </symbol>
+    <symbol id="sk-calendar" viewBox="0 0 96 96">
+      <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path fill="#FFFDF4" d="M13 21 79 17q5 27 6 61l-70 4z"/>
+        <path fill="#FC8167" d="M13 21q16-2 66-4l3 19-68 4z"/>
+        <path d="m29 11 1 16m32-18 1 15" stroke-width="5"/>
+        <path d="m26 50 4-1m11 0 5-1m10-1h3m10-1 3-1M27 61l4-1m12 0h3m10-2h4m9-1h4M28 71h4m11-1h4m10-1h4" stroke-width="4"/>
+        <path stroke="#E65542" d="M47 52q-15-2-14 9 2 11 16 6 10-5 0-15" />
+      </g>
+    </symbol>
+  </svg>
+  <nav class="edition-nav" aria-label="Google STEP">
+    <a href="../README.html" aria-label="STEP roadmap"><img src="../../assets/google-g.png" width="28" height="28" alt="">STEP <span>Roadmap</span></a>
+    <button id="themeBtn" hidden></button>
+  </nav>
   <header class="hero">
     <div class="hero-in">
       <p class="eyebrow">Google STEP · Winter DSA sprint</p>
-      <h1>Dinesh’s Teaching Guide</h1>
+      <h1>Dinesh’s<br><span>Teaching Guide</span></h1>
       <p class="lede">Review Vasavi’s paper attempts, teach tomorrow’s mechanics with one small example, and turn any solution she saw into a cold re-solve.</p>
       <nav class="hero-links" aria-label="Guide sections">
         <a class="button back" href="../sprint_tracker.html">← Back to Sprint Tracker</a>
@@ -37,10 +90,11 @@
       <input id="search" type="search" placeholder="Day 5, Kadane, deque">
       <p id="search-status" class="muted" role="status"></p>
       <button type="button" id="presentation" aria-pressed="false">Spoiler-safe mode</button>
-      <nav id="day-nav" aria-label="Sprint days"></nav>
+      <details class="days-menu"><summary>Browse 24 days</summary><nav id="day-nav" aria-label="Sprint days"></nav></details>
     </aside>
     <main id="main" tabindex="-1">
       <section id="playbook" aria-labelledby="playbook-title">
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-compass"/></svg>
         <h2 id="playbook-title">Mentor session playbook</h2>
         <p>Vasavi’s 3–4 hour solo block runs from brute force → optimize → dry run → pseudocode → C++. Use your 1.5–2 hours together to repair the reasoning and prepare her for the next solo block.</p>
         <div class="playbook-grid">
@@ -63,6 +117,7 @@
         <p class="callout"><strong>Solo struggle cap.</strong> After 25–30 minutes without a new idea on paper, take a one-line hint or park the problem for the mentor session. Bring the last state or question she could reach.</p>
       </section>
       <section id="toolkit" aria-labelledby="toolkit-title">
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-laptop"/></svg>
         <h2 id="toolkit-title">Just-in-time C++ and STL</h2>
         <h3>Tier 1 · Right after references</h3>
         <div class="tool-grid">
@@ -96,6 +151,7 @@
         <div id="stl-cards" class="tool-grid" data-interactive hidden></div>
       </section>
       <section id="cold-queue" aria-labelledby="queue-title" data-interactive hidden>
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-alarm"/></svg>
         <h2 id="queue-title">3-day cold re-solve queue</h2>
         <p>Flag a problem on the day she sees a solution. Give it back three calendar days later and clear it after a successful blank-paper re-solve. The two Day 4 subarray problems are pre-seeded as examples from the first visit.</p>
         <p id="storage-status" role="status" hidden>Browser storage is unavailable. Changes last for this visit.</p>
@@ -103,6 +159,7 @@
         <ul id="queue-list"></ul>
       </section>
       <section id="daily" aria-labelledby="daily-title">
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-calendar"/></svg>
         <h2 id="daily-title">Day-by-day teaching cards</h2>
         <p>Start with the five-minute skim. Open one problem’s notes when you need them. C++ references use C++20 and <code>std</code> names without qualification. For local experiments add <code>#include &lt;bits/stdc++.h&gt;</code> and <code>using namespace std;</code>.</p>
         <noscript><p>Enable JavaScript to load the daily cards, or open the <a href="../sprint_tracker.html">Sprint Tracker</a> for the day list.</p></noscript>

@@ -14,27 +14,83 @@
   <link rel="stylesheet" href="../assets/selection.css">
   <link rel="stylesheet" href="../assets/guide-ui.css">
   <script src="zz_Backend/stl-essentials.js" defer></script>
+<link rel="stylesheet" href="zz_Backend/step-pages.css">
+<link rel="stylesheet" href="zz_Backend/step-palette.css">
 </head>
-<body>
+<body class="edition stl">
+  <svg class="sketchbook" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="sticker-edge" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.7" result="edge"/>
+      <feFlood flood-color="#FFFDF6"/>
+      <feComposite in2="edge" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <symbol id="sk-bag" viewBox="0 0 96 96">
+      <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path fill="none" d="M35 21Q32 5 44 6q11-2 11 12" stroke-width="6"/>
+        <path fill="#86D7C0" d="M19 50q-10-3-10 4l-1 15q1 7 14 6m52-28q12-3 12 3l1 18q0 6-12 6"/>
+        <path fill="#FC835F" d="M16 71q-2-20 4-39 5-17 27-17 23 0 27 16 4 16 4 41 1 11-12 12-22 2-41-1-9 0-9-12Z"/>
+        <path fill="#FFCA57" d="M20 34q10-8 28-8 17 0 26 7l-3 12q-23 8-48 0z"/>
+        <path fill="#FDF6D5" d="m40 34 9-5 8 6-9 6z"/>
+        <path fill="#FFB06C" d="M28 76q-2-20 3-21 17-4 33-1 5 2 4 19-18 4-40 3Z"/>
+        <path d="m29 62 38-2m-8 1 1 6m-40-27-3 19m22 20 15 1M10 22 5 16m12-1-3-7m65 7 5-6m-3 13 9-3"/>
+      </g>
+    </symbol>
+    <symbol id="sk-books" viewBox="0 0 96 96">
+      <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path fill="#9CAFFF" d="M12 60q-5 17 5 19l50 6 18-10-1-13-51-5z"/>
+        <path fill="#FFFEF3" d="m16 65 49 6 19-9-1 10-16 9-51-6z"/>
+        <path fill="#71CDBB" d="m13 47 52-5 18 3q8 10-2 17l-54 6-15-11z"/>
+        <path fill="#FFFDF3" d="m13 47 15 6 51-6q-3 5 0 11l-51 6-15-7z"/>
+        <path fill="#FFCA59" d="M14 31q-5 12 3 17l49 5 16-12-1-11-49-4z"/>
+        <path fill="#FFFCEF" d="m18 35 47 5 16-10-1 10-15 10-47-6z"/>
+        <path fill="#FFCA59" d="m14 31 16-9 51 7-16 11z"/>
+        <path fill="#FF785F" d="m35 40 9 1-1 16-4-5-6 4z"/>
+        <path d="m65 41 1 8M30 55l-1 7m28 13-21-2M45 13l1-7m8 10 5-7M33 16l-5-6"/>
+      </g>
+    </symbol>
+    <symbol id="sk-summit" viewBox="0 0 96 96">
+      <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path fill="#A4B7F8" d="M6 78q6-9 24-37l12 12L57 29l32 49z"/>
+        <path fill="#6EC9BB" d="M8 79q13-17 22-38l19 29 13-13 26 21z"/>
+        <path fill="#FFFEF4" d="m19 61 11-20 10 16-7-2-4 6-5-5zM42 53l15-24 16 26-10-3-4 6-6-11-6 9z"/>
+        <path fill="#FF785D" d="M57 30 55 6q11-4 22 6L56 20"/>
+        <path d="m34 64 5 7m29-10 6 10M10 85l29-1m29 0 12-1m-40-56-9-4m16-3-3-9"/>
+        <path fill="#FFCB58" d="m12 31 2-8 4 7 7 1-6 4-2 7-4-6-7-1z"/>
+      </g>
+    </symbol>
+    <symbol id="sk-search" viewBox="0 0 96 96">
+      <g stroke="#182744" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path fill="#B8B1F9" d="M23 15C55-7 87 35 59 59 28 83-9 37 23 15Z"/>
+        <path fill="#DFFAF4" d="M26 23C54 4 73 38 53 53 29 72 3 40 26 23Z"/>
+        <path fill="#FFCB58" d="m53 62 10-10 21 23q3 10-8 11z"/>
+        <path d="m59 67 9-9M24 34q3-8 11-9m9 21 9-8-8-7m-9 4-6 5 6 5M72 18l5-8m-2 16 12-3"/>
+      </g>
+    </symbol>
+  </svg>
+  <nav class="edition-nav" aria-label="Google STEP">
+    <a href="README.html" aria-label="STEP roadmap"><img src="../assets/google-g.png" width="28" height="28" alt="">STEP <span>Roadmap</span></a>
+    <button id="themeBtn" hidden></button>
+  </nav>
   <header class="hero">
     <div class="hero-in">
       <p class="eyebrow">Vasavi’s Google STEP prep</p>
-      <h1>STL essentials</h1>
+      <h1>STL <span>essentials</span></h1>
       <p class="intro">The C++ Standard Template Library, one picture at a time. Each section shows what a container or algorithm does, what it costs, and the slip people usually make with it.</p>
       <nav class="hero-nav" aria-label="Start here">
         <a class="button primary" href="#basics">Start with the basics</a>
         <a class="button" href="#part2">Jump to algorithms</a>
         <a class="button" href="sprint_tracker.html">Sprint tracker</a>
-        <a class="button" href="README.html#resources">STEP roadmap</a>
       </nav>
-      <ul class="hero-chips" aria-label="What is inside">
+
+    </div>
+  </header>
+  <ul class="hero-chips" aria-label="What is inside">
         <li><b>3</b> parts</li>
         <li><b>25</b> short sections</li>
         <li><b>26</b> interactive pictures</li>
         <li>Every example compiled and run</li>
       </ul>
-    </div>
-  </header>
 
   <div class="topbar">
     <div class="topbar-in">
@@ -135,6 +191,7 @@
 
     <!-- ================= PART 0 ================= -->
     <div class="part" id="basics">
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-books"/></svg>
       <p class="part-num">Part 0</p>
       <h2>Basics</h2>
       <p>Three ideas that every later section leans on: counting work, bundling values, and pointing at positions.</p>
@@ -313,6 +370,7 @@ int main() {
 
     <!-- ================= PART 1 ================= -->
     <div class="part" id="part1">
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-bag"/></svg>
       <p class="part-num">Part 1</p>
       <h2>Containers</h2>
       <p>Containers hold your data. Each one is good at some operations and slow at others, so picking one is really picking which operations you need to be fast.</p>
@@ -914,6 +972,7 @@ cout &lt;&lt; m.size();</code></pre>
 
     <!-- ================= PART 2 ================= -->
     <div class="part" id="part2">
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-search"/></svg>
       <p class="part-num">Part 2</p>
       <h2>Algorithms</h2>
       <p>Algorithms live in <code>&lt;algorithm&gt;</code> and <code>&lt;numeric&gt;</code>. They don’t know which container they are working on: they just walk a range <code>[first, last)</code>.</p>
@@ -1531,6 +1590,7 @@ int main() {
 
     <!-- ================= WRAP-UP ================= -->
     <div class="part" id="wrap">
+      <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-summit"/></svg>
       <p class="part-num">Wrap-up</p>
       <h2>Keep these handy</h2>
     </div>
