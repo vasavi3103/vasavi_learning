@@ -351,7 +351,10 @@ body { overflow-wrap: anywhere; }
 @keyframes hero-nudge { 0%, 72%, 100% { translate: 0; } 82% { translate: 6px; } 91% { translate: 1px; } }
 [data-guide-ui] .hero-in {
   display: flex; align-items: flex-start; flex-direction: column; justify-content: center;
-  min-height: clamp(465px, 38vw, 650px); padding-block: 54px 92px;
+  /* The top bar, hero and progress card fill the first screen together. --below is the card's visible part.
+     The cap stops the wide painting from zooming in too far. */
+  --below: 104px;
+  min-height: clamp(465px, 100svh - var(--section-nav-height, 72px) - var(--below), min(820px, 62vw)); padding-block: 54px 92px;
 }
 [data-guide-ui] .hero .eyebrow {
   color: var(--hero-fg-2); transform: rotate(-2.5deg); transform-origin: left center;

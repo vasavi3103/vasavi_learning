@@ -1,7 +1,8 @@
 /* Motion shared by all four STEP pages: the living hero, the opening, and the hand-drawn pictures.
    step-scene.js draws the landscape. step-motion.js plays each drawing only while it is on screen. */
 .hero { position: relative; isolation: isolate; }
-.hero::before, .scene { content: ""; position: absolute; z-index: -1; inset: 0; }
+/* :where() keeps this weak, so each page can move the painting below the text on phones. */
+:where(.hero)::before, :where(.scene) { content: ""; position: absolute; z-index: -1; inset: 0; }
 .scene { opacity: 0; transition: opacity .9s; overflow: hidden; }
 .scene.is-live { opacity: 1; }
 .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
