@@ -1,0 +1,23 @@
+/* The ski trails. Loaded after lantern-list.css, lodge.css, snowman.css and lift.css, which hold the shared cards, boards and skier. */
+.piste-edge, .piste { fill: none; stroke-linecap: round; } .piste-edge { stroke: var(--pen); stroke-width: 15; } .piste { stroke: #F7FBFF; stroke-width: 9; }
+.faint { opacity: .35; }
+.cabinwall { fill: #FFF1CC; } .cabinwall, .cabinroof { stroke-width: 2.8; } .cap { fill: #FFFFFF; stroke: var(--pen); stroke-width: 2.2; stroke-linejoin: round; }
+.cabin { transform-box: fill-box; transform-origin: 50% 100%; } .hut .word { font-size: 18px; }
+.hut { cursor: default; } #stage:is([data-mode="level"], [data-mode="valid"]) .hut { cursor: grab; } .hut.is-held { cursor: grabbing; pointer-events: none; }
+.hut.is-now .cabinwall { fill: #FFCB58; } .hut.is-lit .cabinwall { fill: #8FE3C4; }
+.pin { fill: #FFCB58; stroke-width: 2.4; }
+.nothing { fill: #1D355466; stroke: #FFFDF6; stroke-width: 2.6; stroke-dasharray: 6 6; } .free .out { font-size: 13px !important; }
+.skier { cursor: grab; } .skier.is-held { cursor: grabbing; pointer-events: none; }
+.bubble { fill: #FFFDF6; stroke-width: 2.4; } .reply { pointer-events: none; }
+.said { font: 600 14px var(--font-mono); text-anchor: middle; fill: #1D2433; }
+.plate path { fill: #C9D6E2; stroke-width: 2.6; } .plate.is-top path { fill: #FFE9A6; }
+.order { font-size: 20px !important; }
+.board.is-old .chalk.is-value { opacity: .5; }
+.rope-part { cursor: default; }
+
+#stage[data-from="skier"] :is(.hut, .free) > .ring, #stage[data-from="card"] :is(.hut, .free) > .ring, #stage[data-from="queue"] .board .ring, #stage[data-from="hut"][data-mode="level"] .rope-part > .ring, #stage[data-from="hut"][data-mode="valid"] .board .ring { opacity: .7; }
+#stage[data-from="card"][data-mode="bst"] .hut > .ring { opacity: 0; }
+#stage .part.is-near .ring { opacity: 1 !important; }
+#stage:not(.is-picking) :is(.hut, .free, .board, .rope-part):not(:focus-visible) .ring { opacity: 0; }
+#stage:not(.is-picking):is([data-mode="level"], [data-mode="valid"]) .hut:is(:hover, :focus-visible) > .ring { opacity: 1; }
+#stage[data-mode="lca"] .card-part .word { font-size: 20px; }

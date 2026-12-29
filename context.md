@@ -41,8 +41,8 @@ Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of 
 | `Google STEP/README.html` | Personalized visual roadmap, preparation routine, program overview, selection, intern life, timeline, resources and video watchlist. |
 | `Google STEP/sprint_tracker.html` | Daily DSA problems, quiz-gated ticks, animated solution walkthroughs, notes, filters, metrics and focus timer. |
 | `Google STEP/stl_essentials.html` | Vasavi’s visual STL guide, linked from the roadmap and sprint tracker. Built by a scratch script from tested `.cpp` examples; edit the page directly now. |
-| `Google STEP/data_structures.html` | 🚧 **Main job now.** Lists every data structure. Linked lists, Arrays, Stacks, Queues and Hash tables are open. Not linked from the other STEP pages yet. Rules and status are in `AGENTS.md`, “Data structures by hand”. |
-| `Google STEP/zz_Backend/structures/` | One hands-on page per structure. `linked_list.html` is Lantern Line, `arrays.html` is the Frosted Lodge, `stacks.html` is the Hat Stack, `queues.html` is the Ski Lift and `hash_tables.html` is the Coat Room. Vasavi moves things by hand, checks them, then fills in the C++ function. |
+| `Google STEP/data_structures.html` | 🚧 **Main job now.** Lists every data structure. Linked lists, Arrays, Stacks, Queues, Hash tables and Binary trees are open. Not linked from the other STEP pages yet. Rules and status are in `AGENTS.md`, “Data structures by hand”. |
+| `Google STEP/zz_Backend/structures/` | One hands-on page per structure. `linked_list.html` is Lantern Line, `arrays.html` is the Frosted Lodge, `stacks.html` is the Hat Stack, `queues.html` is the Ski Lift, `hash_tables.html` is the Coat Room and `binary_trees.html` is the Ski Trails. Vasavi moves things by hand, checks them, then fills in the C++ function. |
 | `Google STEP/zz_Backend/` | Mentor guide, Markdown syllabus, link audit, and STEP styles/scripts. |
 
 ## Teaching and learner progress

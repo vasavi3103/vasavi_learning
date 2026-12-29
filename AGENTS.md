@@ -119,7 +119,7 @@ Dinesh made this the main job on 2026-12-29. Every data structure gets a page li
 | Stack | Hats on a snowman | Only the top hat can come off | Ready |
 | Queue | People waiting for a ski lift | Join at the back, leave from the front | Ready |
 | Hash table | Coats on numbered hooks | The key gives the hook; two coats can share one | Built, waiting for Dinesh’s review |
-| Binary tree | Ski trails that split in two | Every place has at most a left and a right | Idea |
+| Binary tree | Ski trails that split in two | Every place has at most a left and a right | Built, waiting for Dinesh’s review |
 | Heap | A hanging mobile | Every ball is at least as big as the two below it | Idea |
 | Graph | Villages joined by roads | Any place can join any other | Idea |
 
@@ -207,6 +207,27 @@ Dinesh approved the coat room and the six tasks on 2026-12-29. Files in `zz_Back
 - [x] Longest run: all coats hang there from the start. Starting in the middle of a run opens a pop-up
 - [x] Sum k: running totals as keys, with coat 0 there from the start
 - [ ] Dinesh has reviewed the page
+
+## The Ski Trails: binary trees by hand
+
+Dinesh chose the seven tasks on 2026-12-29. Files in `zz_Backend/structures/`: `binary_trees.html`, `trails.css` (loaded after `lantern-list.css`, `lodge.css`, `snowman.css` and `lift.css`), `trails-art.js` (drawings and positions), `trails-model.js` (the rules, no drawing), `trails-tasks.js`, `trails-tour.js` (Meet the trails) and `trails.js` (what each drop means, animation). It uses `workshop.js` and `hands.js`.
+
+**How it behaves**
+- A tree has up to 4 rows (15 places). She types it row by row, with `-` for a missing hut: `5, 3, 8, 1, -, -, 9`.
+- The skier is `root` in the current call. In recursive tasks, the calls that wait are stacked on the left.
+- A mistake that a lucky result could hide sets `bad` in the model, so the check fails until she undoes it. The red line in My moves shows where.
+
+**Tasks, in this order**
+- [x] Meet the trails (5 lessons)
+- [x] Walk: preorder, inorder or postorder, shown on the sign
+- [x] Level order: a queue, like the ski lift
+- [x] Height: number cards go on huts from the bottom up; a missing side is 0
+- [x] Search tree: `find` and `insert`, one yellow call at a time
+- [x] Valid BST: she updates `low` or `high` herself; the first tree breaks the rule with a grandparent, not its parent
+- [x] Common hut: lowest common ancestor, where each hut returns `root`, `l` or `r`
+- [ ] Dinesh has reviewed the page
+
+Left out on purpose: deleting from a BST, balancing, diameter, and building a tree from its walks.
 
 ## Lantern Line: linked lists by hand
 
