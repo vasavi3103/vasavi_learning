@@ -95,7 +95,7 @@ Vasavi Files/
 
 ## Lantern Line: linked lists by hand (🚧 work in progress)
 
-Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29. Files: `Google STEP/linked_list.html`, `zz_Backend/lantern-list.css`, `zz_Backend/lantern-list.js`. It is not linked from any page yet.
+Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29. Files: `Google STEP/linked_list.html`, `zz_Backend/lantern-list.css`, `zz_Backend/lantern-list.js`, `zz_Backend/lantern-tour.js`. It is not linked from any page yet.
 
 **The idea, which must not change**
 - It is not an animation to watch. Vasavi moves the pointers herself, and **each move is one line of C++**.
@@ -109,7 +109,7 @@ Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29.
 
 **Style rules**
 - Rounded corners everywhere: buttons, tabs and number boxes are pills, cards use `--round` (28px), and the night scene has rounded corners too. No square boxes.
-- Below the scene, her work is on the left and **Output** is on the right, like a code editor. Dinesh asked for this, and it is an exception to the one-column rule. Under 940px, Output goes below. The Output card has no input box.
+- Below the scene, her work is on the left and **Output** is on the right, like a code editor. Dinesh asked for this, and it is an exception to the one-column rule. Under 940px, Output goes below. The Output card has no input box, stays as small as its content, and shows only what `cout` would print, plus a note when printing never stops or could crash.
 - Keep one gold button per step. **Undo** and **Start over** are quiet buttons at the top right of the work card. The code box appears only when there is code to show. The title, lanterns and cards share one 1140px width.
 - There is no Hint or Show me button. Dinesh removed them because she can ask an AI when she is stuck.
 - “Line” always means a line of code. Call the lanterns “the list”.
@@ -125,6 +125,7 @@ Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29.
 - `move()` changes one pointer and `ways()` finds the shortest C++ expression for a lantern. `layout()` places the lanterns, and wires are drawn behind them.
 - In each `code`, `[[answer¦another answer]]` marks a blank, and `tips` has one hint per blank in the same order. `tidy()` ignores spaces, `NULL` or `nullptr`, and the order around `==` and `!=`. If you add an accepted answer, compile the function with it.
 - Finished lanterns are saved in `lantern-done-v1` and finished code in `lantern-code-v1`; keep both keys.
+- `lantern-tour.js` is the six-step tutorial with **Back** and **Next**. It opens on the first visit (`lantern-tour-v1`) and from **How it works**. Its drawings come from `window.lanternArt`, so both files stay in step.
 - To add a task, add one entry to `TASKS` and test it at every list size and place.
 
 **For whoever continues:** after any change, solve every task at its smallest size and at 7 lanterns, try one wrong order, and look at 320, 390 and 1366px in both themes. Compile the C++ in `TASKS` if you edit it. Do not commit or push without asking Dinesh.
@@ -135,7 +136,9 @@ Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29.
 - [x] Check my list, Show my steps, the function with blanks, green tabs and the locked function
 - [x] Output card on the right (the guess box was removed at Dinesh’s request)
 - [x] Checked in Chrome: every task at every size and place, drag, tap, 320 to 1920px, contrast, reduced motion; C++ functions compiled and tested
-- [ ] Dinesh has reviewed the full version
+- [x] Dinesh approved the page (commit `080b1b3`)
+- [x] Tutorial built and checked in Chrome
+- [ ] Dinesh has reviewed the tutorial
 - [ ] Linked from the tracker or roadmap (ask Dinesh where)
 - [ ] Tried on a real phone
 

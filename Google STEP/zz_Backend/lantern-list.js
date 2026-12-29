@@ -558,7 +558,9 @@
       await pause(380);
       if (mine !== printing) return;
     }
-    add(round ? "↻ back to " + v(end) + ", and it never stops" : end ? "✕ the next one was deleted, so this can crash" : "nullptr, stop");
+    if (round) add("↻ back to " + v(end) + ", and it never stops");
+    else if (end) add("✕ the next one was deleted, so this can crash");
+    else if (!seen.length) add("The list is empty.");
     const missing = nodes().filter(n => !seen.includes(n) && !list.freed.includes(n));
     const parts = [];
     if (missing.length) parts.push(names(missing) + (missing.length > 1 ? " didn’t print, because head can’t reach them." : " didn’t print, because head can’t reach it."));
@@ -573,6 +575,26 @@
     if (parent) parent.append(el);
     return el;
   };
+  // These drawings are shared with the tutorial.
+  const LAMP = `
+      <circle class="glow" r="128" fill="url(#glow)"/><ellipse class="glow" cy="102" rx="104" ry="17" fill="url(#glow)"/>
+      <path class="pole" d="M50 104V-44Q50-74 22-74 0-74 0-60"/><path class="pole" d="M50 104V-44Q50-74 22-74 0-74 0-60"/>
+      <path class="cover" d="M2-75Q22-93 48-69 38-79 22-78 10-78 2-75Z"/>
+      <circle class="empty" r="36"/><circle class="ring" r="58"/>
+      <g class="lamp">
+        <path class="paper stroke" d="M-22-38Q0-43 22-38 40-22 38 2 37 24 21 37 0 42-21 37-38 23-38 0-39-23-22-38Z"/>
+        <path class="ribs" d="M-34-19Q0-26 34-19M-38 1Q0-4 38 1M-33 21Q0 27 33 20"/>
+        <path class="cap stroke" style="fill:var(--wood)" d="m-19-49 38-1 4 12q-23-4-46 0Zm2 87q17 4 34 0l-3 10h-28Z"/>
+        <path class="cover" d="M-23-47q8-13 23-12 16-1 23 11-22 5-46 1Z"/>
+        <text class="val" y="10"></text>
+      </g>`;
+  const HEAD = `
+      <path class="pole" d="M0 96V-6"/><path class="pole" d="M0 96V-6"/>
+      <path class="stroke" style="fill:#FFF1CC" d="M-36-35 27-37Q33-37 37-33L49-20Q53-16 49-12L37 0Q33 4 27 4L-36 5Q-43 5-43-2V-28Q-43-35-36-35Z"/><text class="name" x="-1" y="-11">head</text>
+      <rect class="stroke" style="fill:var(--brass)" x="-11" y="14" width="22" height="24" rx="6"/>`;
+  const PLUG = `<path class="stroke" d="M-5-5H4M-5 5H4"/><path class="body stroke" style="fill:var(--coral)" d="M-25-6q9-6 19-5V11q-11 1-19-5Z"/>`;
+  window.lanternArt = { LAMP, HEAD, PLUG };
+
   let size = { k: 1 }, spots = {}, built = "", frame = 0, picked = null, near = null;
   let wires = {}, tags = {};   // What is drawn for each wire and each name tag.
   const signNeeded = () => { const t = task(); return !t.adds && setup.task !== "loop"; };
@@ -588,34 +610,19 @@
     const t = task();
     make("defs", {}, svg, `<radialGradient id="glow"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".85"/><stop offset=".4" stop-color="#FFCB58" stop-opacity=".34"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>`);
     const behind = make("g", {}, svg);   // Wires run behind the lanterns, so they never hide a number.
-    make("g", { id: "lamp-head" }, svg, `
-      <path class="pole" d="M0 96V-6"/><path class="pole" d="M0 96V-6"/>
-      <path class="stroke" style="fill:#FFF1CC" d="M-36-35 27-37Q33-37 37-33L49-20Q53-16 49-12L37 0Q33 4 27 4L-36 5Q-43 5-43-2V-28Q-43-35-36-35Z"/><text class="name" x="-1" y="-11">head</text>
-      <rect class="stroke" style="fill:var(--brass)" x="-11" y="14" width="22" height="24" rx="6"/>`);
+    make("g", { id: "lamp-head" }, svg, HEAD);
     if (signNeeded()) target(make("g", { id: "lamp-null", class: "lantern", role: "button", "aria-label": "nullptr" }, svg, `
       <path class="pole" d="M0 96V-6"/><path class="pole" d="M0 96V-6"/><circle class="ring" r="58" cy="-6"/>
       <rect class="stroke" style="fill:#FFF1CC" x="-43" y="-34" width="86" height="38" rx="11"/><text class="name" y="-10">nullptr</text>
       <path d="M-34 100Q-24 78 0 80 27 78 36 100Z" fill="#F4F9FC" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round"/>`), "null");
-    for (const n of nodes()) target(make("g", { id: "lamp-" + n, class: "lantern", role: "button" }, svg, `
-      <circle class="glow" r="128" fill="url(#glow)"/><ellipse class="glow" cy="102" rx="104" ry="17" fill="url(#glow)"/>
-      <path class="pole" d="M50 104V-44Q50-74 22-74 0-74 0-60"/><path class="pole" d="M50 104V-44Q50-74 22-74 0-74 0-60"/>
-      <path class="cover" d="M2-75Q22-93 48-69 38-79 22-78 10-78 2-75Z"/>
-      <circle class="empty" r="36"/><circle class="ring" r="58"/>
-      <g class="lamp">
-        <path class="paper stroke" d="M-22-38Q0-43 22-38 40-22 38 2 37 24 21 37 0 42-21 37-38 23-38 0-39-23-22-38Z"/>
-        <path class="ribs" d="M-34-19Q0-26 34-19M-38 1Q0-4 38 1M-33 21Q0 27 33 20"/>
-        <path class="cap stroke" style="fill:var(--wood)" d="m-19-49 38-1 4 12q-23-4-46 0Zm2 87q17 4 34 0l-3 10h-28Z"/>
-        <path class="cover" d="M-23-47q8-13 23-12 16-1 23 11-22 5-46 1Z"/>
-        <text class="val" y="10"></text>
-      </g>`), n);
+    for (const n of nodes()) target(make("g", { id: "lamp-" + n, class: "lantern", role: "button" }, svg, LAMP), n);
     for (const key of ["head", ...nodes()]) {
       const g = make("g", {}, behind);
       wires[key] = { g, edge: make("path", { class: "wire edge" }, g), core: make("path", { class: "wire core" }, g), flow: make("path", { class: "wire flow" }, g), field: make("text", { class: "field" }, svg, key === "head" ? "" : "next") };
     }
     for (const key in wires) {   // Plugs and tags go last so they are always on top.
       wires[key].el = make("g", { class: "plug" + (t.looks ? " is-fixed" : ""), role: "button" }, svg, `
-        <circle class="hit" cx="-14" r="24"/><circle class="halo" cx="-13" r="20"/>
-        <path class="stroke" d="M-5-5H4M-5 5H4"/><path class="body stroke" style="fill:var(--coral)" d="M-25-6q9-6 19-5V11q-11 1-19-5Z"/>`);
+        <circle class="hit" cx="-14" r="24"/><circle class="halo" cx="-13" r="20"/> ${PLUG}`);
       if (!t.looks) handle(wires[key].el, key);
     }
     for (const name of Object.keys(list.vars).filter(n => n !== "head")) {

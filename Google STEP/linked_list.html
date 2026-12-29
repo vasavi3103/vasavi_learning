@@ -14,12 +14,16 @@
   <link rel="stylesheet" href="zz_Backend/step-palette.css">
   <link rel="stylesheet" href="zz_Backend/lantern-list.css">
   <script defer src="zz_Backend/lantern-list.js"></script>
+  <script defer src="zz_Backend/lantern-tour.js"></script>
 </head>
 <body>
   <nav class="bar" aria-label="Tasks">
     <a class="home" href="sprint_tracker.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>Sprint tracker</a>
     <div class="tabs" id="tabs"></div>
-    <button id="themeBtn" type="button"></button>
+    <div class="right">
+      <button id="how" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.300a3 3 0 1 1 4.400 2.600c-.9.500-1.400 1.100-1.400 2.100M12 17.300h.01"/><circle cx="12" cy="12" r="9.300"/></svg><span>How it works</span></button>
+      <button id="themeBtn" type="button"></button>
+    </div>
   </nav>
   <main>
     <header class="hero night" id="night">
@@ -98,5 +102,21 @@
       <pre tabindex="0"><code id="fn"></code></pre>
     </details>
   </main>
+
+  <dialog class="tour" id="tour" aria-labelledby="tourTitle" aria-describedby="tourText">
+    <button id="tourClose" type="button" aria-label="Close the tutorial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <svg class="tour-art" id="tourPic" viewBox="0 -42 480 284" aria-hidden="true" focusable="false"></svg>
+    <div class="tour-in">
+      <div aria-live="polite">
+        <h2 id="tourTitle"></h2>
+        <p id="tourText"></p>
+      </div>
+      <div class="tour-nav">
+        <button id="tourPrev" type="button">Back</button>
+        <span id="tourBar"><span id="tourCount"></span></span>
+        <button id="tourNext" class="go" type="button"></button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

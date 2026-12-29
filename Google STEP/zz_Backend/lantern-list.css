@@ -29,6 +29,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(
 .tabs button[aria-pressed="true"]:is(.is-half, .is-done) { box-shadow: 0 0 0 3px var(--ember); }
 .tick { margin-left: 6px; letter-spacing: -.12em; }
 .bar #themeBtn { position: static; margin: 0; flex: none; }
+.right { display: flex; align-items: center; gap: 8px; }
+#how { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; padding: 6px 14px 6px 10px; font: 700 .95rem var(--font-body); color: var(--accent); background: none; border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+#how:hover { color: var(--on-lav); background: var(--lav); }
+#how svg, #tourClose svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 .night {
   position: relative; overflow: hidden; min-height: 440px; margin: 0 14px; border-radius: var(--round);
@@ -84,7 +88,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(
 
 /* Lanterns */
 #line { touch-action: pan-y; }
-#line text { font-family: var(--font-mono); user-select: none; -webkit-user-select: none; }
+#line text, .tour-art text { font-family: var(--font-mono); user-select: none; -webkit-user-select: none; }
 .stroke { stroke: var(--pen); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .pole { stroke: var(--pen); stroke-width: 9; fill: none; stroke-linecap: round; }
 .pole + .pole { stroke: var(--wood); stroke-width: 4; }
@@ -152,9 +156,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(
 }
 .work { position: relative; z-index: 1; display: grid; gap: 16px; width: min(92vw, 1140px); margin: -38px auto 16px; }
 .work .card { width: auto; margin: 0; min-width: 0; }
-@media (min-width: 940px) { .work { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); } }
-.output { display: flex; flex-direction: column; }
-.output .screen { flex: 1; }
+@media (min-width: 940px) { .work { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; } }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 18px; }
 .quiet { display: flex; gap: 2px; margin-right: -8px; }
 .quiet button {
@@ -229,6 +231,40 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(
 #verdict { margin: 12px 0 0; }
 #verdict:empty { display: none; }
 
+/* The tutorial */
+.tour {
+  width: min(560px, 100% - 24px); max-height: calc(100% - 24px); padding: 0; overflow: auto; color: var(--ink); background: var(--surface);
+  border: 0; border-radius: var(--round); box-shadow: 0 30px 90px -20px #000B;
+}
+.tour::backdrop { background: #06101DCC; }
+.tour[open] { animation: rise .35s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.tour-art { display: block; width: 100%; background: linear-gradient(var(--sky-1), var(--sky-2) 45%, var(--sky-3) 65%); font-variant-ligatures: none; }
+.tour-art .plug { cursor: default; }
+.tour-art .name { font-size: 18px; }
+.tour-art .words { font-size: 20px; font-weight: 600; text-anchor: middle; fill: #FFFDF6; paint-order: stroke; stroke: var(--pen); stroke-width: 6px; stroke-linejoin: round; }
+.only-a, .only-b { transition: opacity .4s; }
+.at-a .only-b, .at-b .only-a { opacity: 0; }
+.glide { transition: transform .9s cubic-bezier(.5, 0, .2, 1); }
+.at-a .glide { transform: var(--a); }
+.at-b .glide { transform: var(--b); }
+.pill rect { fill: #26384F; stroke: #ABBDD7; stroke-width: 2; transition: fill .4s; }
+.pill text { font-size: 19px; font-weight: 600; text-anchor: middle; fill: #F5F7FF; transition: fill .4s; }
+.pill.is-green rect { fill: #7FDEC7; stroke: #7FDEC7; }
+.pill.is-green text { fill: #10261F; }
+.codebit > rect { fill: #0B1425; } .codebit > text { font-size: 19px; fill: #F5F7FF; }
+.tour-in { padding: 20px 26px 24px; }
+.tour h2 { margin: 0 0 6px; font: 800 1.6rem/1.15 var(--font-display); letter-spacing: -.025em; }
+.tour p { margin: 0; min-height: 4.7em; color: var(--ink-2); text-wrap: pretty; }
+.tour-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.tour-nav button { min-width: 96px; }
+#tourPrev { min-height: 46px; padding: 8px 18px; font: 700 .97rem var(--font-body); color: var(--accent); background: none; border: 1.5px solid var(--accent); border-radius: 999px; cursor: pointer; }
+#tourPrev:hover:not(:disabled) { color: var(--on-lav); background: var(--lav); }
+#tourPrev:disabled { visibility: hidden; }
+#tourBar { flex: 1; white-space: nowrap; max-width: 150px; padding-bottom: 9px; text-align: center; font-size: .92rem; color: var(--muted); background: linear-gradient(var(--accent) 0 0) 0 100% / calc(var(--done) * 100%) 5px no-repeat, linear-gradient(var(--border) 0 0) 0 100% / 100% 5px no-repeat; border-radius: 3px; }
+#tourClose { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; color: #FFFDF6; background: #10203899; border: 0; border-radius: 50%; cursor: pointer; }
+#tourClose:hover { background: #102038; }
+
 /* The finished function */
 .locked, .whole { width: min(92vw, 1140px); margin-block: 0; }
 .locked { display: flex; align-items: center; gap: 12px; color: var(--ink-2); padding-block: 18px; }
@@ -242,7 +278,9 @@ main { padding-bottom: 48px; }
   .bar { flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; padding: 8px 12px; }
   .tabs { order: 3; flex: 1 0 100%; }
   .night { margin-inline: 8px; }
-  .quiet span { position: absolute; clip-path: inset(50%); }
+  .quiet span, #how span { position: absolute; clip-path: inset(50%); }
+  #how { padding: 6px; }
+  .tour-in { padding: 16px 20px 20px; }
   .quiet button { padding: 6px; }
   .card { padding-inline: 20px !important; }
   #blanks { font-size: .8rem; padding-inline: 10px; tab-size: 2; }
@@ -251,6 +289,9 @@ main { padding-bottom: 48px; }
 }
 @media (max-width: 370px) {
   .top { flex-wrap: wrap; }
+  .tour-nav { gap: 8px; }
+  .tour-nav button { min-width: 0; }
+  .tour h2 { font-size: 1.4rem; }
   .modes button { padding-inline: 11px; font-size: .9rem; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .flakes { display: none; } }
