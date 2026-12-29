@@ -88,16 +88,16 @@
   }
 
   // ---------- Motion ----------
-  // Moves a drawing from a to b on a small arc, and shows the real one when it lands.
+  // Moves a drawing from a to b on a small arc, and shows the real one when it lands. The real one can be clicked before that.
   function fly(html, a, b, { fade, land, cls = "" } = {}) {
     if (shop.quick.matches) return;
     const g = el(html), air = document.getElementById("air");
     g.setAttribute("class", cls);
     air.append(g);
-    if (land) land.style.visibility = "hidden";
+    if (land) land.style.opacity = "0";
     const high = Math.min(a[1], b[1]) - 46, at = (x, y) => `translate(${x}px, ${y}px)`;
     const run = g.animate([{ transform: at(...a) }, { transform: at((a[0] + b[0]) / 2, high), opacity: 1 }, { transform: at(...b), opacity: fade ? 0 : 1 }], { duration: 430, easing: "ease-in-out" });
-    run.onfinish = run.oncancel = () => { g.remove(); if (land) land.style.visibility = ""; };
+    run.onfinish = run.oncancel = () => { g.remove(); if (land) land.style.opacity = ""; };
   }
   function animate(op, was, now, r) {
     document.getElementById("air").replaceChildren();

@@ -1,0 +1,21 @@
+/* The ski lift. Loaded after lantern-list.css, lodge.css and snowman.css, which hold the shared cards, flags, boards, cards on the rope and hats. */
+.who { transform-box: fill-box; transform-origin: 50% 100%; }
+.ski { stroke-width: 4; } .face, .coat, .wool, .shawl, .bib { stroke-width: 2.6; } .bib { fill: #FFFDF6; } .pom { fill: #FFFDF6; stroke-width: 2.4; }
+.eye { fill: var(--pen); } .grin { fill: none; stroke: var(--pen); stroke-width: 1.8; stroke-linecap: round; }
+.person .word, .air .who .word { font-size: 17px; }
+.person { cursor: not-allowed; } .person:is(.is-first, .is-last) { cursor: grab; } .person.is-held { cursor: grabbing; pointer-events: none; }
+.person.is-junk { opacity: .55; }
+.index-of { font-size: 13px !important; }
+.lane { fill: none; stroke: #FFFDF6; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 13; opacity: .8; } .lane-part { cursor: default; }
+.cable { stroke-width: 4; } .mast { stroke: #6B432C; stroke-width: 9; } .hanger { stroke-width: 4.5; } .seat { fill: #B9603F; }
+.is-past { opacity: .45; }
+.frame-of { fill: none; stroke: var(--brass); stroke-width: 4; transition: transform .35s, opacity .2s; pointer-events: none; } .frame-of.is-part { stroke-dasharray: 9 8; opacity: .75; }
+.belt { fill: none; stroke: #FFFDF6; stroke-width: 22; stroke-linejoin: round; opacity: .3; } .turning path { fill: none; stroke: #FFFDF6; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.number { font: 700 48px var(--font-hand); text-anchor: middle; fill: #FFFDF6; paint-order: stroke; stroke: var(--pen); stroke-width: 6px; stroke-linejoin: round; }
+.chalk.is-value.is-small { font: 600 15px var(--font-mono); }
+.hat .halo { fill: none; }
+
+#stage[data-from="card"] .lane-part > .ring, #stage[data-from="person"] :is(.chair, .sled, .board) > .ring, #stage[data-from="in"] :is(.chair, [data-part="out"]) > .ring, #stage[data-from="out"] :is(.chair, [data-part="in"]) > .ring, #stage:is([data-from="front"], [data-from="back"]) .box > .ring { opacity: .7; }
+#stage[data-from="card"] [data-part="out"] > .ring { opacity: 0; }
+#stage .part.is-near > .ring { opacity: 1; }
+#stage:not(.is-picking) :is(.lane-part, .chair):not(:focus-visible) > .ring { opacity: 0; }

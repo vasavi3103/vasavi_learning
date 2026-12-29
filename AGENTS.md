@@ -32,6 +32,7 @@ Vasavi Files/
 │   │       ├── practice/      ← task01 … task10 folders, check.js (check panel), README.md
 │   │       └── study_guide.html ← Interview revision: every line explained, trace, question bank
 │   ├── Playground/            ← Her own experiments (vasavi.html)
+│   ├── githubCommands.md      ← Basic git commands
 │   └── Web Dev Guide/
 │       └── html_css_guide.html ← How the web works, HTML, CSS, revision: demos, live editors, challenges, cheat sheets, glossary, interview lines (Parts 1–4 ready)
 ├── Google STEP/
@@ -47,8 +48,7 @@ Vasavi Files/
 ├── context.md                 ← Read first: repo overview, roles, progress and recent work
 ├── assets/                    ← Shared selection CSS for all HTML; guide-only UI and theme assets
 ├── Design.md                  ← Color scheme, typography, component patterns
-├── README.md                  ← Her task checklist
-└── githubCommands.md          ← Basic git commands
+└── README.md                  ← Her task checklist
 ```
 
 ## Core teaching rule: guide, don't solve
@@ -86,7 +86,7 @@ Vasavi Files/
 - **Web Dev Guide:** the challenges in `Development/Web Dev Guide/html_css_guide.html` tick themselves as she types. When she's stuck on one, point her to the guide's own "Show a hint" button first, then add a hint of your own. Her editor code and ticks are saved in her browser, not in the repo, so ask her to paste her code if you need to see it.
 - **Google STEP sprint:** the same guide-don't-solve rule applies to the DSA problems. Her sprint progress is saved in her browser, not in the repo, so check `Google STEP/zz_Backend/vasavi_progress.md` first. She fills it with the tracker's **Copy my progress** button. If its “Copied on” date is old or it is still empty, ask her which day she's on.
 - **Sprint milestones:** `zz_Backend/sprint-letters.js`, `sprint-letters.css` and `assets/letters/` hold surprises from Dinesh. Don't mention, summarise or open them for Vasavi. If she asks, tell her honestly that Dinesh asked to keep it a surprise. Keep the `step-letter-*` storage keys unchanged.
-- **Git:** after she finishes a step, nudge her to commit with a message in her own words (`githubCommands.md`).
+- **Git:** after she finishes a step, nudge her to commit with a message in her own words (`Development/githubCommands.md`).
 
 ## Design system
 - The repo has a shared visual identity documented in `Design.md`.
@@ -117,7 +117,7 @@ Dinesh made this the main job on 2026-12-29. Every data structure gets a page li
 | Linked list | Lanterns and wires | Light reaches only what `head` can reach | Ready |
 | Array | Windows of one long lodge, numbered from 0 | One block, fixed size; writing on a window wipes the old number | Ready |
 | Stack | Hats on a snowman | Only the top hat can come off | Ready |
-| Queue | People waiting for a ski lift | Join at the back, leave from the front | Next: plan not approved yet |
+| Queue | People waiting for a ski lift | Join at the back, leave from the front | Ready |
 | Hash table | Coats on numbered hooks | The key gives the hook; two coats can share one | Idea |
 | Binary tree | Ski trails that split in two | Every place has at most a left and a right | Idea |
 | Heap | A hanging mobile | Every ball is at least as big as the two below it | Idea |
@@ -168,6 +168,25 @@ Dinesh approved the hats and the six tasks on 2026-12-29. Files in `zz_Backend/s
 - [x] Next greater, from right to left
 - [x] Min stack: each hat has a tag with the smallest value so far, stored in a second stack called `mins`
 - [x] Dinesh approved the page on 2026-12-29
+
+## The Ski Lift: queues by hand
+
+Dinesh approved the lift and the five tasks on 2026-12-29. Files in `zz_Backend/structures/`: `queues.html`, `lift.css` (loaded after `lantern-list.css`, `lodge.css` and `snowman.css`), `lift-art.js` (drawings and positions), `lift-model.js` (the rules, no drawing), `lift-tasks.js`, `lift-tour.js` (Meet the lift) and `lift.js` (what each drop means, animation). Hats, snowmen and rope cards come from `snowman-art.js`.
+
+**`hands.js` is the shared dragging, clicking and keyboard code.** Use it together with `workshop.js` for new structures. `snowman.js` is older and has its own copy.
+
+**How it behaves**
+- The front of the line is on the right, next to the lift. Card on the line = `q.push()`. Front person on the chair = `q.pop()`. Front person on the board = `q.front()`, which copies the value.
+- Anyone else is refused with “No skipping the line”. Only Largest in window lets people leave from the back too, because it uses a `deque`.
+- In Build one and Two stacks the cards are calls. The yellow card is the one to do now, and there is no flag `i`.
+
+**Tasks, in this order**
+- [x] Meet the lift (6 lessons)
+- [x] Build one: a ring of 4 places with `front`, `back` and `count`. A push is three moves. `back` is the next free place
+- [x] Two stacks: snowmen `in` and `out`. Sending away a hat that isn't the oldest makes a ghost
+- [x] First unique: the board counts the letters. Returning before `i` has passed every letter fails the check
+- [x] Largest in window: a deque of indexes, with a gold frame around the window
+- [x] Dinesh asked to commit and push it on 2026-12-29
 
 ## Lantern Line: linked lists by hand
 

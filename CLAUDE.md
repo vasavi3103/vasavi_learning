@@ -8,7 +8,7 @@ At the start of every chat in this repo, read these root files before exploring 
 
 ## Main job now: data structures by hand
 
-Dinesh made this the main job on 2026-12-29: one hands-on page for every data structure, like the finished linked list page. Read `AGENTS.md`, “Data structures by hand”, before touching it. Linked lists, Arrays and Stacks are ready. Queues is next, and Dinesh must approve its plan before anyone builds it.
+Dinesh made this the main job on 2026-12-29: one hands-on page for every data structure, like the finished linked list page. Read `AGENTS.md`, “Data structures by hand”, before touching it. Linked lists, Arrays, Stacks and Queues are ready. Hash tables are next, and Dinesh must approve the plan before anyone builds it.
 
 - `Google STEP/data_structures.html` is the main page and the only one of these in that folder.
 - Every page for one structure, with its styles and scripts, goes in `Google STEP/zz_Backend/structures/`.
