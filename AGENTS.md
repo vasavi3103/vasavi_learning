@@ -93,6 +93,52 @@ Vasavi Files/
 - Authored guides also use `data-guide-ui` on `<html>`, `assets/guide-ui.css` and `assets/guide-theme.js` as documented in Design.md. Reuse those assets for theme icons and shared UI behavior instead of copying theme implementations into new guides.
 - The design was originally extracted from `Development/Dice Roll/prep/study_guide.html`.
 
+## Lantern Line: linked lists by hand (🚧 work in progress)
+
+Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29. Files: `Google STEP/linked_list.html`, `zz_Backend/lantern-list.css`, `zz_Backend/lantern-list.js`. It is not linked from any page yet.
+
+**The idea, which must not change**
+- It is not an animation to watch. Vasavi moves the pointers herself, and **each move is one line of C++**.
+- **Lanterns first, then code.** Her code stays hidden while she moves things. **Check my list** prints the list and says what is wrong without giving the answer. When it is right, she picks **Write the code** (the function with blanks) or **Show my steps** (her own moves, replayed line by line).
+- In the function with blanks, all names are given, so a different variable name can't cause a wrong answer.
+- Lanterns are nodes, wires are `next` pointers, the signpost is `head`, and paper tags are pointer variables such as `temp` or `curr`. An unplugged wire means `nullptr`.
+- Light starts at `head`. **Lit** means `head` can reach the node. **Blue-grey** means only another pointer can. **Dark, tilted and snowy** means it is lost.
+- Allow wrong moves and show what really happens. Never block a mistake that C++ would allow. Refuse only what the code could not write, such as naming a lost node, or a chain longer than two `->next`, and say why.
+- Lanterns never slide into a new order, because real nodes don't move in memory. Only wires and tags move.
+- Use the names from her own code: `ListNode`, `head`, `newnode`, `temp`.
+
+**Style rules**
+- Rounded corners everywhere: buttons, tabs and number boxes are pills, cards use `--round` (28px), and the night scene has rounded corners too. No square boxes.
+- Below the scene, her work is on the left and **Output** is on the right, like a code editor. Dinesh asked for this, and it is an exception to the one-column rule. Under 940px, Output goes below. The Output card has no input box.
+- Keep one gold button per step. **Undo** and **Start over** are quiet buttons at the top right of the work card. The code box appears only when there is code to show. The title, lanterns and cards share one 1140px width.
+- There is no Hint or Show me button. Dinesh removed them because she can ask an AI when she is stuck.
+- “Line” always means a line of code. Call the lanterns “the list”.
+- Green means finished. A tab turns pale green with ✓ after the lanterns or the code, and full green with ✓✓ after both. Gold marks the open task. A correct check turns the message green.
+- **See the whole function** stays locked until she finishes the lanterns or the code of that task. It is hidden while she fills in the blanks.
+- Colors come from `step-palette.css`. Gold means light or the next action. Red wavy underline marks a line that lost something. Never use color alone.
+- Drawings have a 3px navy outline and flat fills. Wires swing on springs. Respect reduced motion.
+- Every plug and tag must work by dragging, by tap then tap, and with the keyboard (Enter, Tab, Enter, Escape).
+- Messages are one to three short, plain sentences: what happened, then what to think about.
+
+**How the code is laid out** (`lantern-list.js`)
+- `TASKS` holds the eight tasks. Each has its title, starting pointers, `goal()`, messages, final C++ function, and `next()`, which returns the next good move from the current list. `run()` uses it to act out her finished code.
+- `move()` changes one pointer and `ways()` finds the shortest C++ expression for a lantern. `layout()` places the lanterns, and wires are drawn behind them.
+- In each `code`, `[[answer¦another answer]]` marks a blank, and `tips` has one hint per blank in the same order. `tidy()` ignores spaces, `NULL` or `nullptr`, and the order around `==` and `!=`. If you add an accepted answer, compile the function with it.
+- Finished lanterns are saved in `lantern-done-v1` and finished code in `lantern-code-v1`; keep both keys.
+- To add a task, add one entry to `TASKS` and test it at every list size and place.
+
+**For whoever continues:** after any change, solve every task at its smallest size and at 7 lanterns, try one wrong order, and look at 320, 390 and 1366px in both themes. Compile the C++ in `TASKS` if you edit it. Do not commit or push without asking Dinesh.
+
+**Status on 2026-12-29**
+- [x] Eight tasks: insert at the front, end and between; delete the first and any; reverse; find the middle; find a loop
+- [x] Own list: 1 to 7 lanterns, their values, the new value, the place, and a **Random list** button
+- [x] Check my list, Show my steps, the function with blanks, green tabs and the locked function
+- [x] Output card on the right (the guess box was removed at Dinesh’s request)
+- [x] Checked in Chrome: every task at every size and place, drag, tap, 320 to 1920px, contrast, reduced motion; C++ functions compiled and tested
+- [ ] Dinesh has reviewed the full version
+- [ ] Linked from the tracker or roadmap (ask Dinesh where)
+- [ ] Tried on a real phone
+
 ## Progress so far (update as she goes)
 - The checklist in `README.md` is hers to tick. This table is the agents' copy, with notes on where she is stuck.
 - Check the file (or the check panel) before trusting a commit message. Some messages overstate progress, like "Spiral Code done" and "All Sub tasks except 6 are done".

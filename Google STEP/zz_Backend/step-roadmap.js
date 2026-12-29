@@ -9,6 +9,10 @@
   ];
   // Day 1 of the sprint. Months count from 0, so 11 is December.
   var START = new Date(2026, 11, 7);
+  // 28 and 29 December went to a web app, so Day 22 onwards moved by two days.
+  var BREAK_AFTER = 21, BREAK_DAYS = 2;
+  // Everything should be finished by this date. The days after Day 24 are for pending problems.
+  var DEADLINE = new Date(2027, 0, 3);
   var TOTAL = DAYS.reduce((sum, count) => sum + count, 0);
 
   function ticked(day, n) {
@@ -18,11 +22,15 @@
     for (var i = 0; i < PHASES.length; i++) if (day >= PHASES[i].from && day <= PHASES[i].to) return i;
     return 0;
   }
-  function dateOf(day) { return new Date(START.getFullYear(), START.getMonth(), START.getDate() + day - 1); }
-  // 1 on the first day, 25 or more once the 24 days are over.
-  function dayToday() {
+  function dateOf(day) { return new Date(START.getFullYear(), START.getMonth(), START.getDate() + day - 1 + (day > BREAK_AFTER ? BREAK_DAYS : 0)); }
+  function daysSince(date) {
     var now = new Date();
-    return Math.max(1, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - START) / 864e5) + 1);
+    return Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - date) / 864e5);
+  }
+  // 1 on the first day, 25 or more once the 24 days are over. Day 21 stays open during the break.
+  function dayToday() {
+    var day = daysSince(START) + 1;
+    return Math.max(1, day > BREAK_AFTER ? Math.max(BREAK_AFTER, day - BREAK_DAYS) : day);
   }
   function nice(date, options) { return date.toLocaleDateString("en-GB", options || { day: "numeric", month: "long" }); }
   function count(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
@@ -118,10 +126,10 @@
 
   // A short, kind review from the real numbers: what is done, what is pending and what to do next.
   function writeReview(r) {
-    const lastDay = nice(dateOf(DAYS.length));
+    const lastDay = nice(DEADLINE);
     const planned = DAYS.slice(0, r.over ? DAYS.length : r.today).reduce((sum, n) => sum + n, 0);
-    const daysLeft = DAYS.length - r.today + 1;
-    const pace = r.over ? 0 : Math.ceil((TOTAL - r.done) / daysLeft);
+    const daysLeft = 1 - daysSince(DEADLINE);
+    const pace = Math.ceil((TOTAL - r.done) / daysLeft);
     const early = r.left.filter((n, i) => i + 1 > r.today && n === 0).length;
     const oldest = r.late.indexOf(true) + 1;
     const pending = count(r.lateLeft, "problem") + " from " + count(r.lateDays, "earlier day");
@@ -134,9 +142,12 @@
     if (r.finished) {
       title = "All 24 days are done!";
       text = "You solved every problem and finished the review. Pick one favourite this week and solve it again on a blank page.";
+    } else if (r.over && daysLeft > 0) {
+      title = count(r.lateLeft, "item") + " left to finish";
+      text = "These last days are for pending problems, and Dinesh will help you. Start with Day " + oldest + ". " + pacing;
     } else if (r.over) {
       title = count(r.lateLeft, "item") + " left to finish";
-      text = "The 24 days ended on " + lastDay + ", and that’s okay. Start with Day " + oldest + " and clear one day at a time.";
+      text = "The sprint ended on " + lastDay + ", and that’s okay. Start with Day " + oldest + " and clear one day at a time.";
     } else if (!r.done && r.today > 1) {
       title = "No ticks here yet";
       text = "Ticks are saved in the browser where you made them. If you have already solved some, open this page in that browser. Otherwise, start with Day 1.";
@@ -156,7 +167,7 @@
     const next = r.finished ? 0 : r.lateLeft ? oldest : r.leftToday ? r.today : r.current;
     $("review").hidden = false;
     $("review").classList.toggle("is-late", r.lateLeft > 0);
-    $("reviewDay").textContent = r.over ? "After Day 24" : "Day " + r.today + ", " + nice(new Date(), { weekday: "long", day: "numeric", month: "long" });
+    $("reviewDay").textContent = r.over && daysLeft > 0 ? "Catch-up day, " + nice(new Date(), { weekday: "long", day: "numeric", month: "long" }) : r.over ? "After the sprint" : "Day " + r.today + ", " + nice(new Date(), { weekday: "long", day: "numeric", month: "long" });
     $("reviewTitle").textContent = title;
     $("reviewText").textContent = text;
     $("reviewBar").style.setProperty("--done", r.done / TOTAL * 100 + "%");

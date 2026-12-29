@@ -197,6 +197,10 @@ Every HTML guide, lesson or reference page uses a **single reading column**: one
 
 ---
 
+## Lantern Line (work in progress)
+
+`Google STEP/linked_list.html` uses the same palette with a rounder shape: pill controls and 28px cards. Its visual rules are in `AGENTS.md`, “Lantern Line”.
+
 ## Accessibility
 
 - Aim for at least 4.5:1 contrast for normal text and 3:1 for essential control boundaries and focus indicators. Test both themes, including active, disabled, error and success states. Include words or icons with every color signal.
