@@ -20,3 +20,7 @@ __pycache__/
 
 # Local per-person AI profile (never commit or push)
 about-me.md
+
+# Local STEP design previews (including the old folder name)
+/Google STEP/codex_version/
+/Google STEP/code_version/
