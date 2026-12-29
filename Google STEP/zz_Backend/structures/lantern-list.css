@@ -74,6 +74,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(
   border: solid var(--late); border-width: 0 2.5px 2.5px 0; border-radius: 0 0 5px; transform: rotate(45deg);
 }
 .notice.is-below::after { bottom: auto; top: -10px; border-width: 2.5px 0 0 2.5px; border-radius: 5px 0 0; }
+.notice.is-side::after { display: none; }
 .notice b { display: block; font: 800 1.2rem/1.2 var(--font-display); letter-spacing: -.02em; }
 .notice p { margin: 6px 0 12px; line-height: 1.45; }
 .notice div { display: flex; flex-wrap: wrap; gap: 8px; }

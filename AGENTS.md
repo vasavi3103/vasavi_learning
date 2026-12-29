@@ -118,7 +118,7 @@ Dinesh made this the main job on 2026-12-29. Every data structure gets a page li
 | Array | Windows of one long lodge, numbered from 0 | One block, fixed size; writing on a window wipes the old number | Ready |
 | Stack | Hats on a snowman | Only the top hat can come off | Ready |
 | Queue | People waiting for a ski lift | Join at the back, leave from the front | Ready |
-| Hash table | Coats on numbered hooks | The key gives the hook; two coats can share one | Idea |
+| Hash table | Coats on numbered hooks | The key gives the hook; two coats can share one | Built, waiting for Dinesh’s review |
 | Binary tree | Ski trails that split in two | Every place has at most a left and a right | Idea |
 | Heap | A hanging mobile | Every ball is at least as big as the two below it | Idea |
 | Graph | Villages joined by roads | Any place can join any other | Idea |
@@ -187,6 +187,26 @@ Dinesh approved the lift and the five tasks on 2026-12-29. Files in `zz_Backend/
 - [x] First unique: the board counts the letters. Returning before `i` has passed every letter fails the check
 - [x] Largest in window: a deque of indexes, with a gold frame around the window
 - [x] Dinesh asked to commit and push it on 2026-12-29
+
+## The Coat Room: hash tables by hand
+
+Dinesh approved the coat room and the six tasks on 2026-12-29. Files in `zz_Backend/structures/`: `hash_tables.html`, `coats.css` (loaded after `lantern-list.css`, `lodge.css`, `snowman.css` and `lift.css`), `coats-art.js` (drawings and positions), `coats-model.js` (the rules, no drawing), `coats-tasks.js`, `coats-tour.js` (Meet the coat room) and `coats.js` (what each drop means, animation). It uses `workshop.js` and `hands.js`.
+
+**How it behaves**
+- 5 hooks. A key belongs on hook `key % 5`, and letters use their character code. Coats that share a hook hang under each other. There is no linear probing, on purpose.
+- The tag shows the key and the pocket shows the value. A set has no pockets.
+- She works out the hook only in Meet the coat room and Build one. In the other tasks the right hook lights up by itself.
+- **Coats checked** counts the coats a program has to compare, so a crowded hook looks slow.
+- A move can work and still be a mistake, such as a wrong hook or `mp[key]` for a missing key. The model returns `oops: [title, text]`, and `workshop.js` opens a pop-up with Undo.
+
+**Tasks, in this order**
+- [x] Meet the coat room (6 lessons)
+- [x] Build one: `insert`, `find` and `erase` for a set. The button `return;` is for a call with nothing to do
+- [x] Anagram: two ropes, one flag `i`. A guess without counting every letter once fails
+- [x] Two sum: hanging a coat before asking can return the same index twice
+- [x] Longest run: all coats hang there from the start. Starting in the middle of a run opens a pop-up
+- [x] Sum k: running totals as keys, with coat 0 there from the start
+- [ ] Dinesh has reviewed the page
 
 ## Lantern Line: linked lists by hand
 

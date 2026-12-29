@@ -3,7 +3,8 @@
 //   topic, learnLabel, handsLabel, checkLabel, printHint: names for this page.
 //   lessons: { title, ask, win, begin(), done(state, event) }.   event: { op, refused, ghost, undone }.
 //   tasks:   see snowman-tasks.js.
-//   apply(state, op, task): { state, text, lost, why, junk } or { refuse: [title, text] }.
+//   apply(state, op, task): { state, text, lost, why, junk, oops } or { refuse: [title, text] }.
+//            oops: [title, text] is a move that worked but was a mistake. It opens a pop-up with Undo.
 //   build(state), draw(state, frozen), animate(op, before, after, result), release(), spot(op, state): the part a pop-up points at.
 //   describe(op, result, before, after): one sentence after a good move.   guess(op, before, after): { text, options, right } or null.
 //   counts(state): [[name, number], ...].
@@ -75,7 +76,7 @@ window.Workshop = page => {
   function commit(op, r, opening = "") {
     const mine = ++turn, before = state;
     moves.length = at;
-    moves.push({ op, text: r.text, before, after: r.state, r, bad: r.lost != null });
+    moves.push({ op, text: r.text, before, after: r.state, r, bad: r.lost != null || !!r.oops });
     at++;
     state = r.state;
     checked = false;
@@ -87,6 +88,10 @@ window.Workshop = page => {
     if (r.lost != null) {
       event.ghost = true;
       setTimeout(() => { if (mine === turn) warn("You just lost " + r.lost, r.why, page.spot(op, before), true); }, still.matches ? 0 : 1150);
+    }
+    if (r.oops) {
+      event.ghost = true;
+      setTimeout(() => { if (mine === turn) warn(...r.oops, page.spot(op, before), true); }, still.matches ? 0 : 750);
     }
     learned(op, r);
   }

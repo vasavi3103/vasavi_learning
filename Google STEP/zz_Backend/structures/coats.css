@@ -1,0 +1,15 @@
+/* The coat room. Loaded after lantern-list.css, lodge.css, snowman.css and lift.css, which hold the shared cards, flags, boards, rope cards and sled. */
+.boards { fill: #7B4F37; } .planks { fill: none; stroke: #4F3022; stroke-width: 2; opacity: .6; }
+.hook { cursor: default; } .peghook { stroke-width: 5; }
+.wool, .tag, .pocket { stroke-width: 2.6; } .seam { fill: none; stroke: var(--pen); stroke-width: 2; stroke-linecap: round; opacity: .55; }
+.tag { fill: #FFF1CC; } .pocket { fill: #FFFDF6; }
+.coat .word, .air .cloak .word { font-size: 17px; } .cloak .word.value { font-size: 15px; }
+.cloak { transform-box: fill-box; transform-origin: 50% 0; }
+.coat { cursor: default; } #stage:is([data-mode="set"], [data-mode="run"], [data-mode="sum"]) .coat { cursor: grab; } .coat.is-held { cursor: grabbing; pointer-events: none; }
+.sign { font-size: 18px !important; } .does { font-size: 13px; }
+
+#stage[data-from="card"]:is([data-mode="set"], [data-mode="count"], [data-mode="two"]) .hook > .ring, #stage[data-from="coat"][data-mode="set"] .sled > .ring { opacity: .7; }
+#stage[data-from="card"]:is([data-mode="run"], [data-mode="sum"]) .board .ring, #stage[data-from="coat"]:is([data-mode="run"], [data-mode="sum"]) .board .ring { opacity: .7; }
+#stage[data-mode="run"] [data-part="b_best"] .ring, #stage[data-mode="sum"][data-from="card"] [data-part="b_ans"] .ring, #stage[data-mode="sum"][data-from="coat"] [data-part="b_sum"] .ring { opacity: 0 !important; }
+#stage:not(.is-picking) :is(.hook, .board):not(:focus-visible) .ring { opacity: 0; }
+#stage:not(.is-picking) .coat:is(:hover, :focus-visible) .ring { opacity: 1; }
