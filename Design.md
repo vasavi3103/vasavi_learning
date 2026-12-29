@@ -197,9 +197,9 @@ Every HTML guide, lesson or reference page uses a **single reading column**: one
 
 ---
 
-## Lantern Line (work in progress)
+## Data structures by hand (work in progress)
 
-`Google STEP/linked_list.html` uses the same palette with a rounder shape: pill controls and 28px cards. Its visual rules are in `AGENTS.md`, “Lantern Line”.
+`Google STEP/data_structures.html` and the pages in `Google STEP/zz_Backend/structures/` use the same palette with a rounder shape: pill controls and 28px cards. Their rules are in `AGENTS.md`, “Data structures by hand” and “Lantern Line”.
 
 ## Accessibility
 

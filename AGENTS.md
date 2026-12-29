@@ -36,6 +36,8 @@ Vasavi Files/
 ├── Google STEP/
 │   ├── README.html            ← Visual guide to Google STEP (pipeline, life, perks)
 │   ├── sprint_tracker.html    ← Interactive 24-day winter DSA sprint tracker
+│   ├── data_structures.html   ← Main page: pick a data structure to learn by hand
+│   ├── zz_Backend/structures/ ← One page per data structure (linked_list.html is ready), and hub.css, hub.js
 │   ├── zz_Backend/            ← Tracker scripts and styles, mentor guide, vasavi_progress.md (her pasted progress)
 │   └── README.md              ← Markdown version with the day-by-day syllabus
 ├── AGENTS.md
@@ -93,9 +95,36 @@ Vasavi Files/
 - Authored guides also use `data-guide-ui` on `<html>`, `assets/guide-ui.css` and `assets/guide-theme.js` as documented in Design.md. Reuse those assets for theme icons and shared UI behavior instead of copying theme implementations into new guides.
 - The design was originally extracted from `Development/Dice Roll/prep/study_guide.html`.
 
-## Lantern Line: linked lists by hand (🚧 work in progress)
+## Data structures by hand (🚧 the main job now)
 
-Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29. Files: `Google STEP/linked_list.html`, `zz_Backend/lantern-list.css`, `zz_Backend/lantern-list.js`, `zz_Backend/lantern-tour.js`. It is not linked from any page yet.
+Dinesh made this the main job on 2026-12-29. Every data structure gets a page like the linked list one: Vasavi moves it by hand, checks it, then writes the C++.
+
+**Where things go**
+- `Google STEP/data_structures.html` lists every structure. It is the only one of these pages in that folder, because Dinesh wants the folder clean.
+- Each structure's page, styles and scripts go in `Google STEP/zz_Backend/structures/`. Paths there start with `../../../assets/` and `../step-palette.css`. The link at the top left goes back to `../../data_structures.html`.
+- Do not tie these pages to the sprint tracker. A January tracker may replace it in a few weeks.
+- To open a structure on the main page, turn its `<li class="tile">` into the same `<a class="tile is-open">` as Linked lists, with its two storage keys and its number of tasks. `hub.js` only reads those keys.
+
+**How to choose the picture**
+- Lanterns are only for linked lists. Each structure needs its own object whose real behaviour follows that structure's rule, so a wrong move looks wrong.
+- All of them share the winter night, the outlined drawings, and the flow, pop-ups, tutorial and style rules under “Lantern Line”.
+
+| Structure | Picture | Why it fits | State |
+|---|---|---|---|
+| Linked list | Lanterns and wires | Light reaches only what `head` can reach | Ready |
+| Array | Windows of one long lodge, numbered from 0 | One block, fixed size; writing on a window wipes the old number | Next: plan not approved yet |
+| Stack | Hats on a snowman | Only the top hat can come off | Idea |
+| Queue | People waiting for a ski lift | Join at the back, leave from the front | Idea |
+| Hash table | Coats on numbered hooks | The key gives the hook; two coats can share one | Idea |
+| Binary tree | Ski trails that split in two | Every place has at most a left and a right | Idea |
+| Heap | A hanging mobile | Every ball is at least as big as the two below it | Idea |
+| Graph | Villages joined by roads | Any place can join any other | Idea |
+
+**For every structure:** write a plan, wait for Dinesh's approval, build it, test it, then wait for Dinesh's review before the next one.
+
+## Lantern Line: linked lists by hand
+
+Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29. Files in `Google STEP/zz_Backend/structures/`: `linked_list.html`, `lantern-list.css`, `lantern-list.js`, `lantern-tour.js`. It opens from `Google STEP/data_structures.html`.
 
 **The idea, which must not change**
 - It is not an animation to watch. Vasavi moves the pointers herself, and **each move is one line of C++**.
@@ -118,6 +147,8 @@ Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29.
 - Colors come from `step-palette.css`. Gold means light or the next action. Red wavy underline marks a line that lost something. Never use color alone.
 - Drawings have a 3px navy outline and flat fills. Wires swing on springs. Respect reduced motion.
 - Every plug and tag must work by dragging, by tap then tap, and with the keyboard (Enter, Tab, Enter, Escape).
+- Every wrong move opens a small pop-up beside its lantern. `refuse()` is for a move the code could not write, so nothing changes. `warn()` with **Undo this move** is for a move C++ allows but that loses a lantern, makes a circle, leaks memory or leaves a dangling pointer.
+- Tags that lead nowhere wait on the `nullptr` sign, labelled “unused pointers”.
 - Messages are one to three short, plain sentences: what happened, then what to think about.
 
 **How the code is laid out** (`lantern-list.js`)
@@ -125,7 +156,7 @@ Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29.
 - `move()` changes one pointer and `ways()` finds the shortest C++ expression for a lantern. `layout()` places the lanterns, and wires are drawn behind them.
 - In each `code`, `[[answer¦another answer]]` marks a blank, and `tips` has one hint per blank in the same order. `tidy()` ignores spaces, `NULL` or `nullptr`, and the order around `==` and `!=`. If you add an accepted answer, compile the function with it.
 - Finished lanterns are saved in `lantern-done-v1` and finished code in `lantern-code-v1`; keep both keys.
-- `lantern-tour.js` is the six-step tutorial with **Back** and **Next**. It opens on the first visit (`lantern-tour-v1`) and from **How it works**. Its drawings come from `window.lanternArt`, so both files stay in step.
+- `lantern-tour.js` is the eight-step tutorial with **Back** and **Next**. It opens on the first visit (`lantern-tour-v1`) and from **How it works**. Its drawings come from `window.lanternArt`, so both files stay in step.
 - To add a task, add one entry to `TASKS` and test it at every list size and place.
 
 **For whoever continues:** after any change, solve every task at its smallest size and at 7 lanterns, try one wrong order, and look at 320, 390 and 1366px in both themes. Compile the C++ in `TASKS` if you edit it. Do not commit or push without asking Dinesh.
@@ -138,8 +169,10 @@ Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29.
 - [x] Checked in Chrome: every task at every size and place, drag, tap, 320 to 1920px, contrast, reduced motion; C++ functions compiled and tested
 - [x] Dinesh approved the page (commit `080b1b3`)
 - [x] Tutorial built and checked in Chrome
-- [ ] Dinesh has reviewed the tutorial
-- [ ] Linked from the tracker or roadmap (ask Dinesh where)
+- [x] Dinesh approved the tutorial (commit `278207f`)
+- [x] Pop-ups for wrong moves, the “unused pointers” label and two more tutorial steps
+- [x] Dinesh approved the pop-ups
+- [x] Opens from the main data structures page
 - [ ] Tried on a real phone
 
 ## Progress so far (update as she goes)

@@ -1,6 +1,6 @@
 # Repository context
 
-Last updated: 2026-12-26.
+Last updated: 2026-12-29.
 
 Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of a chat. It provides background so agents can open only the files relevant to the task. Source files and the user's latest message take precedence over an outdated snapshot. This document summarizes the repo; it does not replace inspecting code before editing or reviewing it.
 
@@ -40,7 +40,8 @@ Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of 
 | `Google STEP/README.html` | Personalized visual roadmap, preparation routine, program overview, selection, intern life, timeline, resources and video watchlist. |
 | `Google STEP/sprint_tracker.html` | Daily DSA problems, quiz-gated ticks, animated solution walkthroughs, notes, filters, metrics and focus timer. |
 | `Google STEP/stl_essentials.html` | Vasavi’s visual STL guide, linked from the roadmap and sprint tracker. Built by a scratch script from tested `.cpp` examples; edit the page directly now. |
-| `Google STEP/linked_list.html` | 🚧 Lantern Line: Vasavi moves linked list pointers by hand, checks her line, then fills in the C++ function. Not linked yet. Rules and status are in `AGENTS.md`. |
+| `Google STEP/data_structures.html` | 🚧 **Main job now.** Lists every data structure. Linked lists is open and Arrays is next. Not linked from the other STEP pages yet. Rules and status are in `AGENTS.md`, “Data structures by hand”. |
+| `Google STEP/zz_Backend/structures/` | One hands-on page per structure. `linked_list.html` is Lantern Line: Vasavi moves the pointers by hand, checks the list, then fills in the C++ function. |
 | `Google STEP/zz_Backend/` | Mentor guide, Markdown syllabus, link audit, and STEP styles/scripts. |
 
 ## Teaching and learner progress

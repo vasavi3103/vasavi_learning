@@ -1,0 +1,48 @@
+/* The page that lists every data structure. Colors come from step-palette.css. */
+:root {
+  --sky-1: light-dark(#23486B, #0A1626); --sky-2: light-dark(#6C7FA6, #16314A); --sky-3: light-dark(#E9A98F, #2C5265);
+  --far: light-dark(#5A7397, #1B3A50); --caps: light-dark(#DCE4F2, #5F8296); --mid: light-dark(#3C5F78, #143043);
+  --pine: light-dark(#1F4854, #0C2230); --snow: light-dark(#A9C0D3, #28485B); --drift: light-dark(#C3D5E2, #345669);
+  --pen: #14213A; --wood: #8A5A3C;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--font-body); }
+.night { position: relative; overflow: hidden; height: clamp(330px, 24vw, 470px); margin: 14px 14px 0; border-radius: 28px; background: linear-gradient(var(--sky-1), var(--sky-2) 42%, var(--sky-3) 70%); }
+.land { position: absolute; left: 0; top: -11.5vw; width: 100%; height: auto; }
+.stars { fill: #FFF6DA; } .far { fill: var(--far); } .caps { fill: var(--caps); } .mid { fill: var(--mid); }
+.pines { fill: var(--pine); } #pine { transform: translate(-200px, 0); } .snow { fill: var(--snow); } .drift { fill: var(--drift); }
+.intro { position: relative; width: min(100% - 40px, 1140px); margin: auto; padding-top: 44px; color: var(--hero-fg); }
+.intro h1 { max-width: 11em; margin: 0 0 8px; padding-right: 48px; font: 800 clamp(2rem, 4.6vw, 3.4rem)/1.04 var(--font-display); letter-spacing: -.035em; text-shadow: 0 2px 14px #10203888; }
+.intro p { margin: 0; font-size: 1.1rem; text-shadow: 0 1px 8px #102038; }
+
+/* Bright and lifting: open. Grey: not open yet. The words say it too. */
+.shelf { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 18px; width: min(100% - 40px, 1140px); margin: -110px auto 48px; padding: 0; list-style: none; }
+.shelf > li { display: grid; }
+.tile { display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; overflow: hidden; padding-bottom: 20px; color: var(--ink); background: var(--surface); border-radius: 28px; box-shadow: var(--shadow); text-decoration: none; }
+.tile svg { display: block; width: 100%; background: linear-gradient(var(--sky-1), var(--sky-2) 60%, var(--sky-3)); }
+.tile:not(.is-open) svg { filter: saturate(.3) brightness(.82); }
+.tile h2 { margin: 16px 22px 2px; font: 800 1.45rem/1.15 var(--font-display); letter-spacing: -.025em; }
+.tile p { margin: 0 22px 14px; color: var(--ink-2); }
+.state { justify-self: start; margin: 0 22px; padding: 5px 14px; font-size: .92rem; font-weight: 700; color: var(--muted); border: 1.5px solid var(--border); border-radius: 999px; }
+.is-open .state { color: var(--on-ember); background: var(--ember); border-color: var(--ember); }
+.is-open.is-done .state { color: #10261F; background: var(--mint); border-color: var(--mint); }
+.is-open { transition: transform .25s; }
+.is-open:hover { transform: translateY(-5px); }
+.is-open:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+/* Drawings */
+.ln { stroke: var(--pen); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+path.ln:not([fill]) { fill: none; }
+.ln.wood { fill: var(--wood) !important; } .ln.white { fill: #F4F9FC !important; }
+.pole { stroke: var(--pen); stroke-width: 9; fill: none; stroke-linecap: round; } .pole + .pole { stroke: var(--wood); stroke-width: 4; }
+.wire { fill: none; stroke: var(--pen); stroke-width: 7; stroke-linecap: round; } .wire.in { stroke: #FFCB58; stroke-width: 3.5; }
+.tile text { font-family: var(--font-mono); font-weight: 600; text-anchor: middle; }
+.dark { fill: #252030; } .lite { fill: #FFFDF6; paint-order: stroke; stroke: var(--pen); stroke-width: 4px; stroke-linejoin: round; }
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .night { height: 270px; margin: 8px 8px 0; }
+  .intro { padding-top: 30px; }
+  .shelf { margin-top: -80px; gap: 14px; }
+}
+@media (max-width: 1000px) { .caps { display: none; } .land { inset: 0; height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .is-open:hover { transform: none; } }

@@ -6,6 +6,13 @@ At the start of every chat in this repo, read these root files before exploring 
 2. `context.md` — current repo overview, recent work, and recorded progress.
 3. `about-me.md` (if it exists; local and gitignored) — identifies who owns this local clone (`Vasavi` or `Dinesh`) and their personal preferences. If `about-me.md` is missing or empty, ask who is speaking instead of assuming.
 
+## Main job now: data structures by hand
+
+Dinesh made this the main job on 2026-12-29: one hands-on page for every data structure, like the finished linked list page. Read `AGENTS.md`, “Data structures by hand”, before touching it. Arrays is next, and Dinesh must approve its plan before anyone builds it.
+
+- `Google STEP/data_structures.html` is the main page and the only one of these in that folder.
+- Every page for one structure, with its styles and scripts, goes in `Google STEP/zz_Backend/structures/`.
+
 ## HTML layout
 
 HTML pages use a single reading column, never a two-column layout for learning content (see `Design.md`, “Layout: one reading column”).

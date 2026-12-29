@@ -2,7 +2,7 @@
 // Each picture has two states, a and b, and switches between them.
 (() => {
   const $ = id => document.getElementById(id);
-  const { LAMP, HEAD, PLUG } = window.lanternArt, SEEN = "lantern-tour-v1", K = .86;
+  const { LAMP, HEAD, PLUG, SIGN, TAGS } = window.lanternArt, SEEN = "lantern-tour-v1", K = .86;
   const dialog = $("tour"), pic = $("tourPic"), still = matchMedia("(prefers-reduced-motion: reduce)");
 
   const lamp = (x, y, value, a, b = a) => `<g transform="translate(${x} ${y}) scale(${K})"><g data-base="lantern" data-a="${a}" data-b="${b}">${LAMP.replace("></text>", ">" + value + "</text>")}</g></g>`;
@@ -32,8 +32,16 @@
       text: "Names like temp, prev and curr sit on a lantern. Moving a tag to another lantern is a line of code too.",
       art: () => wire(48, 96, [160, 108]) + wire(160, 108, [285, 108]) + wire(285, 108, [410, 108]) + head(...H) + lamp(160, 108, 20, "is-lit") + lamp(285, 108, 30, "is-lit") + lamp(410, 108, 40, "is-lit") +
         `<g class="glide" style="--a:translate(165px,18px);--b:translate(290px,18px)"><path class="stroke" style="fill:#BFEBDD" d="M-24-14H24A11 11 0 0 1 35-3V3A11 11 0 0 1 24 14H7L0 22-7 14H-24A11 11 0 0 1-35 3V-3A11 11 0 0 1-24-14Z"/><text class="name" y="6">temp</text></g>` + words("temp = temp->next;") },
+    { title: "Unused pointers wait here",
+      text: "Some tasks give you a pointer that you haven’t used yet. It waits on the nullptr sign, because it doesn’t lead to any lantern. Move it when you need it.",
+      art: () => wire(48, 96, [165, 108]) + wire(165, 108, null) + head(...H) + lamp(165, 108, 20, "is-lit") +
+        `<g transform="translate(365 104) scale(${K})">${SIGN}</g><text class="words only-a" x="365" y="222">unused pointers</text>` +
+        `<g class="glide" style="--a:translate(365px,46px);--b:translate(170px,18px)"><path class="stroke" style="fill:#FFC9BC" d="M-24-14H24A11 11 0 0 1 35-3V3A11 11 0 0 1 24 14H7L0 22-7 14H-24A11 11 0 0 1-35 3V-3A11 11 0 0 1-24-14Z"/><text class="name" y="6">gone</text></g>` + words("gone = head;", "only-b") },
+    { title: "Names you will see",
+      text: "These are the pointer names in the eight tasks. Each task uses only a few of them, and the same names are in its code.",
+      names: { head: "leads to the first lantern", newnode: "holds the new lantern", temp: "walks along the list", gone: "holds the one to delete", "prev, curr": "the one before, the current one", nxt: "saves the next one", "slow, fast": "take one step, take two" } },
     { title: "Make a move",
-      text: "Drag a plug or a tag onto a lantern. You can also tap it, then tap the lantern. If a move goes wrong, press Undo.",
+      text: "Drag a plug or a tag onto a lantern. You can also tap it, then tap the lantern. If a move is wrong, a pop-up tells you why.",
       art: () => wire(140, 100, null, false, "only-a") + wire(140, 100, [340, 100], false, "only-b") + lamp(140, 100, 10, "") + lamp(340, 100, 20, "is-lit") +
         (plugs += `<g class="glide" style="--a:translate(122px,180px);--b:translate(290px,104px)"><path class="stroke" style="fill:#FFFDF6" d="M0 0V26L7 20 12 31 18 28 13 18H22Z"/></g>`, "") },
     { title: "Check it, then write it",
@@ -53,7 +61,10 @@
     at = Math.max(0, Math.min(STEPS.length - 1, i));
     clearInterval(timer);
     plugs = "";
-    const art = STEPS[at].art();
+    const list = STEPS[at].names, art = list ? "" : STEPS[at].art();
+    pic.toggleAttribute("hidden", !!list);
+    $("tourNames").hidden = !list;
+    $("tourNames").innerHTML = Object.entries(list || {}).map(([name, use]) => `<div><dt style="background:${TAGS[name.split(",")[0]] || "#FFF1CC"}">${name}</dt><dd>${use}</dd></div>`).join("");
     pic.innerHTML = '<path class="mid" d="M0 118q110-34 230-12t250-16v170H0Z"/><path class="snow" d="M0 146q130-26 260-8t220-10v130H0Z"/>' + art + plugs;
     $("tourTitle").textContent = STEPS[at].title;
     $("tourText").textContent = STEPS[at].text;

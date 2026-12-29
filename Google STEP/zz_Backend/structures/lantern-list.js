@@ -262,6 +262,12 @@
     const seen = reach(list.vars.head), end = seen.length ? list.next[seen.at(-1)] : null;
     return !!end && seen.includes(end);
   }
+  // A circle anywhere, even one that head can't reach yet.
+  const circles = () => nodes().some(n => {
+    if (list.freed.includes(n)) return false;
+    const seen = reach(n), end = list.next[seen.at(-1)];
+    return !!end && seen.includes(end);
+  });
   // Every way to write a lantern (or nullptr) from the pointers she has, shortest first.
   function ways(node, first) {
     const names = [...task().names];
@@ -301,15 +307,21 @@
     const t = task(), tag = isVar(who), last = now(who);
     // In a loop of two lanterns, fast's two steps bring it back to where it was. That still counts.
     const round = t.looks && who === "fast" && target && list.next[list.next[last]] === target;
-    if (last === target && !round) return say(target ? "It’s already there." : "It’s already nullptr.");
-    if (tag && list.freed.includes(target)) return say("That lantern has been deleted.");
+    const from = tag ? target || last : who;   // The lantern a pop-up points at.
+    if (list.freed.includes(target)) return refuse("That lantern is deleted", "Its memory is gone, so no pointer should lead there. Using it could crash your program.", target);
+    if (last === target && !round) return refuse("Nothing changed", (tag ? who : v(who) + "’s next") + (target ? " already leads to " + v(target) + "." : " is already nullptr."), from);
 
     // The left side: a pointer, or the wire of a lantern that a pointer is standing on.
     let left = who;
     if (!tag) {
       const way = ways(who)[0];
-      if (!way) return say("Nothing leads to " + v(who) + " any more, so your code can’t change its wire.");
-      if (way[0] > 0) return say("No tag is on " + v(who) + ", so its wire is out of reach. " + (t.vars?.temp !== undefined ? "Walk temp there first." : "Move a tag there first."));
+      if (!way) return refuse(v(who) + " is lost", "No pointer leads to " + v(who) + " any more, so your code can’t change its wire. Undo and save it first.", who);
+      if (way[0] > 0) {
+        const temp = list.vars.temp;
+        return refuse("You can’t change " + v(who) + " yet", temp ? "temp is on " + v(temp) + ", not on " + v(who) + ". Move temp to " + v(who) + " first, then change its wire." :
+          temp === null ? "temp is nullptr, so it isn’t on any lantern. Start it from head again." :
+          setup.task === "front" ? "No pointer is on " + v(who) + ". You only need the wires of head and newnode here." : "No pointer is on " + v(who) + ", so your code can’t reach its wire. Which tag could stand there?", who);
+      }
       left = way[1] + "->next";
     }
     // The right side: the shortest way to name the target.
@@ -317,32 +329,37 @@
     if (!target && !tag) right = list.vars[t.nullName] === null ? t.nullName : "nullptr";
     else {
       const way = ways(target, tag ? who : undefined)[0];
-      if (target && !way) return say("Nothing leads to " + v(target) + " any more, so your code has no way to name it. Undo and try another order.");
+      if (target && !way) return refuse(v(target) + " is lost", "No pointer leads to " + v(target) + " any more, so your code has no way to name it. Undo and try another order.", target);
       if (way && way[0] > 2 && target) {
         const behind = tag && last && reach(target).includes(last);
-        return say(behind ? "A singly linked list only goes forward. To go back, start from head again." : "That would need " + write(way) + ". Move one step at a time, the way a loop does.");
+        return refuse(behind ? "You can’t go back" : "That’s too far in one move", behind ? "Each wire leads only forward. To go back, start from head again." : "That would need " + write(way) + ". Move one step at a time, the way a loop does.", target);
       }
       right = way && way[0] <= 2 ? write(way) : "nullptr";
     }
     if (t.looks && tag && who !== "head") {
       const one = list.next[last] ?? null, two = one ? list.next[one] ?? null : null;
-      if (who === "slow" && list.steps.slow > list.steps.fast) return say("slow has taken its step. Now it’s fast’s turn.");
-      if (who === "fast" && list.steps.fast >= list.steps.slow) return say("Let slow take its step first, so the rounds are easy to count.");
-      if (who === "slow" && target !== one) return say("slow takes only one step in each round.");
-      if (who === "fast" && target !== two) return say("fast has to take two steps, no more and no less.");
+      if (who === "slow" && list.steps.slow > list.steps.fast) return refuse("It’s fast’s turn", "slow has taken its step in this round. Now move fast by two.", from);
+      if (who === "fast" && list.steps.fast >= list.steps.slow) return refuse("It’s slow’s turn", "Let slow take its one step first, so the rounds are easy to count.", from);
+      if (who === "slow" && target !== one) return refuse("slow takes one step", "Move slow only to the next lantern in each round.", from);
+      if (who === "fast" && target !== two) return refuse("fast takes two steps", "Follow the wire two times from fast. No more and no less.", from);
       right = who + (who === "slow" ? "->next" : "->next->next");
     }
 
-    const before = lost().length, looped = loops();
+    const before = lost().length, looped = circles();
     const good = save(() => {
       if (tag) list.vars[who] = target; else list.next[who] = target;
       if (who in list.steps) list.steps[who]++;
     });
     const gone = lost();
-    finish(left + " = " + right + ";", gone.length > before || (loops() && !looped),
-      gone.length > before ? tellLost(gone) :
-      loops() && !looped ? "The wire goes round in a circle now. A while loop on this list would never reach nullptr." :
+    const ring = circles() && !looped, many = gone.length > 1, out = t.frees === undefined ? null : at(t.frees);
+    const alarm = gone.length > before ? (gone.length === 1 && gone[0] === out ?
+        ["Memory leak", v(out) + " is out of the list, but no pointer leads to it, so nobody can delete it. What could have held it?"] :
+        ["You lost " + names(gone), "No pointer leads to " + (many ? "them" : "it") + " now, so your program can’t find " + (many ? "them" : "it") + ". What should you have saved or joined first?"]) :
+      ring ? [who === target ? v(who) + " leads to itself" : "The wires make a circle", "A while loop here would go round forever and never reach nullptr."] : null;
+    finish(left + " = " + right + ";", !!alarm,
+      alarm ? (ring ? "The wires go round in a circle." : names(gone) + (many ? " are lost." : " is lost.")) + " Press Undo to try another way." :
       good && good.who === who && good.to === target && good.done ? good.done : "Moved. If you think you’re finished, press " + (t.looks ? "Check my answer." : "Check my list."));
+    if (alarm) warn(...alarm, gone.length > before ? gone[0] : from, true);
   }
   function tellLost(gone) {
     const many = gone.length > 1, target = task().frees;
@@ -351,11 +368,14 @@
   }
   function free() {
     const node = list.vars.gone;
-    if (!node || list.freed.includes(node)) return;
+    if (!node) return refuse("Nothing to delete", "gone is nullptr, so it isn’t holding a lantern. Move it to the one you want to delete.", null);
+    if (list.freed.includes(node)) return refuse("Already deleted", "Deleting the same node twice can crash your program.", node);
     const used = [...reach(list.vars.head)].includes(node) || list.vars.head === node, before = lost().length;
     save(() => { list.freed.push(node); });
     const cut = lost().length > before;
-    finish("delete gone;", used || cut, used || cut ? "Too early. " + (list.vars.head === node ? "head" : "A wire in the list") + " still leads to the place where " + v(node) + " was. That’s a dangling pointer. Move it before you delete." : v(node) + " is deleted.");
+    const early = used || cut;
+    finish("delete gone;", early, early ? v(node) + " was deleted too early. Press Undo to try another way." : v(node) + " is deleted.");
+    if (early) warn("You deleted " + v(node) + " too early", (list.vars.head === node ? "head" : "A wire in the list") + " still leads to where it was. That’s a dangling pointer. Move it first, then delete.", node, true);
   }
   function finish(text, bad, message) {
     lines.push({ text, bad });
@@ -365,6 +385,33 @@
     say(message, bad ? "wrong" : "");
     clearOutput();
     draw();
+  }
+
+  // ---------- Pop-ups ----------
+  // refuse: the code can't be written, so nothing moved. warn: C++ allows it, but it broke something.
+  let noticeFrom = null;
+  const refuse = (title, text, node) => { say("That move didn’t happen. Try another one."); warn(title, text, node, false); };
+  function warn(title, text, node, canUndo) {
+    const box = $("notice"), spot = spots[node] || spots.null || spots.head, k = size.k;
+    $("noticeTitle").textContent = title;
+    $("noticeText").textContent = text;
+    $("noticeUndo").hidden = !canUndo;
+    box.hidden = false;
+    const w = box.offsetWidth, h = box.offsetHeight, left = Math.max(12, Math.min(size.w - w - 12, spot.x - w / 2));
+    // Above the lantern when there is room, or below it.
+    const above = spot.y - 128 * k - h, below = above < 8 && spot.y + 70 * k + h < size.h;
+    box.classList.toggle("is-below", below);
+    box.style.left = left + "px";
+    box.style.top = (below ? spot.y + 70 * k : Math.max(8, above)) + "px";
+    box.style.setProperty("--tip", Math.max(28, Math.min(w - 28, spot.x - left)) + "px");
+    noticeFrom = svg.contains(document.activeElement) && document.activeElement.matches(":focus-visible") ? document.activeElement : null;
+    if (noticeFrom) $("noticeOk").focus({ preventScroll: true });
+    if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" });
+  }
+  function closeNotice() {
+    $("notice").hidden = true;
+    noticeFrom?.focus({ preventScroll: true });
+    noticeFrom = null;
   }
 
   // ---------- Checking the lanterns ----------
@@ -408,6 +455,7 @@
   // Stops anything that is playing. A replay jumps to its last move.
   function halt() {
     turn++;
+    closeNotice();
     if (!replay) return;
     Object.assign(list, replay);
     replay = null;
@@ -510,6 +558,7 @@
   let turn = 0;   // Goes up whenever she does something, so an old animation knows to stop.
   function start() {
     turn++;
+    closeNotice();
     const t = task(), most = t.place ? t.place.to(setup.old.length) : 0;
     if (t.place) setup.place = Math.min(most, Math.max(t.place.from, setup.place));
     mode = "lamps";
@@ -593,7 +642,11 @@
       <path class="stroke" style="fill:#FFF1CC" d="M-36-35 27-37Q33-37 37-33L49-20Q53-16 49-12L37 0Q33 4 27 4L-36 5Q-43 5-43-2V-28Q-43-35-36-35Z"/><text class="name" x="-1" y="-11">head</text>
       <rect class="stroke" style="fill:var(--brass)" x="-11" y="14" width="22" height="24" rx="6"/>`;
   const PLUG = `<path class="stroke" d="M-5-5H4M-5 5H4"/><path class="body stroke" style="fill:var(--coral)" d="M-25-6q9-6 19-5V11q-11 1-19-5Z"/>`;
-  window.lanternArt = { LAMP, HEAD, PLUG };
+  const SIGN = `
+      <path class="pole" d="M0 96V-6"/><path class="pole" d="M0 96V-6"/><circle class="ring" r="58" cy="-6"/>
+      <rect class="stroke" style="fill:#FFF1CC" x="-43" y="-34" width="86" height="38" rx="11"/><text class="name" y="-10">nullptr</text>
+      <path d="M-34 100Q-24 78 0 80 27 78 36 100Z" fill="#F4F9FC" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round"/>`;
+  window.lanternArt = { LAMP, HEAD, PLUG, SIGN, TAGS };
 
   let size = { k: 1 }, spots = {}, built = "", frame = 0, picked = null, near = null;
   let wires = {}, tags = {};   // What is drawn for each wire and each name tag.
@@ -611,10 +664,7 @@
     make("defs", {}, svg, `<radialGradient id="glow"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".85"/><stop offset=".4" stop-color="#FFCB58" stop-opacity=".34"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>`);
     const behind = make("g", {}, svg);   // Wires run behind the lanterns, so they never hide a number.
     make("g", { id: "lamp-head" }, svg, HEAD);
-    if (signNeeded()) target(make("g", { id: "lamp-null", class: "lantern", role: "button", "aria-label": "nullptr" }, svg, `
-      <path class="pole" d="M0 96V-6"/><path class="pole" d="M0 96V-6"/><circle class="ring" r="58" cy="-6"/>
-      <rect class="stroke" style="fill:#FFF1CC" x="-43" y="-34" width="86" height="38" rx="11"/><text class="name" y="-10">nullptr</text>
-      <path d="M-34 100Q-24 78 0 80 27 78 36 100Z" fill="#F4F9FC" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round"/>`), "null");
+    if (signNeeded()) target(make("g", { id: "lamp-null", class: "lantern", role: "button", "aria-label": "nullptr" }, svg, SIGN + `<text class="unused" y="122">unused pointers</text>`), "null");
     for (const n of nodes()) target(make("g", { id: "lamp-" + n, class: "lantern", role: "button" }, svg, LAMP), n);
     for (const key of ["head", ...nodes()]) {
       const g = make("g", {}, behind);
@@ -710,6 +760,7 @@
       wires[key].el.setAttribute("aria-label", (key === "head" ? "head" : v(key) + "’s next") + " plug, " + (!to ? "nullptr, not plugged in" : broken ? "leads to a deleted lantern" : "goes to " + v(to)));
     }
     for (const name in tags) tags[name].el.setAttribute("aria-label", name + " tag, " + (list.vars[name] ? "on " + v(list.vars[name]) : "nullptr"));
+    $("lamp-null")?.classList.toggle("is-empty", !Object.keys(tags).some(name => list.vars[name] === null));
     writeCode();
     const t = task(), writing = mode === "write", all = revealed === lines.length, has = lampsDone.includes(setup.task), wrote = codeDone.includes(setup.task);
     const hide = { free: t.frees === undefined || writing || checked, check: writing ? codeRight : checked, write: writing || !checked, steps: writing || !checked || (all && !replay), undo: writing, again: writing,
@@ -719,7 +770,6 @@
     $("undo").disabled = !history.length;
     $("undo").classList.toggle("is-wanted", !!lines.at(-1)?.bad);
     $("again").disabled = !history.length;
-    $("free").disabled = !list.vars.gone || list.freed.includes(list.vars.gone);
     $("steps").disabled = !!replay;
     $("next").classList.toggle("go", wrote);
     $("write").classList.toggle("go", !wrote);
@@ -800,7 +850,7 @@
   }
   function pick(who) {
     release();
-    if (mode === "write") return say("You’re writing the code now. Go back to 1. Lanterns to move things.");
+    if (mode === "write") return warn("You’re writing the code now", "Go back to 1. Lanterns to move things.", isVar(who) ? list.vars[who] : who, false);
     halt();
     picked = { who };
     svg.classList.add("is-picking");
@@ -820,7 +870,10 @@
     const who = picked.who, byKey = svg.contains(document.activeElement);
     release();
     move(who, to);
-    if (byKey) part(who).focus({ preventScroll: true });
+    if (byKey) {
+      if ($("notice").hidden) part(who).focus({ preventScroll: true });
+      else noticeFrom = part(who);
+    }
   }
   function grab(who, e) {
     if (e.button) return;
@@ -963,7 +1016,8 @@
 
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
-    if (picked) { release(); say("You put it back."); }
+    if (!$("notice").hidden) closeNotice();
+    else if (picked) { release(); say("You put it back."); }
     else if (!$("panel").hidden) { openPanel(false); $("edit").focus(); }
   });
   $("undo").addEventListener("click", () => { release(); halt(); undo(); });
@@ -976,6 +1030,8 @@
   $("more").addEventListener("click", () => resize(1));
   $("panel").addEventListener("change", () => { if (readPanel()) fillPanel(); });
   $("panel").addEventListener("submit", e => { e.preventDefault(); if (readPanel()) { openPanel(false); $("edit").focus(); } });
+  $("noticeOk").addEventListener("click", closeNotice);
+  $("noticeUndo").addEventListener("click", () => { release(); halt(); undo(); });
   $("check").addEventListener("click", () => { release(); if (mode === "write") checkCode(); else { halt(); check(); } });
   $("blanks").addEventListener("submit", e => { e.preventDefault(); checkCode(); });
   $("blanks").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); checkCode(); } });
@@ -1001,6 +1057,7 @@
     if (night.clientWidth === width) return;
     width = night.clientWidth;
     for (const o of [...Object.values(wires), ...Object.values(tags)]) o.p = null;
+    closeNotice();
     layout();
   }).observe(night);
   document.fonts?.ready.then(layout);

@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lantern Line · Linked Lists by Hand</title>
   <meta name="description" content="Move the pointers of a linked list by hand. Every move writes its line of C++.">
-  <script src="../assets/guide-theme.js"></script>
+  <script src="../../../assets/guide-theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/selection.css">
-  <link rel="stylesheet" href="../assets/guide-ui.css">
-  <link rel="stylesheet" href="zz_Backend/step-palette.css">
-  <link rel="stylesheet" href="zz_Backend/lantern-list.css">
-  <script defer src="zz_Backend/lantern-list.js"></script>
-  <script defer src="zz_Backend/lantern-tour.js"></script>
+  <link rel="stylesheet" href="../../../assets/selection.css">
+  <link rel="stylesheet" href="../../../assets/guide-ui.css">
+  <link rel="stylesheet" href="../step-palette.css">
+  <link rel="stylesheet" href="lantern-list.css">
+  <script defer src="lantern-list.js"></script>
+  <script defer src="lantern-tour.js"></script>
 </head>
 <body>
   <nav class="bar" aria-label="Tasks">
-    <a class="home" href="sprint_tracker.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>Sprint tracker</a>
+    <a class="home" href="../../data_structures.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>Data structures</a>
     <div class="tabs" id="tabs"></div>
     <div class="right">
       <button id="how" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.300a3 3 0 1 1 4.400 2.600c-.9.500-1.400 1.100-1.400 2.100M12 17.300h.01"/><circle cx="12" cy="12" r="9.300"/></svg><span>How it works</span></button>
@@ -53,6 +53,11 @@
         </div>
       </div>
       <svg id="line" role="group" aria-label="A linked list drawn as lanterns joined by wires"></svg>
+      <div class="notice" id="notice" role="alert" hidden>
+        <b id="noticeTitle"></b>
+        <p id="noticeText"></p>
+        <div><button id="noticeOk" type="button">Got it</button><button id="noticeUndo" class="go" type="button">Undo this move</button></div>
+      </div>
       <form class="panel" id="panel" aria-label="Make your own list" hidden>
         <div class="row"><b id="countLabel">Lanterns</b>
           <span class="stepper" role="group" aria-labelledby="countLabel"><button id="fewer" type="button" aria-label="One lantern fewer">−</button><output id="count"></output><button id="more" type="button" aria-label="One lantern more">+</button></span></div>
@@ -105,6 +110,7 @@
 
   <dialog class="tour" id="tour" aria-labelledby="tourTitle" aria-describedby="tourText">
     <button id="tourClose" type="button" aria-label="Close the tutorial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <dl class="tour-names" id="tourNames" hidden></dl>
     <svg class="tour-art" id="tourPic" viewBox="0 -42 480 284" aria-hidden="true" focusable="false"></svg>
     <div class="tour-in">
       <div aria-live="polite">
