@@ -13,7 +13,7 @@ window.Blanks = (() => {
     let n = 0;
     box.innerHTML = code.replace(/ {4}/g, "\t").split(MARK).map((bit, i) => {
       if (i % 2 === 0) return paint(bit);
-      const size = Math.max(8, bit.split("¦")[0].length + 3);
+      const size = Math.max(8, ...bit.split("¦").map(a => a.length + 2));
       return `<input aria-label="Blank ${++n}" style="width:calc(${size}ch + 18px)" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">`;
     }).join("");
     [...box.querySelectorAll("input")].forEach((el, i) => {

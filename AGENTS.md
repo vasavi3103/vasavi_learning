@@ -114,8 +114,8 @@ Dinesh made this the main job on 2026-12-29. Every data structure gets a page li
 | Structure | Picture | Why it fits | State |
 |---|---|---|---|
 | Linked list | Lanterns and wires | Light reaches only what `head` can reach | Ready |
-| Array | Windows of one long lodge, numbered from 0 | One block, fixed size; writing on a window wipes the old number | 🚧 First part built: Learn the Lodge and Reverse |
-| Stack | Hats on a snowman | Only the top hat can come off | Idea |
+| Array | Windows of one long lodge, numbered from 0 | One block, fixed size; writing on a window wipes the old number | Ready |
+| Stack | Hats on a snowman | Only the top hat can come off | Next: plan not approved yet |
 | Queue | People waiting for a ski lift | Join at the back, leave from the front | Idea |
 | Hash table | Coats on numbered hooks | The key gives the hook; two coats can share one | Idea |
 | Binary tree | Ski trails that split in two | Every place has at most a left and a right | Idea |
@@ -124,7 +124,7 @@ Dinesh made this the main job on 2026-12-29. Every data structure gets a page li
 
 **For every structure:** write a plan, wait for Dinesh's approval, build it, test it, then wait for Dinesh's review before the next one.
 
-## The Frosted Lodge: arrays by hand (🚧 work in progress)
+## The Frosted Lodge: arrays by hand
 
 Dinesh approved the lodge idea and this plan on 2026-12-29. Files in `zz_Backend/structures/`: `arrays.html`, `lodge.css` (loaded after `lantern-list.css`, which holds the shared parts), `lodge-art.js` (drawings and positions), `lodge-model.js` (the rules, no drawing), `lodge-tasks.js`, `lodge-tour.js` (Learn the Lodge) and `lodge.js` (dragging, clicking, keyboard, undo, replay). `blanks.js` checks the code blanks and any new page can use it.
 
@@ -138,18 +138,14 @@ Dinesh approved the lodge idea and this plan on 2026-12-29. Files in `zz_Backend
 
 **Tasks, in this order**
 - [x] Learn the Lodge (7 lessons)
-- [ ] Find the largest: `i`, `best`. Keep each window frosted until `i` reaches it, so she can't just spot the answer (approved)
-- [x] Reverse: `i`, `j`, `temp`
-- [ ] Rotate left by one: `i`, `temp`
-- [ ] Insert in the middle: `i`, `x`, `n`. When the lodge is full, the right answer is a `return;` button with nothing changed
-- [ ] Delete from the middle: `i`, `n`. Stale values stay visible but cold
-- [ ] Move zeros to the end: `i`, `j`, `temp`
-- [ ] Remove duplicates (sorted): `i`, `j`, `n`
-- [ ] Sort 0s, 1s and 2s: `low`, `mid`, `high`, `temp`
-- [ ] A `swap` button for the last tasks, unlocked after she finishes Reverse by hand (approved)
+- [x] Largest: windows stay frosted until `i` reaches them, so she can't just spot the answer. Output prints `best`
+- [x] Reverse, Rotate, Insert, Delete, Move zeros, Duplicates, 0s 1s 2s
+- [x] Insert can be full. Then the right answer is `return n;` with nothing changed
+- [x] `swap` in Move zeros and 0s 1s 2s. It opens after she finishes Reverse by hand
+- [x] Dinesh approved all the tasks on 2026-12-29
 - [ ] Vasavi's three array doubts, once Dinesh names them
 
-**For whoever continues:** Dinesh must review the first part before the other tasks are built. After any change, run every task's `plan()` through the model at sizes 2 to 8 with repeated values and zeros, and check that it causes no ghost. Compile every accepted answer in `code`. When a task is added, raise `data-tasks` for Arrays on the main page.
+**To add a task:** add one entry to `lodge-tasks.js` (the comment at its top explains every field), and raise `data-tasks` for Arrays on the main page. Run its `plan()` through the model at every size with repeated values and zeros: it must cause no ghost and no fixed window number. Compile every accepted answer in `code`. Then solve it once with the mouse.
 
 ## Lantern Line: linked lists by hand
 

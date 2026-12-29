@@ -40,7 +40,7 @@ Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of 
 | `Google STEP/README.html` | Personalized visual roadmap, preparation routine, program overview, selection, intern life, timeline, resources and video watchlist. |
 | `Google STEP/sprint_tracker.html` | Daily DSA problems, quiz-gated ticks, animated solution walkthroughs, notes, filters, metrics and focus timer. |
 | `Google STEP/stl_essentials.html` | Vasavi’s visual STL guide, linked from the roadmap and sprint tracker. Built by a scratch script from tested `.cpp` examples; edit the page directly now. |
-| `Google STEP/data_structures.html` | 🚧 **Main job now.** Lists every data structure. Linked lists and the first part of Arrays are open. Not linked from the other STEP pages yet. Rules and status are in `AGENTS.md`, “Data structures by hand”. |
+| `Google STEP/data_structures.html` | 🚧 **Main job now.** Lists every data structure. Linked lists and Arrays are open. Not linked from the other STEP pages yet. Rules and status are in `AGENTS.md`, “Data structures by hand”. |
 | `Google STEP/zz_Backend/structures/` | One hands-on page per structure. `linked_list.html` is Lantern Line and `arrays.html` is the Frosted Lodge. Vasavi moves things by hand, checks them, then fills in the C++ function. |
 | `Google STEP/zz_Backend/` | Mentor guide, Markdown syllabus, link audit, and STEP styles/scripts. |
 

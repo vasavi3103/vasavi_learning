@@ -67,6 +67,9 @@
         <div class="row"><b id="countLabel">Windows</b>
           <span class="stepper" role="group" aria-labelledby="countLabel"><button id="fewer" type="button" aria-label="One window fewer">−</button><output id="count"></output><button id="more" type="button" aria-label="One window more">+</button></span></div>
         <div class="vals" id="vals" role="group" aria-label="Values, first to last"></div>
+        <label class="row" id="newRow"><b>New value x</b><input id="newVal" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+        <label class="row" id="placeRow"><b>Place k</b><select id="place"></select></label>
+        <label class="row switch" id="fullRow"><b>The lodge is full</b><input id="full" type="checkbox" role="switch"></label>
         <p id="oops" role="alert"></p>
         <button class="go" type="submit">Done</button>
       </form>
@@ -91,6 +94,8 @@
         <div class="acts">
           <button id="check" class="go" type="button"></button>
           <button id="compare" type="button" aria-pressed="false">Compare two values</button>
+          <button id="swap" type="button" aria-pressed="false" hidden>Swap two values</button>
+          <button id="return" class="mono" type="button" hidden>return n;</button>
           <button id="write" class="go" type="button" hidden>Write the code</button>
           <button id="steps" type="button" hidden>Show my steps</button>
           <button id="back" type="button" hidden>Back</button>

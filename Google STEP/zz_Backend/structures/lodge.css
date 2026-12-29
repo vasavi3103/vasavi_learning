@@ -17,7 +17,7 @@
 @keyframes smoke { 12% { opacity: .62; } 70% { opacity: .25; } to { opacity: 0; transform: translate(34px, -74px) scale(1.25); } }
 
 /* Windows: warm is in use, cold is spare */
-.part { outline: none; cursor: pointer; touch-action: none; }
+.part { outline: none !important; cursor: pointer; touch-action: none; }
 .part .hit { fill: transparent; }
 .window .frame, .board .frame { fill: #6B432C; }
 .glass.is-warm { fill: url(#warm); opacity: 0; transition: opacity .45s; } .glass.is-cold { fill: url(#cold); }
@@ -27,6 +27,7 @@
 .frost { fill: #F6FBFF; opacity: .72; } .fern { fill: none; stroke: #7FA3BC; stroke-width: 1.5; stroke-linecap: round; }
 .window:not(.is-lit) .frost { opacity: .9; }
 .hand { font: 700 47px var(--font-hand); text-anchor: middle; fill: #3A2115; pointer-events: none; }
+.is-frosted .glass.is-warm { opacity: .3 !important; } .is-frosted .frost { opacity: 1; transform: scale(1.75); } .frost { transition: transform .6s, opacity .5s; }
 .is-long .hand { font-size: 37px; }
 .window:not(.is-lit) .hand { fill: #DCE8F0; }
 .plaque { fill: #E3BC8A; } .index { font: 600 16px var(--font-mono); text-anchor: middle; fill: #2B1A12; }
@@ -66,7 +67,9 @@
 
 /* Cards */
 .lesson-at { padding: 9px 17px; color: var(--ink-2); background: var(--bg); border-radius: 999px; }
-#compare[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); }
+.panel .switch input { min-height: 0; height: 26px; width: 46px; padding: 0; } .panel .switch input:checked { background: var(--accent); }
+.panel .switch { justify-content: space-between; width: 100%; color: var(--ink); }
+:is(#compare, #swap)[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); }
 .extras { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--border); }
 #moves { flex: 1; min-width: 0; }
 #moves summary { width: fit-content; padding: 9px 4px; font-weight: 700; color: var(--accent); cursor: pointer; border-radius: 10px; }

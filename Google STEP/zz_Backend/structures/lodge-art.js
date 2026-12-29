@@ -52,8 +52,9 @@ window.LodgeArt = (() => {
       <text class="hand" y="14"></text><rect class="ring" x="-46" y="-49" width="92" height="98" rx="21"/>
       <g transform="translate(0 ${Y.plaque - Y.mid}) rotate(${wob(i, 1.6)})"><path class="ink plaque" d="M-18-11q18-3 37 0l1 21q-20 3-39 0Z"/><text class="index" y="6">${i}</text></g>`;
   const fence = i => `<rect class="hit" x="-46" y="-60" width="92" height="142"/><g transform="translate(0 52)"><path class="ink picket" d="M-44-12 44-15v9L-44-3ZM-44 12l88-3v9l-88 3Z"/>${[-33, -11, 11, 33].map((x, k) => `<path class="ink picket" d="M${x - 7} 30V-${27 + wob(k + i, 3)}l7-9 7 8V30Z"/><path class="ink snowcap" d="M${x - 9}-${26 + wob(k + i, 3)}l9-12 9 11q-9 5-18 1Z"/>`).join("")}</g><text class="out" y="0">outside</text><rect class="ring" x="-46" y="-26" width="92" height="112" rx="21"/>`;
+  const flagWidth = name => Math.max(38, name.length * 10 + 18);
   function flag(name, color) {
-    const w = Math.max(38, name.length * 11 + 20), h = w / 2;
+    const w = flagWidth(name), h = w / 2;
     return `<path class="ink stick" d="M0-49V31"/><path class="hit" d="M${-h - 6}-58h${w + 12}V38h-${w + 12}Z"/><path class="halo" d="M0-46-9-32H${-h}V0H${h}V-32H9Z"/>
       <path class="ink cloth" style="fill:${color}" d="M0-47 8-34H${h - 4}q5 0 4 6l-1 22q0 6-6 6l-${w - 10}-1q-5 0-5-6l1-21q0-6 5-6H-8Z"/><text class="tagname" y="-11">${name}</text>`;
   }
@@ -61,5 +62,5 @@ window.LodgeArt = (() => {
       <path class="ink frame" d="M-56-50q56-5 113 0l1 98q-58 5-115 0Z"/><path class="ink slate" d="M-47-41q47-4 95 0v80q-48 4-95 0Z"/><path class="dusty" d="M-38 27q20-8 36-3m-28-52q14-4 26 0"/>
       <text class="chalk is-name" y="-21">${name}</text><text class="chalk is-value" y="22"></text><path class="ink stub" d="m20 47 18-3 1 6-18 3Z"/><rect class="ring" x="-63" y="-58" width="127" height="114" rx="18"/>`;
   const ghost = v => `<path class="veil" d="M-32 34V-9A32 34 0 0 1 32-9V34l-10-8-11 9L0 26l-11 9-11-9Z"/><circle cx="-10" cy="-20" r="3.4"/><circle cx="10" cy="-20" r="3.4"/><path class="mouth" d="M-4-11q4 4 8 0"/><text class="hand" y="19">${v}</text>`;
-  return { W, H, Y, STEP, DEFS, plan, lodge, pane, fence, flag, board, ghost };
+  return { W, H, Y, STEP, DEFS, plan, lodge, pane, fence, flag, flagWidth, board, ghost };
 })();
