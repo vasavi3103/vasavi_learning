@@ -37,7 +37,7 @@ Vasavi Files/
 │   ├── README.html            ← Visual guide to Google STEP (pipeline, life, perks)
 │   ├── sprint_tracker.html    ← Interactive 24-day winter DSA sprint tracker
 │   ├── data_structures.html   ← Main page: pick a data structure to learn by hand
-│   ├── zz_Backend/structures/ ← One page per data structure (linked_list.html is ready), and hub.css, hub.js
+│   ├── zz_Backend/structures/ ← One page per data structure (linked_list.html, arrays.html), and hub.css, hub.js
 │   ├── zz_Backend/            ← Tracker scripts and styles, mentor guide, vasavi_progress.md (her pasted progress)
 │   └── README.md              ← Markdown version with the day-by-day syllabus
 ├── AGENTS.md
@@ -103,7 +103,9 @@ Dinesh made this the main job on 2026-12-29. Every data structure gets a page li
 - `Google STEP/data_structures.html` lists every structure. It is the only one of these pages in that folder, because Dinesh wants the folder clean.
 - Each structure's page, styles and scripts go in `Google STEP/zz_Backend/structures/`. Paths there start with `../../../assets/` and `../step-palette.css`. The link at the top left goes back to `../../data_structures.html`.
 - Do not tie these pages to the sprint tracker. A January tracker may replace it in a few weeks.
-- To open a structure on the main page, turn its `<li class="tile">` into the same `<a class="tile is-open">` as Linked lists, with its two storage keys and its number of tasks. `hub.js` only reads those keys.
+- To open a structure on the main page, turn its `<li class="tile">` into the same `<a class="tile is-open">` as Linked lists, with its `data-topic` and its number of tasks.
+- `progress.js` keeps one record for all structures, `ds-progress-v1`: ticks for each task (`hands` and `code`) and the last open task. Every page calls `Progress.visit()` and `Progress.mark()`. **Continue learning** on the main page reads the last open task.
+- Desktop only. Dinesh said on 2026-12-29 not to spend work on phone layouts here, because Vasavi will use a laptop.
 
 **How to choose the picture**
 - Lanterns are only for linked lists. Each structure needs its own object whose real behaviour follows that structure's rule, so a wrong move looks wrong.
@@ -112,7 +114,7 @@ Dinesh made this the main job on 2026-12-29. Every data structure gets a page li
 | Structure | Picture | Why it fits | State |
 |---|---|---|---|
 | Linked list | Lanterns and wires | Light reaches only what `head` can reach | Ready |
-| Array | Windows of one long lodge, numbered from 0 | One block, fixed size; writing on a window wipes the old number | Next: plan not approved yet |
+| Array | Windows of one long lodge, numbered from 0 | One block, fixed size; writing on a window wipes the old number | 🚧 First part built: Learn the Lodge and Reverse |
 | Stack | Hats on a snowman | Only the top hat can come off | Idea |
 | Queue | People waiting for a ski lift | Join at the back, leave from the front | Idea |
 | Hash table | Coats on numbered hooks | The key gives the hook; two coats can share one | Idea |
@@ -121,6 +123,33 @@ Dinesh made this the main job on 2026-12-29. Every data structure gets a page li
 | Graph | Villages joined by roads | Any place can join any other | Idea |
 
 **For every structure:** write a plan, wait for Dinesh's approval, build it, test it, then wait for Dinesh's review before the next one.
+
+## The Frosted Lodge: arrays by hand (🚧 work in progress)
+
+Dinesh approved the lodge idea and this plan on 2026-12-29. Files in `zz_Backend/structures/`: `arrays.html`, `lodge.css` (loaded after `lantern-list.css`, which holds the shared parts), `lodge-art.js` (drawings and positions), `lodge-model.js` (the rules, no drawing), `lodge-tasks.js`, `lodge-tour.js` (Learn the Lodge) and `lodge.js` (dragging, clicking, keyboard, undo, replay). `blanks.js` checks the code blanks and any new page can use it.
+
+**How it behaves**
+- Dropping a value copies it and is one line, such as `a[j] = a[i];`. The source always keeps its value. **Compare two values** is its own button.
+- Flags are index variables. They may stand at -1 or at the capacity, because loops end there. Reading or writing there is refused.
+- **Ghosts:** each starting value has a hidden id that its copies share. A ghost appears only when a value the answer still needs has no copy left in a window, `temp` or another variable. Normal shifts must never cause one. A task can narrow what is needed with `needed(id, values)`.
+- An unwritten variable holds an unknown value `?`, never 0. Zero is a real value.
+- `n` is a flag on the first spare window. Only moving it changes the size. Warm windows are in use, cold ones are spare or stale, and the fence is outside the memory.
+- **My moves** is closed by default, **Guess first** is off by default and never inside Output, and hints appear only after a mistake.
+
+**Tasks, in this order**
+- [x] Learn the Lodge (7 lessons)
+- [ ] Find the largest: `i`, `best`. Keep each window frosted until `i` reaches it, so she can't just spot the answer (approved)
+- [x] Reverse: `i`, `j`, `temp`
+- [ ] Rotate left by one: `i`, `temp`
+- [ ] Insert in the middle: `i`, `x`, `n`. When the lodge is full, the right answer is a `return;` button with nothing changed
+- [ ] Delete from the middle: `i`, `n`. Stale values stay visible but cold
+- [ ] Move zeros to the end: `i`, `j`, `temp`
+- [ ] Remove duplicates (sorted): `i`, `j`, `n`
+- [ ] Sort 0s, 1s and 2s: `low`, `mid`, `high`, `temp`
+- [ ] A `swap` button for the last tasks, unlocked after she finishes Reverse by hand (approved)
+- [ ] Vasavi's three array doubts, once Dinesh names them
+
+**For whoever continues:** Dinesh must review the first part before the other tasks are built. After any change, run every task's `plan()` through the model at sizes 2 to 8 with repeated values and zeros, and check that it causes no ghost. Compile every accepted answer in `code`. When a task is added, raise `data-tasks` for Arrays on the main page.
 
 ## Lantern Line: linked lists by hand
 
@@ -155,8 +184,8 @@ Dinesh requested this page and approved the lantern-and-wire idea on 2026-12-29.
 - `TASKS` holds the eight tasks. Each has its title, starting pointers, `goal()`, messages, final C++ function, and `next()`, which returns the next good move from the current list. `run()` uses it to act out her finished code.
 - `move()` changes one pointer and `ways()` finds the shortest C++ expression for a lantern. `layout()` places the lanterns, and wires are drawn behind them.
 - In each `code`, `[[answer¦another answer]]` marks a blank, and `tips` has one hint per blank in the same order. `tidy()` ignores spaces, `NULL` or `nullptr`, and the order around `==` and `!=`. If you add an accepted answer, compile the function with it.
-- Finished lanterns are saved in `lantern-done-v1` and finished code in `lantern-code-v1`; keep both keys.
-- `lantern-tour.js` is the eight-step tutorial with **Back** and **Next**. It opens on the first visit (`lantern-tour-v1`) and from **How it works**. Its drawings come from `window.lanternArt`, so both files stay in step.
+- Ticks are saved through `progress.js` under the topic `linked`.
+- `lantern-tour.js` is the eight-step tutorial with **Back** and **Next**. It opens on the first visit and from **How it works**. Its drawings come from `window.lanternArt`, so both files stay in step.
 - To add a task, add one entry to `TASKS` and test it at every list size and place.
 
 **For whoever continues:** after any change, solve every task at its smallest size and at 7 lanterns, try one wrong order, and look at 320, 390 and 1366px in both themes. Compile the C++ in `TASKS` if you edit it. Do not commit or push without asking Dinesh.

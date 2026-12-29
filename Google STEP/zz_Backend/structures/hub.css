@@ -7,13 +7,17 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--font-body); }
-.night { position: relative; overflow: hidden; height: clamp(330px, 24vw, 470px); margin: 14px 14px 0; border-radius: 28px; background: linear-gradient(var(--sky-1), var(--sky-2) 42%, var(--sky-3) 70%); }
+.night { position: relative; overflow: hidden; height: clamp(360px, 26vw, 490px); margin: 14px 14px 0; border-radius: 28px; background: linear-gradient(var(--sky-1), var(--sky-2) 42%, var(--sky-3) 70%); }
 .land { position: absolute; left: 0; top: -11.5vw; width: 100%; height: auto; }
 .stars { fill: #FFF6DA; } .far { fill: var(--far); } .caps { fill: var(--caps); } .mid { fill: var(--mid); }
 .pines { fill: var(--pine); } #pine { transform: translate(-200px, 0); } .snow { fill: var(--snow); } .drift { fill: var(--drift); }
 .intro { position: relative; width: min(100% - 40px, 1140px); margin: auto; padding-top: 44px; color: var(--hero-fg); }
 .intro h1 { max-width: 11em; margin: 0 0 8px; padding-right: 48px; font: 800 clamp(2rem, 4.6vw, 3.4rem)/1.04 var(--font-display); letter-spacing: -.035em; text-shadow: 0 2px 14px #10203888; }
 .intro p { margin: 0; font-size: 1.1rem; text-shadow: 0 1px 8px #102038; }
+
+.continue { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 18px; padding: 11px 24px 12px; color: var(--on-ember); background: var(--ember); border-radius: 999px; text-decoration: none; transition: transform .2s; }
+.continue:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--ember) 82%, white); }
+.continue b { font-size: 1.1rem; } .continue span { font-size: .97rem; }
 
 /* Bright and lifting: open. Grey: not open yet. The words say it too. */
 .shelf { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 18px; width: min(100% - 40px, 1140px); margin: -110px auto 48px; padding: 0; list-style: none; }
@@ -40,7 +44,7 @@ path.ln:not([fill]) { fill: none; }
 .dark { fill: #252030; } .lite { fill: #FFFDF6; paint-order: stroke; stroke: var(--pen); stroke-width: 4px; stroke-linejoin: round; }
 @media (max-width: 700px) {
   body { font-size: 16px; }
-  .night { height: 270px; margin: 8px 8px 0; }
+  .night { height: 330px; margin: 8px 8px 0; }
   .intro { padding-top: 30px; }
   .shelf { margin-top: -80px; gap: 14px; }
 }

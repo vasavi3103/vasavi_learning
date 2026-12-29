@@ -2,7 +2,7 @@
 // Each picture has two states, a and b, and switches between them.
 (() => {
   const $ = id => document.getElementById(id);
-  const { LAMP, HEAD, PLUG, SIGN, TAGS } = window.lanternArt, SEEN = "lantern-tour-v1", K = .86;
+  const { LAMP, HEAD, PLUG, SIGN, TAGS } = window.lanternArt, K = .86;
   const dialog = $("tour"), pic = $("tourPic"), still = matchMedia("(prefers-reduced-motion: reduce)");
 
   const lamp = (x, y, value, a, b = a) => `<g transform="translate(${x} ${y}) scale(${K})"><g data-base="lantern" data-a="${a}" data-b="${b}">${LAMP.replace("></text>", ">" + value + "</text>")}</g></g>`;
@@ -92,9 +92,7 @@
   });
   dialog.addEventListener("close", () => {
     clearInterval(timer);
-    try { localStorage.setItem(SEEN, "1"); } catch (e) { /* It will just open again next time. */ }
+    Progress.toured("linked");
   });
-  let seen = null;
-  try { seen = localStorage.getItem(SEEN); } catch (e) { /* Private windows may refuse. */ }
-  if (!seen) open();
+  if (!Progress.get("linked").toured) open();
 })();

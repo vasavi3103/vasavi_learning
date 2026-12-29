@@ -1,0 +1,84 @@
+/* The Frosted Lodge. Loaded after lantern-list.css, which holds the parts every structure page shares. */
+.lodge-night { min-height: 498px; }
+#lodge { position: absolute; left: 50%; bottom: 34px; width: min(100% - 20px, 1140px); aspect-ratio: 1140 / 356; transform: translateX(-50%); overflow: visible; user-select: none; -webkit-user-select: none; }
+.lodge-night .pines, .lodge-night .caps { opacity: .75; }
+
+/* The building */
+.ink { stroke: var(--pen); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.log { fill: #8A5A3C; } .log.is-pale { fill: #97664A; } .end { fill: #B98560; }
+.grain { fill: none; stroke: #4F3022; stroke-width: 1.7; stroke-linecap: round; opacity: .6; }
+.under { fill: #2A1B1A; opacity: .42; }
+.snowcap { fill: light-dark(#FFFFFF, #E4EDF4); }
+.shade { fill: none; stroke: #9DB4C8; stroke-width: 2.4; stroke-linecap: round; }
+.ice { fill: #D5ECF7; stroke: var(--pen); stroke-width: 1.8; stroke-linejoin: round; }
+.drifted { fill: light-dark(#EAF2F8, #B9CDDA); } .cast { fill: #0B1628; opacity: .28; }
+.brick { fill: #A9573F; }
+.smoke path { fill: #E9F0F5; opacity: 0; animation: smoke 6.9s linear var(--w) infinite; }
+@keyframes smoke { 12% { opacity: .62; } 70% { opacity: .25; } to { opacity: 0; transform: translate(34px, -74px) scale(1.25); } }
+
+/* Windows: warm is in use, cold is spare */
+.part { outline: none; cursor: pointer; touch-action: none; }
+.part .hit { fill: transparent; }
+.window .frame, .board .frame { fill: #6B432C; }
+.glass.is-warm { fill: url(#warm); opacity: 0; transition: opacity .45s; } .glass.is-cold { fill: url(#cold); }
+.is-lit .glass.is-warm { opacity: 1; }
+.spill { opacity: 0; transition: opacity .45s; } .is-lit .spill { opacity: 1; }
+.sill { fill: light-dark(#FFFFFF, #E4EDF4); }
+.frost { fill: #F6FBFF; opacity: .72; } .fern { fill: none; stroke: #7FA3BC; stroke-width: 1.5; stroke-linecap: round; }
+.window:not(.is-lit) .frost { opacity: .9; }
+.hand { font: 700 47px var(--font-hand); text-anchor: middle; fill: #3A2115; pointer-events: none; }
+.is-long .hand { font-size: 37px; }
+.window:not(.is-lit) .hand { fill: #DCE8F0; }
+.plaque { fill: #E3BC8A; } .index { font: 600 16px var(--font-mono); text-anchor: middle; fill: #2B1A12; }
+.ring { fill: none; stroke: #FFFDF6; stroke-width: 3; stroke-dasharray: 8 7; opacity: 0; }
+.is-picking .part .ring { opacity: 0; }
+.part:hover .ring { opacity: .6; }
+.is-picking:not(.is-flag) :is(.window, .board) .ring, .is-flag :is(.window, .fence) .ring, .is-comparing :is(.window, .board) .ring { opacity: .7; }
+.part:is(.is-near, .is-picked, .is-chosen, :focus-visible) .ring { opacity: 1; stroke-width: 5; stroke-dasharray: none; }
+.part:is(.is-picked, .is-chosen) .ring { stroke: #7FDEC7; }
+
+/* The fence: outside the array */
+.picket { fill: light-dark(#A98A73, #75604F); }
+.out { font: 700 14px var(--font-body); text-anchor: middle; fill: #FFFDF6; paint-order: stroke; stroke: var(--pen); stroke-width: 4px; stroke-linejoin: round; }
+
+/* Flags and the temp board */
+.flag { cursor: grab; transition: transform .4s cubic-bezier(.3, 1.35, .5, 1); }
+.flag.is-held { cursor: grabbing; transition: none; }
+.stick { stroke-width: 5; } .tagname { font: 600 16px var(--font-mono); text-anchor: middle; fill: #1D2433; }
+.halo { fill: none; stroke: #FFFDF6; stroke-width: 9; stroke-linejoin: round; opacity: 0; }
+.flag:is(:hover, .is-picked, :focus-visible) .halo { opacity: .85; }
+.leg { stroke-width: 7; } .slate { fill: #24413C; } .stub { fill: #FFFDF6; stroke-width: 2; }
+.dusty { fill: none; stroke: #FFFFFF; stroke-width: 7; stroke-linecap: round; opacity: .08; }
+.chalk { text-anchor: middle; fill: #FBFDF7; pointer-events: none; } .chalk.is-name { font: 600 16px var(--font-mono); fill: #BFEBDD; } .chalk.is-value { font: 700 50px var(--font-hand); }
+
+/* A copied value on its way, and the ghost of a lost one */
+.air { pointer-events: none; }
+.flyer .hand { paint-order: stroke; stroke: #FFE9A6; stroke-width: 9px; stroke-linejoin: round; }
+.flyer.is-old .hand { stroke: none; }
+.float { animation: ghost 2.2s ease-in-out both; }
+.veil { fill: #F7FBFF; stroke: #14213A; stroke-width: 3; stroke-linejoin: round; }
+.ghost circle { fill: #14213A; } .mouth { fill: none; stroke: #14213A; stroke-width: 2.4; stroke-linecap: round; }
+.ghost .hand { font-size: 36px; }
+@keyframes ghost {
+  from { opacity: 0; transform: translateY(24px) scale(.5); } 16% { opacity: .96; transform: translate(0, 0); }
+  42% { transform: translate(9px, -28px) rotate(5deg); } 70% { opacity: .8; transform: translate(-8px, -66px) rotate(-5deg); } to { opacity: 0; transform: translate(4px, -112px); }
+}
+
+/* Cards */
+.lesson-at { padding: 9px 17px; color: var(--ink-2); background: var(--bg); border-radius: 999px; }
+#compare[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); }
+.extras { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--border); }
+#moves { flex: 1; min-width: 0; }
+#moves summary { width: fit-content; padding: 9px 4px; font-weight: 700; color: var(--accent); cursor: pointer; border-radius: 10px; }
+#moves #code { margin-top: 6px; max-height: 220px; }
+.switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.switch input { appearance: none; position: relative; width: 46px; height: 26px; margin: 0; background: var(--bg); border: 2px solid var(--muted); border-radius: 999px; cursor: pointer; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: var(--muted); border-radius: 50%; transition: translate .2s; }
+.switch input:checked { background: var(--accent); border-color: var(--accent); } .switch input:checked::after { translate: 20px; background: var(--on-accent); }
+.counts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 4px 0; color: var(--ink-2); }
+.counts div { display: flex; gap: 7px; } .counts dd { margin: 0; font: 600 1rem/1.55 var(--font-mono); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .smoke path { animation: none; opacity: .4; }
+  .flag { transition: none; }
+  .float { animation: none; opacity: .95; }
+}

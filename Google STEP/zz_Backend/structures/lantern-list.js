@@ -981,13 +981,10 @@
 
   // ---------- Finished tasks ----------
   // Lanterns and code are kept apart, because each one turns half of a tab green.
-  const load = key => {
-    try { const got = JSON.parse(localStorage.getItem(key)); return Array.isArray(got) ? got : []; } catch (e) { return []; }
-  };
-  const lampsDone = load("lantern-done-v1"), codeDone = load("lantern-code-v1");
+  const { hands: lampsDone, code: codeDone } = Progress.get("linked");
   function markDone(which) {
     if (!which.includes(setup.task)) which.push(setup.task);
-    try { localStorage.setItem(which === codeDone ? "lantern-code-v1" : "lantern-done-v1", JSON.stringify(which)); } catch (e) { /* The ticks just won't be kept. */ }
+    Progress.mark("linked", which === codeDone ? "code" : "hands", setup.task);
     drawTicks();
   }
   function drawTicks() {
@@ -1008,6 +1005,7 @@
     if (task().place) setup.place = Math.min(task().place.to(setup.old.length), Math.max(1, task().place.from));
     openPanel(false);
     start();
+    Progress.visit("linked", name, task().tab);
     const tab = [...$("tabs").children].find(b => b.dataset.task === name), box = $("tabs");
     box.scrollLeft = tab.offsetLeft - box.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2;
     try { history_.replaceState(null, "", "#" + name); } catch (e) { /* Not needed to work. */ }
@@ -1051,7 +1049,8 @@
     return tab;
   }));
   drawTicks();
-  open(TASKS[location.hash.slice(1)] ? location.hash.slice(1) : "front");
+  const wanted = location.hash.slice(1), last = Progress.last();
+  open(TASKS[wanted] ? wanted : last?.topic === "linked" && TASKS[last.task] ? last.task : "front");
   let width = 0;
   new ResizeObserver(() => {
     if (night.clientWidth === width) return;

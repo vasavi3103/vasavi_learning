@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-guide-ui>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Frosted Lodge · Arrays by Hand</title>
+  <meta name="description" content="Move the values of an array by hand. Every move is one line of C++.">
+  <script src="../../../assets/guide-theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/selection.css">
+  <link rel="stylesheet" href="../../../assets/guide-ui.css">
+  <link rel="stylesheet" href="../step-palette.css">
+  <link rel="stylesheet" href="lantern-list.css">
+  <link rel="stylesheet" href="lodge.css">
+  <script defer src="progress.js"></script>
+  <script defer src="blanks.js"></script>
+  <script defer src="lodge-art.js"></script>
+  <script defer src="lodge-model.js"></script>
+  <script defer src="lodge-tasks.js"></script>
+  <script defer src="lodge-tour.js"></script>
+  <script defer src="lodge.js"></script>
+</head>
+<body>
+  <nav class="bar" aria-label="Tasks">
+    <a class="home" href="../../data_structures.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>Data structures</a>
+    <div class="tabs" id="tabs"></div>
+    <div class="right">
+      <button id="themeBtn" type="button"></button>
+    </div>
+  </nav>
+  <main>
+    <header class="hero night lodge-night" id="night">
+      <svg class="land" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <g class="stars">
+          <circle cx="640" cy="60" r="2"/><circle cx="735" cy="118" r="1.5"/><circle cx="812" cy="42" r="1.6"/><circle cx="905" cy="96" r="2.2"/><circle cx="1090" cy="54" r="1.8"/><circle cx="1150" cy="130" r="1.5"/><circle cx="560" cy="132" r="1.4"/><circle cx="470" cy="40" r="1.7"/><circle cx="330" cy="86" r="1.4"/><circle cx="210" cy="36" r="1.8"/><circle cx="80" cy="104" r="1.5"/><circle cx="1010" cy="160" r="1.3"/>
+        </g>
+        <path class="far" d="M0 330 96 262l58 30 112-104 74 66 54-34 98 84 92-122 70 58 46-40 118 106 78-62 96 78 92-96 116 88v316H0Z"/>
+        <path class="caps" d="m584 182 42 35-20-4-14 15-14-10-24 4Zm500 44 45 34-19-3-16 12-17-10-27 3Z"/>
+        <path class="mid" d="M0 408q120-70 250-34t262 2 250-30 220 24 218-22v272H0Z"/>
+        <g class="pines">
+          <path id="pine" d="m0 0 15 26H8l14 22h-9l17 27H4v11h-8V75h-26l17-27h-9L-8 26h-7Z"/>
+          <use href="#pine" x="42" y="306"/><use href="#pine" x="86" y="322"/><use href="#pine" x="352" y="300"/><use href="#pine" x="560" y="296"/><use href="#pine" x="598" y="308"/><use href="#pine" x="884" y="282"/><use href="#pine" x="1118" y="284"/><use href="#pine" x="1160" y="300"/>
+        </g>
+        <path class="snow" d="M0 432q160-46 330-12t330-22 290 8 250-12v226H0Z"/>
+        <path class="drift" d="M0 520q210-44 420-10t410-14 370-4v128H0Z"/>
+      </svg>
+      <div class="flakes" aria-hidden="true"></div>
+      <div class="intro" id="intro">
+        <div>
+          <h1 id="title"></h1>
+          <p id="lead"></p>
+        </div>
+        <div class="tools">
+          <button id="random" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M8.2 8.2h.01M15.8 8.2h.01M12 12h.01M8.2 15.8h.01M15.8 15.8h.01"/></svg>Random array</button>
+          <button id="edit" type="button" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg>Make your own</button>
+        </div>
+      </div>
+      <svg id="lodge" role="group" aria-label="An array drawn as the windows of a lodge"></svg>
+      <div class="notice" id="notice" role="alert" hidden>
+        <b id="noticeTitle"></b>
+        <p id="noticeText"></p>
+        <div id="noticeActs"><button id="noticeOk" type="button">Got it</button><button id="noticeUndo" class="go" type="button">Undo this move</button></div>
+      </div>
+      <form class="panel" id="panel" aria-label="Make your own array" hidden>
+        <div class="row"><b id="countLabel">Windows</b>
+          <span class="stepper" role="group" aria-labelledby="countLabel"><button id="fewer" type="button" aria-label="One window fewer">−</button><output id="count"></output><button id="more" type="button" aria-label="One window more">+</button></span></div>
+        <div class="vals" id="vals" role="group" aria-label="Values, first to last"></div>
+        <p id="oops" role="alert"></p>
+        <button class="go" type="submit">Done</button>
+      </form>
+    </header>
+
+    <div class="work">
+      <section class="card slip" aria-label="Your work">
+        <div class="top">
+          <div class="modes" role="group" aria-label="Two parts of this task">
+            <button id="modeHands" type="button"></button>
+            <button id="modeCode" type="button"></button>
+          </div>
+          <b class="lesson-at" id="lessonAt" hidden></b>
+          <div class="quiet">
+            <button id="undo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4.500 10.500 9 15M5 10.500h9a5 5 0 0 1 0 10h-3"/></svg><span>Undo</span></button>
+            <button id="redo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6 4.500 4.500L15 15M19 10.500h-9a5 5 0 0 0 0 10h3"/></svg><span>Redo</span></button>
+            <button id="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 3.500v4.300h-4.300"/></svg><span>Start over</span></button>
+          </div>
+        </div>
+        <p id="say" role="status"></p>
+        <form id="blanks" autocomplete="off" hidden></form>
+        <div class="acts">
+          <button id="check" class="go" type="button"></button>
+          <button id="compare" type="button" aria-pressed="false">Compare two values</button>
+          <button id="write" class="go" type="button" hidden>Write the code</button>
+          <button id="steps" type="button" hidden>Show my steps</button>
+          <button id="back" type="button" hidden>Back</button>
+          <button id="next" type="button" hidden></button>
+        </div>
+        <div class="extras" id="extras">
+          <details id="moves"><summary>My moves <span id="movesCount"></span></summary><ol id="code" tabindex="0" aria-label="Your moves as lines of C++"></ol></details>
+          <label class="switch"><input id="guess" type="checkbox" role="switch"><span>Guess first</span></label>
+        </div>
+      </section>
+
+      <section class="card output" aria-labelledby="outTitle">
+        <h2 id="outTitle">Output</h2>
+        <div class="screen" id="screen" role="status"></div>
+        <p id="verdict"></p>
+        <dl class="counts" id="counts" aria-label="Work done so far"></dl>
+      </section>
+    </div>
+
+    <p class="card locked" id="locked"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="3.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>The whole function is locked. Finish the lodge or the code to open it.</p>
+    <details class="card whole" id="whole" hidden>
+      <summary>See the whole function</summary>
+      <p id="wholeText"></p>
+      <pre tabindex="0"><code id="fn"></code></pre>
+    </details>
+  </main>
+
+</body>
+</html>
