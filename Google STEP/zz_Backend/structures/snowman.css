@@ -1,0 +1,43 @@
+/* The hat stack. Loaded after lantern-list.css (shared cards) and lodge.css (ink lines, flags, board, ghost, switches). */
+#stage { position: absolute; left: 50%; bottom: 34px; width: min(100% - 20px, 1140px); aspect-ratio: 1140 / 430; transform: translateX(-50%); overflow: visible; user-select: none; -webkit-user-select: none; }
+#stage text { font-variant-ligatures: none; }
+#tools { display: contents; }
+#ownText { width: 100%; padding: 4px 16px; text-align: left; }
+.panel label { display: grid; gap: 8px; margin-bottom: 8px; }
+
+.ball { fill: light-dark(#F7FBFF, #DDE8F0); } .dent { fill: none; stroke: #A9C0D3; stroke-width: 4; stroke-linecap: round; }
+.arm { stroke: #5A3A28; stroke-width: 5; } .scarf { fill: var(--coral); } .carrot { fill: #F08A3C; stroke-width: 2.4; } .smile { stroke-width: 2.4; }
+.eyes, .coal { fill: var(--pen); } .eyes { transform-origin: 0 280px; animation: blink 5.3s infinite; }
+@keyframes blink { 0%, 95%, 100% { transform: none; } 97.500% { transform: scaleY(.1); } }
+.man { cursor: default; }
+
+.word { font: 600 25px var(--font-mono); text-anchor: middle; fill: #1D2433; pointer-events: none; }
+.crown, .brim { fill: var(--felt); } .fold { fill: none; stroke: #FFFFFF; stroke-width: 3; stroke-linecap: round; opacity: .5; }
+.hat .word, .air .felt .word { font-size: 17px; }
+.air .hit { fill: none; }
+.hat .halo { stroke-width: 5; } .hat.is-top:is(:hover, .is-picked) .halo, .hat:focus-visible .halo { opacity: 1; }
+.hat { cursor: not-allowed; } .hat.is-top { cursor: grab; } .hat.is-held { cursor: grabbing; pointer-events: none; }
+.is-junk .felt { opacity: .6; }
+#pile { transform-box: fill-box; transform-origin: 50% 100%; }
+.toplabel { font: 600 15px var(--font-mono); text-anchor: end; fill: #FFFDF6; paint-order: stroke; stroke: var(--pen); stroke-width: 4px; stroke-linejoin: round; }
+.mintag .paper { fill: #FFF1CC; stroke-width: 2.4; } .mintag text { font: 600 15px var(--font-mono); text-anchor: middle; fill: #252030; } .thread { stroke: #FFFDF6; stroke-width: 2.4; }
+
+.line { stroke: #FFFDF6; stroke-width: 2.6; } .stake { stroke: #6B432C; stroke-width: 7; }
+.sheet { fill: #FFF8E6; } .is-now .sheet { fill: #FFE9A6; } .peg { fill: #B98560; stroke-width: 2.2; }
+.card-part { cursor: grab; } .card-part.is-held { cursor: grabbing; pointer-events: none; }
+.does { font: 600 15px var(--font-mono); text-anchor: middle; fill: #44506B; }
+.back { opacity: 0; } .is-down .back { opacity: 1; } .is-down .back .sheet { fill: #54718B; } .flake { fill: none; stroke: #D5ECF7; stroke-width: 3.4; stroke-linecap: round; }
+.back { transition: opacity .25s; }
+.block { fill: #CDE8F3; } .is-spare .block { fill: #6F8D9E; } .is-spare .word { fill: #E6F0F5; } .at { font: 600 12px var(--font-mono); fill: #1D2433; } .is-spare .at { fill: #E6F0F5; }
+.at.is-out { font-size: 17px; text-anchor: middle; fill: #FFFDF6; paint-order: stroke; stroke: var(--pen); stroke-width: 4px; }
+.plank { fill: #B9603F; } .runner { stroke-width: 4; } .rope { stroke: #8A5A3C; }
+#stage .out { font: 600 15px var(--font-mono); }
+.word.is-air { paint-order: stroke; stroke: #FFF8E6; stroke-width: 8px; stroke-linejoin: round; }
+
+/* Show only the places where the held thing can go. */
+#stage.is-picking .ring { opacity: 0; }
+#stage[data-from="card"] :is(.man, .box) > .ring, #stage[data-from="hat"] :is(.sled, .board, .box) > .ring, #stage[data-from="top"] .box > .ring, #stage[data-from="i"] .card-part .ring { opacity: .7; }
+#stage .is-near .ring { opacity: 1; stroke-width: 5; stroke-dasharray: none; }
+#stage:not(.is-picking) :is(.man, .sled, .box, .board):not(:focus-visible) > .ring { opacity: 0; }
+.is-frozen .part { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .eyes { animation: none; } .back { transition: none; } }

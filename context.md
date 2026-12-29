@@ -26,10 +26,11 @@ Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of 
 | `assets/selection.css` | Selection colours shared by every HTML page, including learner pages by Dinesh's explicit request. |
 | `assets/guide-ui.css`, `assets/guide-theme.js` | Shared SVG theme controls and presentation for authored guides; not loaded by learner pages. |
 | `githubCommands.md` | Beginner Git/GitHub instructions. Encourage Vasavi to commit finished steps in her own words. |
-| `CPP Coding/Practice/` | Six standalone C++ practice programs: digits, matrix traversal, palindrome, reverse, pointers/references, and C-style string ordering. Problems, hints and tests are in comments. |
-| `CPP Coding/OOPs/notes.md` | Classes, objects, member functions, access modifiers, constructors, beginner mistakes and a teaching plan for Dinesh. |
-| `CPP Coding/OOPs/practice/` | 15 exercises in order. 01–08 fill `___` blanks; 09–15 are comment-only prompts for independent programs. Its README is the exercise index/checklist. |
-| `CPP Coding/OOPs/functions_1.cpp`, `random.cpp` | Additional experiments/practice; inspect only when relevant. |
+| [Cpp/DSA/](Cpp/DSA/README.md) | Organised 2026-12-29. Vasavi practises selected problems from the free Striver A2Z sheet. Check her learning log, revision notes and topic files before assessing her. The progress file starts empty. Missing records do not establish that she skipped a problem, and a saved file alone does not prove independent mastery. Weekly HTML assessments are planned. |
+| `Cpp/Practice/` | Six standalone C++ practice programs: digits, matrix traversal, palindrome, reverse, pointers/references, and C-style string ordering. Problems, hints and tests are in comments. |
+| `Cpp/OOPs/notes.md` | Classes, objects, member functions, access modifiers, constructors, beginner mistakes and a teaching plan for Dinesh. |
+| `Cpp/OOPs/practice/` | 15 exercises in order. 01–08 fill `___` blanks; 09–15 are comment-only prompts for independent programs. Its README is the exercise index/checklist. |
+| `Cpp/OOPs/functions_1.cpp`, `random.cpp` | Additional experiments/practice; inspect only when relevant. |
 | `Development/README.md` | Development learning order and guide coverage. |
 | `Development/scrimba_plan.html` | Optional 14-session Scrimba checklist with learning outcomes, project milestones and browser-saved ticks. |
 | `Development/Dice Roll/` | Induction project with a Lagoon redesign requested by Dinesh. Before AI uses Vasavi’s original `style.css`. After AI adds `lagoon.css` and `table.svg`. Both use her unchanged `script.js` and six SVG faces. |
@@ -40,8 +41,8 @@ Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of 
 | `Google STEP/README.html` | Personalized visual roadmap, preparation routine, program overview, selection, intern life, timeline, resources and video watchlist. |
 | `Google STEP/sprint_tracker.html` | Daily DSA problems, quiz-gated ticks, animated solution walkthroughs, notes, filters, metrics and focus timer. |
 | `Google STEP/stl_essentials.html` | Vasavi’s visual STL guide, linked from the roadmap and sprint tracker. Built by a scratch script from tested `.cpp` examples; edit the page directly now. |
-| `Google STEP/data_structures.html` | 🚧 **Main job now.** Lists every data structure. Linked lists and Arrays are open. Not linked from the other STEP pages yet. Rules and status are in `AGENTS.md`, “Data structures by hand”. |
-| `Google STEP/zz_Backend/structures/` | One hands-on page per structure. `linked_list.html` is Lantern Line and `arrays.html` is the Frosted Lodge. Vasavi moves things by hand, checks them, then fills in the C++ function. |
+| `Google STEP/data_structures.html` | 🚧 **Main job now.** Lists every data structure. Linked lists, Arrays and Stacks are open. Not linked from the other STEP pages yet. Rules and status are in `AGENTS.md`, “Data structures by hand”. |
+| `Google STEP/zz_Backend/structures/` | One hands-on page per structure. `linked_list.html` is Lantern Line and `arrays.html` is the Frosted Lodge and `stacks.html` is the Hat Stack. Vasavi moves things by hand, checks them, then fills in the C++ function. |
 | `Google STEP/zz_Backend/` | Mentor guide, Markdown syllabus, link audit, and STEP styles/scripts. |
 
 ## Teaching and learner progress

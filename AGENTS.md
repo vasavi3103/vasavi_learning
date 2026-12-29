@@ -16,8 +16,9 @@
 ## Repository Structure
 ```
 Vasavi Files/
-├── CPP Coding/
-│   ├── Practice/              ← Core C++ practice files (01_MiniTest … 05_practice)
+├── Cpp/
+│   ├── Practice/              ← Core C++ practice files (01_MiniTest … 06_CStyleStringOrder)
+│   ├── DSA/                   ← Selected Striver practice by topic and learning records
 │   └── OOPs/
 │       ├── notes.md           ← OOP notes
 │       ├── functions_1.cpp, random.cpp
@@ -80,7 +81,7 @@ Vasavi Files/
 - **Web:** double-click `index.html` to open it in Chrome. After every save, press F5. Errors show in the Console (F12).
 
 ## Area notes
-- **C++ practice and OOP practice:** do the OOP exercises in order, `01` to `15`. The checklist is in `CPP Coding/OOPs/practice/README.md`.
+- **C++ practice and OOP practice:** do the OOP exercises in order, `01` to `15`. The checklist is in `Cpp/OOPs/practice/README.md`.
 - **Dice Roll:** it's her induction project, and code she can't explain counts against her. Any web snippet you show her uses the same plain style as her project: short names, no frameworks or CDNs, no features beyond what the task asks. For a practice task, point her to the ✓/✗ hint in the check panel first. Never paste from the `<details>` answers in `practice.md`; she types everything herself.
 - **Web Dev Guide:** the challenges in `Development/Web Dev Guide/html_css_guide.html` tick themselves as she types. When she's stuck on one, point her to the guide's own "Show a hint" button first, then add a hint of your own. Her editor code and ticks are saved in her browser, not in the repo, so ask her to paste her code if you need to see it.
 - **Google STEP sprint:** the same guide-don't-solve rule applies to the DSA problems. Her sprint progress is saved in her browser, not in the repo, so check `Google STEP/zz_Backend/vasavi_progress.md` first. She fills it with the tracker's **Copy my progress** button. If its “Copied on” date is old or it is still empty, ask her which day she's on.
@@ -115,8 +116,8 @@ Dinesh made this the main job on 2026-12-29. Every data structure gets a page li
 |---|---|---|---|
 | Linked list | Lanterns and wires | Light reaches only what `head` can reach | Ready |
 | Array | Windows of one long lodge, numbered from 0 | One block, fixed size; writing on a window wipes the old number | Ready |
-| Stack | Hats on a snowman | Only the top hat can come off | Next: plan not approved yet |
-| Queue | People waiting for a ski lift | Join at the back, leave from the front | Idea |
+| Stack | Hats on a snowman | Only the top hat can come off | Ready |
+| Queue | People waiting for a ski lift | Join at the back, leave from the front | Next: plan not approved yet |
 | Hash table | Coats on numbered hooks | The key gives the hook; two coats can share one | Idea |
 | Binary tree | Ski trails that split in two | Every place has at most a left and a right | Idea |
 | Heap | A hanging mobile | Every ball is at least as big as the two below it | Idea |
@@ -143,9 +144,30 @@ Dinesh approved the lodge idea and this plan on 2026-12-29. Files in `zz_Backend
 - [x] Insert can be full. Then the right answer is `return n;` with nothing changed
 - [x] `swap` in Move zeros and 0s 1s 2s. It opens after she finishes Reverse by hand
 - [x] Dinesh approved all the tasks on 2026-12-29
-- [ ] Vasavi's three array doubts, once Dinesh names them
+- [x] Vasavi's three array doubts are not tasks here. Dinesh goes through them with her on paper
 
 **To add a task:** add one entry to `lodge-tasks.js` (the comment at its top explains every field), and raise `data-tasks` for Arrays on the main page. Run its `plan()` through the model at every size with repeated values and zeros: it must cause no ghost and no fixed window number. Compile every accepted answer in `code`. Then solve it once with the mouse.
+
+## The Hat Stack: stacks by hand
+
+Dinesh approved the hats and the six tasks on 2026-12-29. Files in `zz_Backend/structures/`: `stacks.html`, `snowman.css` (loaded after `lantern-list.css` and `lodge.css`), `snowman-art.js` (drawings and positions), `snowman-model.js` (the rules, no drawing), `snowman-tasks.js`, `snowman-tour.js` (Meet the snowman) and `snowman.js` (dragging, clicking, keyboard, animation). The flag, board and ghost come from `lodge-art.js`.
+
+**`workshop.js` is the shared part for new structures.** It holds the tabs, undo and redo, My moves, pop-ups, Guess first, checking, replay, code blanks and ticks. A new page gives it lessons, tasks, rules and drawing; the comment at its top lists everything. Arrays and Linked lists are older and keep their own copies.
+
+**How it behaves**
+- Card on the snowman = `st.push()`. Top hat on the sled = `st.pop()`. Top hat on the board or an answer = `st.top()`, which copies the value and leaves the hat.
+- Only the top hat moves. Pulling a lower one wobbles the pile and opens a pop-up. `pop()` and `top()` on an empty stack are refused, and the pop-up says it is a bug in C++.
+- A ghost appears when she pops a hat the answer still needs. Each task decides this with `lost(state, hat)`.
+- The pile holds 7 hats, because that is what fits on the page.
+
+**Tasks, in this order**
+- [x] Meet the snowman (6 lessons)
+- [x] Build one: `push`, `pop` and `peek` with an array of 4 slots and `top`, starting at -1. The hats follow the array. Pushing when full and popping when empty do nothing
+- [x] Reverse a word
+- [x] Brackets: cards are face down until `i` reaches them, and the pile must prove the answer, so a lucky guess fails
+- [x] Next greater, from right to left
+- [x] Min stack: each hat has a tag with the smallest value so far, stored in a second stack called `mins`
+- [x] Dinesh approved the page on 2026-12-29
 
 ## Lantern Line: linked lists by hand
 
