@@ -8,14 +8,19 @@ Open your [December Timetable](Timetable/index.html) in a browser to see your da
 
 ## 📁 Repository Structure
 
+[Open DSA practice and learning notes](Cpp/DSA/README.md)
+
 ```
-📂 CPP Coding/
+📂 Cpp/
 │   📂 Practice/              ← Your core C++ practice problems
 │   │   01_MiniTest.cpp
 │   │   02_MatrixTraversing.cpp
 │   │   03_Palindrome.cpp
 │   │   04_Reverse.cpp
 │   │   05_practice.cpp
+│   │   06_CStyleStringOrder.cpp
+│   │
+│   📂 DSA/                   ← Selected Striver problems by topic
 │   │
 │   📂 OOPs/                  ← Object-Oriented Programming
 │       📂 practice/          ← 15 step-by-step OOP exercises
@@ -51,7 +56,7 @@ Open your [December Timetable](Timetable/index.html) in a browser to see your da
 Put an `x` inside the bracket like `[x]` when you complete each part!
 
 ### 1️⃣ Finish Pending Test: `01_MiniTest.cpp`
-File: [01_MiniTest.cpp](CPP%20Coding/Practice/01_MiniTest.cpp)
+File: [01_MiniTest.cpp](Cpp/Practice/01_MiniTest.cpp)
 *Concepts: While loops, extracting digits (% 10 and / 10)*
 - [x] `digitDetail()` — *Already done!*
 - [ ] `sumDigits()` — *Fix the while loop to calculate sum of digits*
@@ -61,7 +66,7 @@ File: [01_MiniTest.cpp](CPP%20Coding/Practice/01_MiniTest.cpp)
 ---
 
 ### 2️⃣ Practice Problem: `02_MatrixTraversing.cpp`
-File: [02_MatrixTraversing.cpp](CPP%20Coding/Practice/02_MatrixTraversing.cpp)
+File: [02_MatrixTraversing.cpp](Cpp/Practice/02_MatrixTraversing.cpp)
 *Concepts: 2D Arrays (Matrices) & Nested Loops*
 - [x] **Step 1:** `traverseRowByRow()` ✅
 - [x] **Step 2:** `traverseColByCol()` ✅
@@ -72,14 +77,14 @@ File: [02_MatrixTraversing.cpp](CPP%20Coding/Practice/02_MatrixTraversing.cpp)
 ---
 
 ### 3️⃣ More Practice Files
-- [03_Palindrome.cpp](CPP%20Coding/Practice/03_Palindrome.cpp) — *Palindrome checking*
-- [04_Reverse.cpp](CPP%20Coding/Practice/04_Reverse.cpp) — *Reversing numbers/strings*
-- [05_practice.cpp](CPP%20Coding/Practice/05_practice.cpp) — *Pointers & references practice*
+- [03_Palindrome.cpp](Cpp/Practice/03_Palindrome.cpp) — *Palindrome checking*
+- [04_Reverse.cpp](Cpp/Practice/04_Reverse.cpp) — *Reversing numbers/strings*
+- [05_practice.cpp](Cpp/Practice/05_practice.cpp) — *Pointers & references practice*
 
 ---
 
 ### 4️⃣ OOP Practice (15 exercises)
-Folder: [OOPs/practice/](CPP%20Coding/OOPs/practice/)
+Folder: [OOPs/practice/](Cpp/OOPs/practice/)
 *Concepts: Classes, Objects, Methods, Constructors, Access Modifiers*
 - Start with `01_first_class.cpp` and work your way through to `15_volume_control.cpp`
 
