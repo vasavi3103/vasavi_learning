@@ -1,0 +1,14 @@
+{
+  "platform": "TUF",
+  "url": "https://takeuforward.org/practice/dsa/remove-nth-node-from-the-back-of-the-ll",
+  "title": "Remove Nth Node From The Back Of The Ll",
+  "language": "cpp",
+  "verdict": "Accepted",
+  "assistance": "Assistance unknown",
+  "confidence": "Confidence unknown",
+  "topic": "",
+  "notes": "",
+  "revision": true,
+  "created": "2026-12-31T10:19:21.050Z",
+  "hash": "51b646761c1d271aa3718a13403e8d52f12a3cbfd50671119552771f3212d996"
+}
