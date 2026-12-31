@@ -17,9 +17,10 @@
 ```
 Vasavi Files/
 ├── Cpp/
-│   ├── Practice/              ← Core C++ practice files (01_MiniTest … 06_CStyleStringOrder)
-│   ├── DSA/                   ← Selected Striver practice by topic and learning records
+│   ├── Practice/              ← Core C++ exercises and handwritten DSA practice by topic
+│   ├── DSA/                   ← AstraSync submissions and learning records
 │   └── OOPs/
+│       ├── mySprint.md        ← Vasavi’s exported winter sprint status
 │       ├── notes.md           ← OOP notes
 │       ├── functions_1.cpp, random.cpp
 │       └── practice/          ← 15 step-by-step OOP exercises + README.md checklist
@@ -84,7 +85,8 @@ Vasavi Files/
 - **C++ practice and OOP practice:** do the OOP exercises in order, `01` to `15`. The checklist is in `Cpp/OOPs/practice/README.md`.
 - **Dice Roll:** it's her induction project, and code she can't explain counts against her. Any web snippet you show her uses the same plain style as her project: short names, no frameworks or CDNs, no features beyond what the task asks. For a practice task, point her to the ✓/✗ hint in the check panel first. Never paste from the `<details>` answers in `practice.md`; she types everything herself.
 - **Web Dev Guide:** the challenges in `Development/Web Dev Guide/html_css_guide.html` tick themselves as she types. When she's stuck on one, point her to the guide's own "Show a hint" button first, then add a hint of your own. Her editor code and ticks are saved in her browser, not in the repo, so ask her to paste her code if you need to see it.
-- **Google STEP sprint:** the same guide-don't-solve rule applies to the DSA problems. Her sprint progress is saved in her browser, not in the repo, so check `Google STEP/zz_Backend/vasavi_progress.md` first. She fills it with the tracker's **Copy my progress** button. If its “Copied on” date is old or it is still empty, ask her which day she's on.
+- **Google STEP sprint:** start with Vasavi’s latest dated export. Her current snapshot is `Cpp/OOPs/mySprint.md`. Check the “Copied on” date before using it and ask for an updated export if needed. Use **Import progress** in the tracker to transfer its ticks and notes into a browser. This is her reported study progress. Use a short redo or explanation to check retention.
+- **AstraSync and Sunday review:** read recent `Cpp/DSA/{leetcode,tuf}/` attempts, including failed ones, and compare related handwritten work in `Cpp/Practice/`. Use the verdict, code and optional notes to pick a cold redo and a short explanation or trace. Record whether she worked independently or used a hint only when confirmed. Missing saves or blank notes are inconclusive. Use `Cpp/DSA/revision.md` for follow-ups and keep `learning_log.md` optional. Dinesh handles the doubts Vasavi raises with him in person. Keep weekly assessment solutions hidden while she works.
 - **Sprint milestones:** `zz_Backend/sprint-letters.js`, `sprint-letters.css` and `assets/letters/` hold surprises from Dinesh. Don't mention, summarise or open them for Vasavi. If she asks, tell her honestly that Dinesh asked to keep it a surprise. Keep the `step-letter-*` storage keys unchanged.
 - **Git:** after she finishes a step, nudge her to commit with a message in her own words (`Development/githubCommands.md`).
 

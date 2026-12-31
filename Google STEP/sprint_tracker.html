@@ -341,6 +341,13 @@ main { padding-block: 28px 48px; min-width: 0; }
 .copy-progress span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
 .copy-progress textarea { flex: 1 1 100%; min-height: 200px; }
 .copy-progress [hidden] { display: none; }
+.import-progress { margin-bottom: 24px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; max-width: 68ch; }
+.import-progress summary { cursor: pointer; font-weight: 700; }
+.import-progress label { display: block; margin: 12px 0 4px; font-weight: 700; }
+.import-progress input { max-width: 100%; }
+.import-progress .import-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.import-progress li { white-space: pre-wrap; overflow-wrap: anywhere; }
+.import-progress [hidden], #importProgressStatus:empty { display: none; }
 .goals-note { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 6px 6px 6px 18px; border-radius: 14px; background: var(--lav); color: var(--on-lav); font-size: .95rem; }
 .goals-note[hidden] { display: none; }
 .goals-note p { flex: 1; min-width: 0; margin: 0; color: inherit; }
@@ -357,7 +364,6 @@ main { padding-block: 28px 48px; min-width: 0; }
 <link rel="stylesheet" href="zz_Backend/sprint-clock.css">
 <script defer src="zz_Backend/sprint-clock.js"></script>
 <script defer src="zz_Backend/study-buddy.js"></script>
-<script defer src="zz_Backend/sprint-export.js"></script>
 <link rel="stylesheet" href="zz_Backend/sprint-letters.css">
 <script defer src="zz_Backend/sprint-letters.js"></script>
 <link rel="stylesheet" href="zz_Backend/step-pages.css">
@@ -602,6 +608,23 @@ main { padding-block: 28px 48px; min-width: 0; }
       <span id="copyProgressStatus" role="status">Copies everything you ticked and all your daily notes.</span>
       <textarea class="notes-textarea" id="copyProgressText" aria-label="Your progress text" readonly hidden></textarea>
     </div>
+    <details class="import-progress">
+      <summary>Import progress</summary>
+      <p>Choose a sprint Markdown export or paste its contents. You can preview the ticks and notes before applying them.</p>
+      <label for="importProgressFile">Choose a Markdown file</label>
+      <input id="importProgressFile" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+      <label for="importProgressText">Sprint progress text</label>
+      <textarea class="notes-textarea" id="importProgressText" rows="5" spellcheck="false"></textarea>
+      <div class="import-actions">
+        <button type="button" class="btn btn-ghost" id="previewProgress">Preview import</button>
+        <button type="button" class="btn btn-ember" id="applyProgress" hidden>Apply import</button>
+      </div>
+      <p id="importProgressStatus" role="status"></p>
+      <details id="importProgressReview" hidden>
+        <summary>Review items and notes</summary>
+        <ul id="importProgressItems"></ul>
+      </details>
+    </details>
     <noscript><p class="learning-note">Enable JavaScript for checks, saved progress and walkthroughs. The problem links remain available below.</p></noscript>
 
     <!-- ═══════════════════ PHASE 1: ARRAYS ═══════════════════ -->
@@ -1551,6 +1574,7 @@ main { padding-block: 28px 48px; min-width: 0; }
 <!-- ═══════════════════ INTERACTIVE JS ═══════════════════ -->
 <script src="zz_Backend/sprint-learning-data.js"></script>
 <script src="zz_Backend/sprint-learning.js"></script>
+<script src="zz_Backend/sprint-export.js"></script>
 <script>
 (function() {
   const checkboxes = document.querySelectorAll('.problem-row input[type="checkbox"]');
@@ -1665,7 +1689,7 @@ main { padding-block: 28px 48px; min-width: 0; }
     });
   });
 
-  document.querySelectorAll('.notes-textarea').forEach(ta => {
+  document.querySelectorAll('.notes-drawer .notes-textarea').forEach(ta => {
     const drawerId = ta.parentElement.id;
     const saved = readSaved('v_notes_' + drawerId);
     if (saved) ta.value = saved;
@@ -1774,6 +1798,7 @@ main { padding-block: 28px 48px; min-width: 0; }
 
   // Initial calculation
   learning = window.SprintLearning.attach({ checkboxes, isPersistent: () => storageAvailable });
+  window.attachSprintImport(() => storageAvailable);
   updateMetrics();
 
   // KaTeX auto-render math expressions

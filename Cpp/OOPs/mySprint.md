@@ -1,6 +1,6 @@
 # Vasavi's sprint progress
 
-Copied on 2026-12-31. Done: 52/86. Days with notes: 4.
+Copied on 2026-12-31. Done: 56/86. Days with notes: 4.
 
 ## Day 1: Array Fundamentals & Traversals (3/4)
 
@@ -77,9 +77,16 @@ Copied on 2026-12-31. Done: 52/86. Days with notes: 4.
 - [x] Check if Two Strings are Anagram of Each Other (Easy)
 - [x] Maximum Nesting Depth of the Parentheses (Easy)
 
-## Day 12: Palindromes & Substrings (1/3)
+## Day 11: Conversions & Numerical Strings (3/3)
+
+- [x] Roman Number to Integer (Easy)
+- [x] Integer to Roman (Greedy lookup table) (Medium)
+- [x] Implement Atoi (String to Integer with overflow handling) (Medium)
+
+## Day 12: Palindromes & Substrings (2/3)
 
 - [x] Check if String is Palindrome (Easy)
+- [x] Longest Palindromic Substring (Medium)
 
 ## Day 13: Demystifying Pointers & The Linked Node (4/4)
 

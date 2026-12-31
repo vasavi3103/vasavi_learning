@@ -1,20 +1,20 @@
 # DSA practice
 
-Use this folder for the problems you and Dinesh choose from Striver’s free A2Z sheet. Keep your own attempts here, including unfinished ones.
+Browse AstraSync attempts from [TakeUForward](tuf/) and [LeetCode](leetcode/). Each attempt folder holds the submitted code and its recorded result, date, and optional note. For the winter sprint checklist, see [Vasavi’s snapshot](../OOPs/mySprint.md).
 
-## Find a topic
+## Handwritten practice
 
-- [Arrays](arrays/) — searching, rotation, subarrays and counting
-- [Matrices](matrices/) — spiral traversal and setting rows and columns to zero
-- [Strings](strings/) — anagrams, prefixes, parentheses and word order
-- [Linked lists](linked_lists/) — building, traversing and inserting nodes
-- [Recursion](recursion/) — printing a vector in both directions
+- [Arrays](../Practice/arrays/)
+- [Matrices](../Practice/matrices/)
+- [Strings](../Practice/strings/)
+- [Linked lists](../Practice/linked_lists/)
+- [Recursion](../Practice/recursion/)
 
 Use short filenames like `rotate_left_by_k.cpp`. Keep different approaches in separate files if you want to compare them.
 
 ## Learning records
 
-- [Learning log](learning_log.md) for what you tried and what clicked
+- [Optional learning log](learning_log.md) for reflections you want to keep
 - [Revision](revision.md) for problems to try again
 - [Progress data](progress.json) for future tracking
 - [Assessments](assessments/) for weekly independent practice
