@@ -1,0 +1,14 @@
+{
+  "platform": "TUF",
+  "url": "https://takeuforward.org/practice/dsa/insert-node-before-tail-in-dll",
+  "title": "Insert Node Before Tail In Dll",
+  "language": "cpp",
+  "verdict": "Accepted",
+  "assistance": "Assistance unknown",
+  "confidence": "Confidence unknown",
+  "topic": "",
+  "notes": "",
+  "revision": false,
+  "created": "2027-01-01T10:44:10.591Z",
+  "hash": "72b663ea13160a52bd6f539541602238e031e48764b23b36e56744141135bbc1"
+}
