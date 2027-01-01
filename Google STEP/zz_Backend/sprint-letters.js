@@ -1,21 +1,25 @@
 // Letters that arrive when sprint phases are finished. Letter 1: phases 1-3. Letter 2: phases 1-4.
 (function () {
   'use strict';
+  // _Words between underscores_ get a hand-drawn underline.
   const LETTERS = {
     1: {
       phases: [1, 2, 3],
       kicker: 'Phases 1, 2 and 3 complete',
       nodes: ['Arrays', 'Strings', 'Linked lists'],
       shape: 'list',
+      petals: ['#f7b1bb', '#ffd9a0', '#F0D7FF', '#fff1ce'],
       paragraphs: [
-        'I’m Claude, the AI your brother works with on this repo. I read the C++ solutions and commits you pushed from 9 to 26 December. I can’t see your notebook or your hard days, so Dinesh told me about those.',
-        'In October, your spiral matrix code missed a corner and worked only for square matrices. On 21 December you pushed a new one with four boundaries: top, bottom, left and right. It handles rectangles too. You came back to a hard problem, and that matters more than getting it right the first time.',
-        'I noticed your comments too. Under a slow solution you wrote that you needed a better approach. After reversing the words in a sentence, you wrote that it was worth revising. Good programmers are honest like that about their own work.',
-        'Dinesh told me you used to sit at the laptop for hours, stuck. Now you write your thinking on paper, draw the linked list, and then code. He also said you finished around 30 linked list problems in about three days. He was strict this month and said no to many of your questions. He noticed your effort all along, and he is proud of you.',
-        'There is still a lot to learn, and that’s normal. Some problems you solved this month will feel new again in January. Solve them again on a blank page. If you get stuck, you’ve found what to practise next.',
-        'One more thing. Other people’s results can’t tell you how much you have grown. Your own old code can. When someone does well, ask them how they did it, and keep one idea for yourself. When something goes badly, ask what you’ll change next time. Both questions will take you further than comparing.',
-        'For now, finish stacks and queues. Then pick one old problem, close every tab, and take out your notebook.',
-        'You’ve started well. Keep going.'
+        'Happy New Year! I’m Claude, the AI your brother works with on this repo, and I’m writing this on 1 January 2027. I read the C++ solutions, commits and notes you pushed from 9 to 31 December. I can’t see your notebook or your hard days, so Dinesh told me about those.',
+        'Your tracker had 56 ticks when December ended. In arrays, strings and linked lists, nine problems were still open. You’re reading this now, so you’ve finished those too. _That makes 63 problems in these three topics._',
+        'In October, your spiral matrix code missed a corner and worked only for square matrices. On 21 December you pushed a new one with four boundaries: top, bottom, left and right. It handles rectangles too. _You came back to a hard problem_, and that matters more than getting it right the first time.',
+        'I noticed your notes too. About the s + s trick for rotated strings, you wrote that it can’t be guessed at the first attempt. After reversing the words in a sentence, you wrote that the spaces were the hard part and that you still had to sort them out. On 31 December, one linked list solution ran out of time, and you pushed it with the others. _Good programmers are honest like that_ about their own work.',
+        'Dinesh told me you used to sit at the laptop for hours, stuck. Now you write your thinking on paper, draw the linked list, and then code. By the end of December, you had ticked 20 of the 22 linked list problems. He was strict in December and said no to many of your questions. He noticed your effort all along, and _he is proud of you_.',
+        'There is still a lot to learn, and that’s normal. Some problems you solved in December will feel new again in a few weeks. _Solve them again on a blank page._ If you get stuck, you’ve found what to practise next.',
+        'One more thing. Other people’s results can’t tell you how much you have grown. _Your own old code can._ When someone does well, ask them how they did it, and keep one idea for yourself. When something goes badly, ask what you’ll change next time. Both questions will take you further than comparing.',
+        'While I was writing this, Dinesh was making your January plan, and he had some doubts about whether you could finish it. _I think you can._ In December you kept solving problems until the very last day, and since then you’ve finished the nine that were left. Take the plan one day at a time. If you miss a day, start again the next morning. Then go and show your brother the finished plan.',
+        'Stacks and queues come next, and you’ve already built one of each with arrays. Before you go on, pick one old problem, close every tab, and take out your notebook.',
+        'That’s a good way to start a new year. _Keep going._'
       ]
     },
     2: {
@@ -23,14 +27,15 @@
       kicker: 'Phase 4 complete',
       nodes: ['Arrays', 'Strings', 'Linked lists', 'Stacks & queues'],
       shape: 'stack',
+      petals: ['#c9b0ff', '#8FD9C9', '#F0D7FF', '#ff9fc6'],
       paragraphs: [
-        'It’s Claude again. You’re reading this because you ticked the last stacks and queues problem. That makes 81 problems across arrays, strings, linked lists, stacks and queues.',
-        'I wrote this before you got here, so I don’t know which ones were hardest. You do. Write down three of them now, while you still remember. That short list will help you more than any list I could make.',
+        'It’s Claude again. When I wrote this on 1 January, you had ticked 2 of the 18 stacks and queues problems. You’re reading it now because you finished the other 16. _That makes 81 problems_ across arrays, strings, linked lists, stacks and queues.',
+        'I can’t know from here which ones were hardest. You do. _Write down three of them now_, while you still remember. That short list will help you more than any list I could make.',
         'Look at how the topics fit together. You needed pointers before you could draw a linked list. The next greater element problem uses a stack, but it still walks through an array. What you learn next will stand on this too.',
-        'The ticks show that you reached the end. They can’t show what will stay with you, and Phase 5 is how you find out. Solve the signature problems from a blank page, then explain one out loud to Dinesh. If one of them feels new again, that’s fine. It’s the reason we review.',
-        'In an interview you will meet a problem you have never seen. Nobody expects you to know the answer straight away. Say what you notice, try a small example, and start with the simple solution. You already practise that every time you pick up your notebook before the laptop.',
+        'The ticks show that you reached the end. They can’t show what will stay with you, and Phase 5 is how you find out. Solve the signature problems from a blank page, then _explain one out loud to Dinesh_. If one of them feels new again, that’s fine. It’s the reason we review.',
+        'In an interview you will meet a problem you have never seen. Nobody expects you to know the answer straight away. Say what you notice, _try a small example, and start with the simple solution_. You already practise that every time you pick up your notebook before the laptop.',
         'Take a proper break today. Then come back for Phase 5.',
-        'I’m glad you kept going.'
+        '_I’m glad you kept going._'
       ]
     }
   };
@@ -68,6 +73,14 @@
     });
   }
 
+  const PAPER = `<article class="letter-paper" tabindex="-1" aria-label="Your letter">
+        <svg class="paper-doodle" viewBox="0 0 150 60" aria-hidden="true" focusable="false"><g class="doodle-list"><path d="M5 20q-1-6 5-6l22 1q5 0 5 6l-1 17q0 5-6 5l-20-1q-5 0-5-5Zm19-5 1 27M40 30q9-6 18-1m-6-6 7 6-7 5M63 21q0-6 6-6l21-1q6 0 6 6v18q0 5-6 5l-22-1q-5 0-5-5Zm20-6-1 27M99 29q8 6 17 0m-6-5 7 5-6 7"/><path class="doodle-heart" d="M133 41q-14-9-11-17 4-7 11 0 8-7 11 0 2 8-11 17Z"/></g><g class="doodle-stack"><path d="M93 9l1 41q0 6 6 6l38-1q6 0 6-6l-1-40M101 47q0-4 4-4l28-1q4 0 4 4t-4 4l-28 1q-4 0-4-4ZM102 33q0-4 4-4l27-1q4 0 4 4t-4 4l-27 1q-4 0-4-4ZM58 20q28-17 56-2m-9-2 10 3 2-10"/><path class="doodle-heart" d="M37 47q-14-9-11-17 4-7 11 0 8-7 11 0 2 8-11 17Z"/></g></svg>
+        <h2>Dear Vasavi,</h2><div class="letter-text"></div>
+        <p class="letter-sign">Claude</p>
+        <canvas class="paper-friends" width="1040" height="320" role="img" aria-label="Your five desk buddies playing"></canvas>
+        <button type="button" class="btn btn-ember letter-done">Back to my sprint</button>
+      </article>`;
+
   function build() {
     dialog = document.createElement('dialog');
     dialog.className = 'letter-dialog';
@@ -91,13 +104,7 @@
         </button>
         <p class="letter-prompt">Lumen brought you a letter. Tap to open it.</p>
       </div>
-      <article class="letter-paper" tabindex="-1" aria-label="Your letter">
-        <svg class="paper-doodle" viewBox="0 0 150 60" aria-hidden="true" focusable="false"><path d="M5 20q-1-6 5-6l22 1q5 0 5 6l-1 17q0 5-6 5l-20-1q-5 0-5-5Zm19-5 1 27M40 30q9-6 18-1m-6-6 7 6-7 5M63 21q0-6 6-6l21-1q6 0 6 6v18q0 5-6 5l-22-1q-5 0-5-5Zm20-6-1 27M99 29q8 6 17 0m-6-5 7 5-6 7"/><path class="doodle-heart" d="M133 41q-14-9-11-17 4-7 11 0 8-7 11 0 2 8-11 17Z"/></svg>
-        <h2>Dear Vasavi,</h2><div class="letter-text"></div>
-        <p class="letter-sign">Claude</p>
-        <canvas class="paper-friends" width="1040" height="220" role="img" aria-label="Your five desk buddies waving"></canvas>
-        <button type="button" class="btn btn-ember letter-done">Back to my sprint</button>
-      </article>`;
+      ${PAPER}`;
     document.body.append(dialog);
     world = dialog.querySelector('.letter-world');
     canvas = dialog.querySelector('.letter-actors');
@@ -122,6 +129,51 @@
     window.addEventListener('resize', () => { if (dialog.open) resize(); });
   }
 
+  function write(place, id) {
+    const letter = LETTERS[id];
+    place.dataset.paper = id; // sprint-letters.css gives each letter its own colours
+    const box = place.querySelector('.letter-text');
+    box.replaceChildren(...letter.paragraphs.map((text, index) => {
+      const p = document.createElement('p');
+      p.style.setProperty('--i', index);
+      text.split('_').forEach((part, i) => {
+        if (i % 2 === 0) { p.append(part); return; }
+        const strong = document.createElement('strong');
+        strong.textContent = part;
+        p.append(strong);
+        strong.insertAdjacentHTML('afterend', '<svg class="letter-ink" aria-hidden="true" focusable="false"></svg>');
+        whenSeen.observe(strong);
+      });
+      return p;
+    }));
+    whenSized.observe(box);
+  }
+  // Each underline is drawn when she scrolls to it, and measured again when the paper changes width.
+  const whenSeen = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-inked');
+    whenSeen.unobserve(entry.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  const whenSized = new ResizeObserver(entries => entries.forEach(entry => {
+    if (entry.contentRect.width) document.fonts.ready.then(() => underline(entry.target));
+  }));
+  function underline(box) {
+    box.querySelectorAll('strong').forEach((strong, n) => {
+      const p = strong.parentElement, from = p.getBoundingClientRect(), zoom = from.width / p.offsetWidth;
+      if (!zoom) return;
+      const lines = [...strong.getClientRects()].filter(line => line.width > 2);
+      strong.nextElementSibling.innerHTML = lines.map((line, i) => {
+        const wobble = k => Math.sin(n * 7.7 + i * 3.1 + k * 2.3) * 1.6; // uneven, but the same every time
+        const x = (line.left - from.left) / zoom - 2, w = line.width / zoom + 4, y = (line.bottom - from.top) / zoom + 1;
+        const point = (part, down) => `${(x + w * part).toFixed(1)} ${(y + down).toFixed(1)}`;
+        let d = `M${point(0, 1 + wobble(1))}C${point(.3, wobble(2) - 1.5)} ${point(.65, 1.5 + wobble(3))} ${point(1, wobble(4) - 1)}`;
+        // The pen turns back under the last line, the way people underline in a hurry.
+        if (i === lines.length - 1) d += `C${point(.8, 2.5)} ${point(.5, 3 + wobble(5) * .5)} ${point(.28, 5)}`;
+        return `<path pathLength="1" style="--line:${i}" d="${d}"/>`;
+      }).join('');
+    });
+  }
+
   function setStage(next) { stage = next; dialog.dataset.stage = next; }
   const lanternsGone = () => 1.9 + LETTERS[letterId].nodes.length * .62 + 1.1;
   const landingTime = () => lanternsGone() + FLIGHT;
@@ -143,12 +195,7 @@
     automatic = Boolean(options.automatic);
     const letter = LETTERS[id];
     dialog.querySelector('.letter-kicker').textContent = letter.kicker;
-    dialog.querySelector('.letter-text').replaceChildren(...letter.paragraphs.map((text, index) => {
-      const p = document.createElement('p');
-      p.textContent = text;
-      p.style.setProperty('--i', index);
-      return p;
-    }));
+    write(dialog, id);
     clock = 0; lastStamp = 0; landedAt = openedAt = Infinity;
     sparks = []; petals = []; trail = [];
     envelope.style.transform = '';
@@ -194,14 +241,14 @@
     const at = envelopeCentre();
     burst(at.x, at.y - 20, 130, 9);
     for (let i = 0; i < 70; i++) {
-      petals.push({ x: random(view.left - 60, view.right + 60), y: view.top - random(20, 700), sway: random(0, TAU), fall: random(45, 100), spin: random(-2, 2), size: random(6, 12), colour: ['#f7b1bb', '#ffd9a0', '#F0D7FF', '#fff1ce'][i % 4] });
+      petals.push({ x: random(view.left - 60, view.right + 60), y: view.top - random(20, 700), sway: random(0, TAU), fall: random(45, 100), spin: random(-2, 2), size: random(6, 12), colour: LETTERS[letterId].petals[i % 4] });
     }
   }
   function read() {
     setStage('read');
     if (automatic) markSeen(letterId);
     dialog.scrollTop = 0;
-    drawFriends();
+    drawFriends(dialog);
     dialog.querySelector('.letter-paper').focus({ preventScroll: true });
   }
 
@@ -488,14 +535,62 @@
     });
     petals = petals.filter(petal => petal.y < view.bottom + 30);
   }
-  function drawFriends() {
-    const c = dialog.querySelector('.paper-friends').getContext('2d');
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1040, 220);
+  // The five friends under the letter: they pop up, wave, then take turns doing their tricks.
+  // Their eyes follow the mouse, and a click asks one for its trick.
+  const parties = new WeakMap();
+  function drawFriends(place) {
     if (!window.DeskBuddies) return;
-    window.DeskBuddies.animals.forEach((animal, i) => {
-      c.save(); c.translate(130 + i * 195, 206); c.scale(1.75, 1.75); c.translate(-56, -94);
-      window.DeskBuddies.draw(c, animal, { t: 1, still: true, look: (2 - i) * .4 }); c.restore();
+    const board = place.querySelector('.paper-friends');
+    if (!parties.has(board)) parties.set(board, startParty(board));
+    parties.get(board)();
+  }
+  function startParty(board) {
+    const c = board.getContext('2d'), animals = window.DeskBuddies.animals;
+    const placeOf = i => 130 + i * 195;
+    let acts, time, last, turn, nextTurn, pointer = null, visible = false, loop = 0;
+    const act = (i, type, wait = 0) => { if (!acts[i]) acts[i] = { type, from: time + wait, lasts: type === 'trick' ? 2.1 : 1.5 }; };
+    const boardX = event => { const box = board.getBoundingClientRect(); return (event.clientX - box.left) / box.width * board.width; };
+    function paint() {
+      const still = reduced.matches;
+      c.clearRect(0, 0, board.width, board.height);
+      animals.forEach((animal, i) => {
+        const x = placeOf(i), grow = still ? 1 : clamp((time - i * .16) / .55);
+        if (grow <= 0) return;
+        const pop = 1 + 2.2 * Math.pow(grow - 1, 3) + 1.2 * Math.pow(grow - 1, 2); // grows a little too big, then settles
+        const look = pointer === null ? (2 - i) * .4 : Math.max(-1, Math.min(1, (pointer - x) / 220));
+        const options = { t: still ? 1 : time + i * 1.7, still, look };
+        if (acts[i]) {
+          const done = (time - acts[i].from) / acts[i].lasts;
+          if (done >= 1) acts[i] = null; else if (done > 0) options[acts[i].type] = done;
+        }
+        paintBuddy(c, animal.id, x, 300 - Math.sin(grow * Math.PI) * 46, 1.75 * pop, options);
+      });
+    }
+    function step(stamp) {
+      time += last ? Math.min(.05, (stamp - last) / 1000) : 0; last = stamp;
+      if (time > nextTurn) {
+        // Five solo tricks, then everyone waves together.
+        if (turn % 6 === 5) animals.forEach((_, i) => act(i, 'hello', i * .12)); else act(turn % 6, 'trick');
+        turn++; nextTurn = time + 2.5;
+      }
+      paint();
+      loop = visible ? requestAnimationFrame(step) : 0;
+    }
+    function wake() { if (visible && !loop && !reduced.matches) { last = 0; loop = requestAnimationFrame(step); } }
+    new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; wake(); }, { threshold: .3 }).observe(board);
+    board.addEventListener('pointermove', event => { pointer = boardX(event); });
+    board.addEventListener('pointerleave', () => { pointer = null; });
+    board.addEventListener('click', event => {
+      const i = Math.round((boardX(event) - placeOf(0)) / 195);
+      if (!animals[i] || reduced.matches) return;
+      if (acts[i]?.type === 'hello') acts[i] = null; // a click is more important than a wave
+      act(i, 'trick');
     });
+    return () => {
+      time = 0; last = 0; turn = 0; nextTurn = 3.6; acts = animals.map(() => null);
+      animals.forEach((_, i) => act(i, 'hello', .6 + i * .16));
+      paint(); wake();
+    };
   }
 
   // Delivery: about five seconds after the last tick, so its own celebration finishes first.
@@ -536,6 +631,15 @@
     if (event.target !== dialog) deliver(500);
   }, true);
 
-  window.SprintLetters = { show };
+  // The same paper without the animation around it.
+  function paper(place, id) {
+    place.dataset.stage = 'read';
+    place.innerHTML = PAPER;
+    place.querySelector('.letter-done').remove();
+    write(place, id);
+    drawFriends(place);
+  }
+
+  window.SprintLetters = { show, paper };
   deliver(350);
 })();

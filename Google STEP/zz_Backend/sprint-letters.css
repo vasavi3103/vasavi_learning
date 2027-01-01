@@ -1,5 +1,14 @@
 /* Letters delivered by the sprint tracker. The clearing is always night; the paper is always cream. */
 @font-face { font-family: "Letter Hand"; src: url("../../assets/letters/caveat.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+/* Letter 1 is warm cream and teal. Letter 2 is lavender and plum. */
+[data-paper] {
+  --paper: #FFFBE9; --paper-corner: #f3d9a8; --paper-edge: #d9b98a; --paper-glow: #ffc46b; --pen: #034F46; --doodle: #0A5F55; --heart: #ffc9a0; --heart-line: #c4513a; --ink-line: #E8743B;
+  --env-1: #fff0d2; --env-2: #f0c98f; --env-3: #fff6e3; --env-4: #f7d7a3; --env-line: #c99a5b; --env-back: #b98a55; --env-name: #6b3a24; --seal: #c4513a; --seal-edge: #a83a2a; --seal-ring: #8d2c20; --seal-star: #ffd9a0;
+}
+[data-paper="2"] {
+  --paper: #F8F2FF; --paper-corner: #c9b0ff; --paper-edge: #b79be0; --paper-glow: #b79bff; --pen: #55278F; --doodle: #6B3FA8; --heart: #ffb3d1; --heart-line: #c2367a; --ink-line: #D6418A;
+  --env-1: #efe4ff; --env-2: #c3a6ee; --env-3: #f8f2ff; --env-4: #d6c0f7; --env-line: #8d68c4; --env-back: #8462b5; --env-name: #4a2380; --seal: #1f8f83; --seal-edge: #14695f; --seal-ring: #0d4f47; --seal-star: #d9fff3;
+}
 body.letter-open { overflow: hidden; }
 .letter-again { margin-top: 24px; min-height: 44px; }
 
@@ -37,20 +46,29 @@ body.letter-open { overflow: hidden; }
 
 .envelope {
   position: absolute; left: 50%; top: 50%; width: min(320px, 72vw); aspect-ratio: 8 / 5; margin: calc(min(320px, 72vw) * -.3125) 0 0 calc(min(320px, 72vw) * -.5);
-  padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; visibility: hidden; perspective: 900px; filter: drop-shadow(0 0 26px #ffc46b77) drop-shadow(0 14px 16px #0007);
+  padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; visibility: hidden; perspective: 900px; filter: drop-shadow(0 0 26px color-mix(in srgb, var(--paper-glow) 47%, transparent)) drop-shadow(0 14px 16px #0007);
 }
 .envelope[style*="translate"], [data-stage="envelope"] .envelope, [data-stage="opening"] .envelope { visibility: visible; }
 [data-stage="envelope"] .envelope { pointer-events: auto; animation: letter-land .7s ease-out, letter-float 3.8s .7s ease-in-out infinite; }
 [data-stage="read"] .envelope { visibility: visible; opacity: 0; transition: opacity .45s; }
 .envelope > span { position: absolute; }
 .envelope svg { display: block; width: 100%; height: 100%; }
-.env-back { z-index: 0; inset: 0; border-radius: 12px; background: #b98a55; }
+.env-back { z-index: 0; inset: 0; border-radius: 12px; background: var(--env-back); }
 .env-sheet {
   z-index: 2; inset: 7% 6% 6%; border-radius: 6px; background: repeating-linear-gradient(#FFFDF0 0 15px, #dfe3dc 15px 16px);
   transition: transform .95s .7s cubic-bezier(.3, .9, .4, 1);
 }
 .env-front { z-index: 3; inset: 0; }
-.env-front b { position: absolute; left: 0; right: 0; bottom: 5%; color: #6b3a24; font: 700 1.45rem/1 "Letter Hand", cursive; }
+.env-front b { position: absolute; left: 0; right: 0; bottom: 5%; color: var(--env-name); font: 700 1.45rem/1 "Letter Hand", cursive; }
+#envPaper stop:first-child { stop-color: var(--env-1); }
+#envPaper stop:last-child { stop-color: var(--env-2); }
+#envFlap stop:first-child { stop-color: var(--env-3); }
+#envFlap stop:last-child { stop-color: var(--env-4); }
+.env-front path[fill="none"], .env-flap path { stroke: var(--env-line); }
+.env-seal path:first-child { fill: var(--seal-edge); }
+.env-seal circle { fill: var(--seal); }
+.env-seal circle + circle { fill: none; stroke: var(--seal-ring); }
+.env-seal circle + path { fill: var(--seal-star); }
 .env-flap { z-index: 4; inset: 0 0 38%; transform-origin: top; transition: transform .65s .15s ease-in-out, z-index 0s .47s; }
 .env-seal { z-index: 5; left: 50%; top: 55%; width: 70px; height: 70px; margin: -35px 0 0 -35px; filter: drop-shadow(0 3px 3px #0005); transition: transform .4s, opacity .4s; }
 .envelope:hover .env-seal { transform: scale(1.1) rotate(8deg); }
@@ -60,21 +78,33 @@ body.letter-open { overflow: hidden; }
 
 .letter-paper {
   position: relative; display: none; width: min(40rem, calc(100vw - 32px)); margin: 76px auto 60px; padding: clamp(26px, 6vw, 56px);
-  border-radius: 6px; color: #1A1A1A; box-shadow: 0 0 90px #ffc46b55, 0 26px 60px #0009;
-  background: radial-gradient(circle at 12% 8%, #fff9 0, #fff0 40%), radial-gradient(circle at 100% 100%, #f3d9a855 0, #f3d9a800 45%), #FFFBE9;
+  border-radius: 6px; color: #1A1A1A; box-shadow: 0 0 90px color-mix(in srgb, var(--paper-glow) 33%, transparent), 0 26px 60px #0009;
+  background: radial-gradient(circle at 12% 8%, #fff9 0, #fff0 40%), radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--paper-corner) 33%, transparent) 0, transparent 45%), var(--paper);
 }
-.letter-paper::before { content: ""; position: absolute; inset: 12px; border: 1.5px dashed #d9b98a; border-radius: 4px; pointer-events: none; }
+.letter-paper::before { content: ""; position: absolute; inset: 12px; border: 1.5px dashed var(--paper-edge); border-radius: 4px; pointer-events: none; }
 .letter-paper:focus { outline: none; }
 [data-stage="read"] .letter-paper { display: block; animation: letter-unfold 1s cubic-bezier(.2, .9, .3, 1) both; }
-.paper-doodle { display: block; width: 150px; margin: 0 0 12px auto; fill: none; stroke: #0A5F55; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.doodle-heart { fill: #ffc9a0; stroke: #c4513a; }
-.letter-paper h2 { margin: 0 0 20px; color: #034F46; font: 700 clamp(2.3rem, 8vw, 3.1rem)/1.1 "Letter Hand", cursive; }
+.paper-doodle { display: block; width: 150px; margin: 0 0 12px auto; fill: none; stroke: var(--doodle); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.doodle-heart { fill: var(--heart); stroke: var(--heart-line); transform-box: fill-box; transform-origin: center; animation: letter-beat 1.7s ease-in-out infinite; }
+.doodle-stack, [data-paper="2"] .doodle-list { display: none; }
+[data-paper="2"] .doodle-stack { display: inline; }
+.letter-paper h2 { margin: 0 0 20px; color: var(--pen); font: 700 clamp(2.3rem, 8vw, 3.1rem)/1.1 "Letter Hand", cursive; }
 .letter-paper p { max-width: none; margin: 0 0 1.1em; color: #1A1A1A; font-size: 1.08rem; line-height: 1.7; }
 [data-stage="read"] .letter-text p { animation: letter-line .7s calc(.5s + var(--i) * .16s) ease both; }
-.letter-paper .letter-sign { margin: 26px 0 6px; color: #034F46; font: 700 2.5rem/1.1 "Letter Hand", cursive; }
-.paper-friends { display: block; width: 100%; height: auto; margin-bottom: 24px; }
+.letter-text p { position: relative; isolation: isolate; }
+.letter-text strong { font-weight: 700; }
+.letter-ink { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.letter-ink path {
+  fill: none; stroke: var(--ink-line); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset .8s calc(.7s + var(--line) * .6s) ease-in-out, opacity .1s calc(.7s + var(--line) * .6s);
+}
+.is-inked + .letter-ink path { stroke-dashoffset: 0; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .letter-ink path { transition: none; } .doodle-heart { animation: none; } }
+.letter-paper .letter-sign { margin: 26px 0 6px; color: var(--pen); font: 700 2.5rem/1.1 "Letter Hand", cursive; }
+.paper-friends { display: block; width: 100%; height: auto; margin: -34px 0 24px; cursor: pointer; }
 .letter-paper .btn { min-height: 48px; }
 
+@keyframes letter-beat { 0%, 50%, 100% { transform: none; } 12%, 36% { transform: scale(1.18); } 24% { transform: scale(1.02); } }
 @keyframes letter-in { from { opacity: 0; } }
 @keyframes letter-land { 35% { transform: translateY(12px) scale(1.04, .95); } 70% { transform: translateY(-5px) scale(.99, 1.02); } }
 @keyframes letter-float { 50% { transform: translateY(-8px) rotate(.7deg); } }
