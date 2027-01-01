@@ -72,7 +72,13 @@
       leftToday ? count(leftToday, unit) + " left today" : lateLeft ? "Today is done, " + lateLeft + " pending" : "Today is done!";
     $("ctaText").textContent = $("ctaFinaleText").textContent = cta;
     $("ctaMain").href = $("ctaFinale").href = "sprint_tracker.html#status-d" + current;
-    $("finaleText").textContent = finished ? "All 24 days done. Try one favourite from memory this week." :
+    // From 9 January 2027 (India) the tracker opens the semester's 100 questions, as in sprint-entry.js.
+    const semester = Date.now() >= Date.UTC(2027, 0, 8, 18, 30);
+    if (semester) {
+      $("ctaText").textContent = $("ctaFinaleText").textContent = "Open the semester 100";
+      $("ctaMain").href = $("ctaFinale").href = "sprint_tracker.html";
+    }
+    $("finaleText").textContent = semester ? "Next up, 100 questions through the second semester." : finished ? "All 24 days done. Try one favourite from memory this week." :
       done ? "Next up, Day " + current + " · " + PHASES[phaseOf(current)].name : "Day 1 starts with four array problems.";
 
     $("stepNow").className = done ? "step is-done" : "step is-here";

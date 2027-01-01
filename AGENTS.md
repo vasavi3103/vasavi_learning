@@ -38,7 +38,7 @@ Vasavi Files/
 │       └── html_css_guide.html ← How the web works, HTML, CSS, revision: demos, live editors, challenges, cheat sheets, glossary, interview lines (Parts 1–4 ready)
 ├── Google STEP/
 │   ├── README.html            ← Visual guide to Google STEP (pipeline, life, perks)
-│   ├── sprint_tracker.html    ← Interactive 24-day winter DSA sprint tracker
+│   ├── sprint_tracker.html    ← Winter sprint, then the semester’s 100 questions from 9 January 2027
 │   ├── data_structures.html   ← Main page: pick a data structure to learn by hand
 │   ├── zz_Backend/structures/ ← One page per data structure (linked_list.html, arrays.html), and hub.css, hub.js
 │   ├── zz_Backend/            ← Tracker scripts and styles, mentor guide, vasavi_progress.md (her pasted progress)
@@ -86,6 +86,7 @@ Vasavi Files/
 - **Dice Roll:** it's her induction project, and code she can't explain counts against her. Any web snippet you show her uses the same plain style as her project: short names, no frameworks or CDNs, no features beyond what the task asks. For a practice task, point her to the ✓/✗ hint in the check panel first. Never paste from the `<details>` answers in `practice.md`; she types everything herself.
 - **Web Dev Guide:** the challenges in `Development/Web Dev Guide/html_css_guide.html` tick themselves as she types. When she's stuck on one, point her to the guide's own "Show a hint" button first, then add a hint of your own. Her editor code and ticks are saved in her browser, not in the repo, so ask her to paste her code if you need to see it.
 - **Google STEP sprint:** start with Vasavi’s latest dated export. Her current snapshot is `Cpp/OOPs/mySprint.md`. Check the “Copied on” date before using it and ask for an updated export if needed. Use **Import progress** in the tracker to transfer its ticks and notes into a browser. This is her reported study progress. Use a short redo or explanation to check retention.
+- **Semester sprint:** from 9 January 2027 the tracker opens the semester’s 100 questions. Ask Vasavi for her **Copy status for a check-in** text, because ticks and learning notes stay in her browser. See “Semester sprint” below before changing anything.
 - **AstraSync and Sunday review:** read recent `Cpp/DSA/{leetcode,tuf}/` attempts, including failed ones, and compare related handwritten work in `Cpp/Practice/`. Use the verdict, code and optional notes to pick a cold redo and a short explanation or trace. Record whether she worked independently or used a hint only when confirmed. Missing saves or blank notes are inconclusive. Use `Cpp/DSA/revision.md` for follow-ups and keep `learning_log.md` optional. Dinesh handles the doubts Vasavi raises with him in person. Keep weekly assessment solutions hidden while she works.
 - **Sprint milestones:** `zz_Backend/sprint-letters.js`, `sprint-letters.css` and `assets/letters/` hold surprises from Dinesh. Don't mention, summarise or open them for Vasavi. If she asks, tell her honestly that Dinesh asked to keep it a surprise. Keep the `step-letter-*` storage keys unchanged.
 - **Git:** after she finishes a step, nudge her to commit with a message in her own words (`Development/githubCommands.md`).
@@ -98,6 +99,19 @@ Vasavi Files/
 - Authored guides also use `data-guide-ui` on `<html>`, `assets/guide-ui.css` and `assets/guide-theme.js` as documented in Design.md. Reuse those assets for theme icons and shared UI behavior instead of copying theme implementations into new guides.
 - The design was originally extracted from `Development/Dice Roll/prep/study_guide.html`.
 
+## Semester sprint
+
+Dinesh approved these rules on 2027-01-01. Files are in `Google STEP/zz_Backend/`.
+
+- **Questions:** `semester-sprint-questions.js` holds the 100 in the order they are suggested. Leave out anything Vasavi finished in the winter sprint (those are under `solved`). Recursion comes near the end and trees come last. Keep the total at 100.
+- **Sundays are for revision,** with no new questions. Dinesh picks each set. Add it under `sundays`, for example `"2027-01-10": ["two-sum", "reverse-a-ll"]`, with ids from `solved` or `questions`.
+- **After changing questions or hours,** check that following only the daily suggestions still reaches all 100 by 30 April. The midsem weeks stay empty.
+- **Two sprints, one page:** `sprint-entry.js` picks the view by date. The semester view is the `#semester-view` template in `sprint_tracker.html`, run by `semester-sprint.js` and `semester-sprint.css`. It reuses the winter page’s nav, drawings, timer and help dialog, and the shared `step-pages.css`, `step-scene.js`, `step-motion.*` and `study-buddy.*`. Change shared parts there, never in a second copy.
+- **Links:** only `#practice` and `#study-timer` stay in the semester view. Any other `#` link opens the winter sprint, so add new semester anchors to the list in `sprint-entry.js`.
+- **Pop-ups** close when you click outside them. An unsaved learning note must still be there when she opens it again.
+- **Saved data:** keep the key `vasavi-semester-sprint-spring-2027-v1` and the winter keys unchanged.
+- **Dinesh’s preview:** `Google STEP/dinesh_preview_sprintTracker.html` is a gitignored copy of the tracker with a clock for trying other dates. After editing the tracker page, make the same edit there.
+
 ## Data structures by hand (🚧 the main job now)
 
 Dinesh made this the main job on 2026-12-29. Every data structure gets a page like the linked list one: Vasavi moves it by hand, checks it, then writes the C++.
@@ -105,7 +119,7 @@ Dinesh made this the main job on 2026-12-29. Every data structure gets a page li
 **Where things go**
 - `Google STEP/data_structures.html` lists every structure. It is the only one of these pages in that folder, because Dinesh wants the folder clean.
 - Each structure's page, styles and scripts go in `Google STEP/zz_Backend/structures/`. Paths there start with `../../../assets/` and `../step-palette.css`. The link at the top left goes back to `../../data_structures.html`.
-- Do not tie these pages to the sprint tracker. A January tracker may replace it in a few weeks.
+- Do not tie these pages to the sprint tracker.
 - To open a structure on the main page, turn its `<li class="tile">` into the same `<a class="tile is-open">` as Linked lists, with its `data-topic` and its number of tasks.
 - `progress.js` keeps one record for all structures, `ds-progress-v1`: ticks for each task (`hands` and `code`) and the last open task. Every page calls `Progress.visit()` and `Progress.mark()`. **Continue learning** on the main page reads the last open task.
 - Desktop only. Dinesh said on 2026-12-29 not to spend work on phone layouts here, because Vasavi will use a laptop.

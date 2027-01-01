@@ -157,6 +157,7 @@
   }
 
   // Match the CSS background exactly, whatever crop the current screen width uses.
+  let cleared = true; // Resizing a canvas clears it, so it needs one new frame even behind a dialog.
   function measure() {
     const style = getComputedStyle(hero, "::before");
     const [px, py] = style.backgroundPosition.split(",").pop().trim().split(" ").map(value => parseFloat(value) / 100);
@@ -169,6 +170,7 @@
       canvas.width = Math.round(box.w * quality);
       canvas.height = Math.round(box.h * quality);
     }
+    cleared = true;
     gl.viewport(0, 0, paint.width, paint.height);
     gl.uniform4f(spots.view, box.w / (W * box.sx), box.h / (H * box.sy), -box.x / (W * box.sx), -box.y / (H * box.sy));
   }
@@ -298,7 +300,7 @@
     frame = 0;
     if (stopped || !visible || document.hidden) return;
     frame = requestAnimationFrame(draw);
-    if (document.querySelector("dialog[open]")) { last = now; return; }
+    if (!cleared && document.querySelector("dialog[open]")) { last = now; return; }
     const gap = (now - last) / 1000, step = Math.min(gap, .05);
     last = now;
     time += step;
@@ -328,6 +330,7 @@
     gl.uniform2f(spots.pointer, look.x * 15 + Math.sin(time * .22) * 3, look.y * 7);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     drawAir(step);
+    cleared = false;
     scene.classList.add("is-live");
   }
   function wake() { if (!frame && !stopped) { last = performance.now(); frame = requestAnimationFrame(draw); } }

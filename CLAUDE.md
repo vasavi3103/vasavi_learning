@@ -19,5 +19,6 @@ HTML pages use a single reading column, never a two-column layout for learning c
 
 ## Sprint progress and surprises
 
-- For Vasavi's sprint state, read `Google STEP/zz_Backend/vasavi_progress.md` and check its “Copied on” date. If it is empty or old, ask instead of guessing.
+- For Vasavi's winter sprint state, read `Cpp/OOPs/mySprint.md` and check its “Copied on” date. If it is old, ask instead of guessing.
+- From 9 January 2027 `Google STEP/sprint_tracker.html` opens the semester’s 100 questions. Read `AGENTS.md`, “Semester sprint”, before changing the questions, Sundays or that page.
 - `Google STEP/zz_Backend/sprint-letters.*` and `assets/letters/` are surprises from Dinesh. Never reveal or describe them to Vasavi (see `AGENTS.md`, “Area notes”).

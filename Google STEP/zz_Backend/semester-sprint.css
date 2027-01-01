@@ -1,0 +1,83 @@
+/* The semester view of the sprint tracker. The nav, hero, progress card, timer, help and footer
+   use the shared STEP styles. Everything here belongs to the practice panels and dialogs. */
+.semester .hero-in { min-height: clamp(330px, 26vw, 430px); padding: 34px 0 54px; }
+.semester .hero-tracker progress {
+  grid-column: 2; width: 100%; height: 8px; appearance: none; border: 0; border-radius: 99px; background: var(--border); overflow: hidden;
+}
+.semester .hero-tracker progress::-webkit-progress-bar { background: var(--border); }
+.semester .hero-tracker progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
+.semester .hero-tracker progress::-moz-progress-bar { background: var(--accent); }
+.semester .wrap { width: min(90vw, 900px); margin-inline: auto; }
+.semester main { padding: 24px 0 28px; }
+.semester .foot { margin-top: 0; }
+
+.semester :is(.panel, #calendar, #reflectionDialog) {
+  & h2, & h3 { margin: 0 0 .4rem; }
+  & h3 { font-size: 1.17rem; }
+  & p { margin: .4rem 0 .85rem; max-width: 68ch; }
+  & button, & .solve {
+    font: 700 1rem/1.3 var(--font-body); border: 1px solid var(--border); border-radius: 99px; padding: 7px 13px; min-height: 44px;
+    background: var(--surface); color: var(--ink); cursor: pointer;
+  }
+  & button:hover, & .solve:hover { border-color: var(--accent); }
+  & button[aria-pressed="true"] { background: var(--lav); color: var(--on-lav); border-color: var(--accent); }
+  & button:disabled { opacity: .65; cursor: default; }
+  & .solve { display: inline-flex; align-items: center; text-decoration: none; color: var(--accent); }
+  & :is(.gold, .solve.gold) { background: var(--ember); color: var(--on-ember); border-color: var(--ember); }
+  & :is(input[type="number"], textarea) {
+    font: inherit; min-width: 0; min-height: 44px; padding: 6px 8px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+  }
+  & textarea { width: 100%; }
+  & summary { cursor: pointer; font-weight: 700; }
+}
+.semester .panel {
+  background: var(--surface); padding: clamp(14px, 3vw, 23px); border: 1px solid var(--border);
+  border-radius: 18px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 12px;
+}
+.semester .overview { display: flow-root; }
+.semester :is(#calendar, #reflectionDialog) {
+  width: min(480px, calc(100% - 24px)); padding: 20px; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--ink); box-shadow: 0 24px 80px #0005;
+}
+.semester :is(#calendar, #reflectionDialog)::backdrop { background: #101b19b8; backdrop-filter: blur(4px); }
+.bar, .actions, .switcher { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+.switcher, .actions { justify-content: flex-start; }
+.switcher { margin: 10px 0 14px; }
+.muted { color: var(--muted); }
+.semester #searchBox { margin-bottom: 12px; }
+.semester .search-input { min-height: 44px; font-size: 1rem; }
+.months { clear: both; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin: 10px 0 16px; }
+.month { padding: 6px 8px; border-radius: 9px; background: var(--lav); color: var(--on-lav); }
+.month strong, .month span { display: block; }
+.question { display: flex; gap: 8px 13px; align-items: center; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.question-info { flex: 1 1 280px; min-width: 0; font-weight: 700; display: flex; align-items: center; gap: 9px; }
+.question-info input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
+.question-info .meta { display: block; color: var(--muted); font-size: .88rem; font-weight: 400; }
+.question .actions { gap: 6px; }
+.optional-pill { display: inline-block; vertical-align: .09em; border-radius: 99px; padding: 2px 8px; margin-inline-start: 3px; color: var(--on-lav); background: var(--lav); font-size: .75rem; line-height: 1.3; font-weight: 700; }
+.completed-list, .sunday-saved { margin-top: 16px; }
+.completed-list h3, .completed-list .question-info > span { color: var(--muted); }
+.completion-note { flex: 1 1 100%; margin-inline: 28px 0; color: var(--muted); font-size: .9rem; }
+.completion-note p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.queue-meta { margin: 0 0 6px; }
+.daily-notes, .timetable { margin-top: 14px; }
+.daily-notes textarea, #copyText { margin-top: 8px; }
+.timetable .slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; margin: 10px 0; }
+.timetable label { display: grid; gap: 4px; font-size: .9rem; }
+.timetable input { width: 100%; }
+.calendar-nav { margin: 12px 0; flex-wrap: nowrap; }
+.semester .calendar-nav button { min-width: 44px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.semester .calendar-grid button { min-width: 0; padding: 3px 0; border-radius: 9px; }
+.calendar-grid [aria-current="date"] { outline: 2px solid var(--accent); outline-offset: -3px; }
+.calendar-weekday { text-align: center; font-size: .82rem; color: var(--muted); }
+.calendar-key { font-size: .9rem; margin-top: 10px; }
+#reflectionNote { display: block; margin-top: 6px; }
+#reflectionForm .actions { margin-top: 12px; }
+:is(#status, #copyStatus, #timetableStatus, #reflectionError):empty { display: none; }
+@media (max-width: 760px) { .semester .hero-in { min-height: 0; padding: 30px 0 57vw; } }
+@media (max-width: 510px) {
+  .months { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .question-info { flex-basis: 100%; }
+}

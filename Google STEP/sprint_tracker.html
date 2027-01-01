@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Vasavi's 24-Day Winter DSA Sprint Tracker · IIT Indore</title>
+<script src="zz_Backend/sprint-entry.js"></script>
 <script src="../assets/guide-theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link data-winter-style rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
 :root {
   --bg: #FFFFEB;
@@ -357,20 +356,16 @@ main { padding-block: 28px 48px; min-width: 0; }
 </style>
 <link rel="stylesheet" href="../assets/selection.css">
 <link rel="stylesheet" href="../assets/guide-ui.css">
-<link rel="stylesheet" href="zz_Backend/sprint-learning.css">
+<link data-winter-style rel="stylesheet" href="zz_Backend/sprint-learning.css">
 <!-- Today's study buddy: a different Desk Buddies pet each day, plus the 5-hourly session check-in. -->
 <link rel="stylesheet" href="zz_Backend/study-buddy.css">
-<script defer src="../assets/desk-buddies/animals.js"></script>
 <link rel="stylesheet" href="zz_Backend/sprint-clock.css">
-<script defer src="zz_Backend/sprint-clock.js"></script>
-<script defer src="zz_Backend/study-buddy.js"></script>
-<link rel="stylesheet" href="zz_Backend/sprint-letters.css">
-<script defer src="zz_Backend/sprint-letters.js"></script>
+<link data-winter-style rel="stylesheet" href="zz_Backend/sprint-letters.css">
 <link rel="stylesheet" href="zz_Backend/step-pages.css">
 <link rel="stylesheet" href="zz_Backend/step-motion.css">
 <link rel="stylesheet" href="zz_Backend/step-palette.css">
-<script defer src="zz_Backend/step-scene.js"></script>
-<script defer src="zz_Backend/step-motion.js"></script>
+<link id="semester-style" rel="stylesheet" href="zz_Backend/semester-sprint.css" media="not all">
+<style>html[data-sprint-view="semester"] body:not(.semester) { visibility: hidden; }</style>
 </head>
 <body class="edition tracker">
 
@@ -572,6 +567,7 @@ main { padding-block: 28px 48px; min-width: 0; }
       <button type="button" id="goalsNoteClose" aria-label="Close this note"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </aside>
     <script>
+if (document.documentElement.dataset.sprintView !== "semester")
     (function () {
       const note = document.getElementById('goalsNote');
       const key = 'step-january-note-v1';
@@ -1576,6 +1572,7 @@ main { padding-block: 28px 48px; min-width: 0; }
 <script src="zz_Backend/sprint-learning.js"></script>
 <script src="zz_Backend/sprint-export.js"></script>
 <script>
+if (document.documentElement.dataset.sprintView !== "semester")
 (function() {
   const checkboxes = document.querySelectorAll('.problem-row input[type="checkbox"]');
   let learning;
@@ -1821,5 +1818,117 @@ main { padding-block: 28px 48px; min-width: 0; }
 })();
 </script>
 
+
+<template id="semester-view">
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="eyebrow">Vasavi’s second semester</p>
+      <h1>100 questions,<br><span>your schedule</span></h1>
+      <p class="lede">Pick what fits today. Unfinished questions carry forward. Sundays are for revision.</p>
+      <div class="hero-nav">
+        <a href="#practice">Today’s questions</a>
+        <a href="stl_essentials.html">STL essentials</a>
+        <a href="?view=winter">Winter sprint</a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="hero-tracker">
+  <div class="hero-sub">Semester progress</div>
+  <div class="hero-pct" id="progressPct">0%</div>
+  <progress id="progress" max="100" value="0" aria-label="Completed semester questions"></progress>
+  <div class="hero-metrics">
+    <div><div class="h-stat">All questions</div><div class="h-val" id="progressText">0 / 100 done</div></div>
+    <div><div class="h-stat" id="stageName">January</div><div class="h-val" id="stageText">0 / 26 done</div></div>
+  </div>
+</div>
+<main class="wrap">
+  <section class="panel" id="practice" aria-labelledby="practiceHeading">
+    <div class="bar">
+      <h2 id="practiceHeading">Practice queue</h2>
+      <button type="button" id="showCalendar" aria-haspopup="dialog">Choose day</button>
+    </div>
+    <nav class="switcher" aria-label="Practice views">
+      <button type="button" data-view="today" aria-pressed="true">Today</button>
+      <button type="button" data-view="catchup" aria-pressed="false">Catch up</button>
+      <button type="button" data-view="review" aria-pressed="false">Saved to revisit</button>
+      <button type="button" data-view="all" aria-pressed="false">All 100</button>
+    </nav>
+    <div class="search-input-wrap" id="searchBox" hidden>
+      <span class="search-icon"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
+      <input type="search" class="search-input" id="searchInput" aria-label="Search the 100 questions" placeholder="Search questions (e.g. stack, tree, Codeforces)...">
+    </div>
+    <div id="planner"></div>
+    <div id="questionList"></div>
+    <p id="status" role="status"></p>
+    <details class="daily-notes">
+      <summary>Notes for this day</summary>
+      <textarea id="notes" rows="3" aria-label="Notes for the selected day" placeholder="What clicked? What would you try again?"></textarea>
+    </details>
+    <details class="timetable">
+      <summary>Adjust timetable</summary>
+      <div id="timetableFields"></div>
+      <p id="timetableStatus" role="status"></p>
+    </details>
+  </section>
+  <section class="panel overview" aria-labelledby="overviewHeading">
+    <svg class="chapter-art" viewBox="0 0 96 96" focusable="false" aria-hidden="true"><use href="#sk-review"/></svg>
+    <h2 id="overviewHeading">Semester milestones</h2>
+    <div class="months" id="months" aria-label="Monthly milestone progress"></div>
+    <p class="muted">These checkpoints group topics into stages. Finish individual questions whenever you’re ready.</p>
+    <p>Use All 100 to browse this semester’s list. For extra practice, see <a href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet">Striver’s A2Z sheet</a> or the <a href="https://codeforces.com/problemset">Codeforces problemset</a>.</p>
+    <p class="muted">Midsem weeks are protected per <a href="https://academic.iiti.ac.in/Document/2026/2026-27_Academic_Calendar%20-16-06-2026.pdf#page=4">IIT Indore’s published spring calendar</a>. Semester progress saves separately from the winter tracker.</p>
+  </section>
+  <details class="panel">
+    <summary>Copy status for a check-in</summary>
+    <p>Copy your progress, completion timestamps and reflections, questions saved to revisit, and daily notes.</p>
+    <button type="button" id="copy">Copy status</button>
+    <textarea id="copyText" readonly hidden rows="8" aria-label="Status to copy"></textarea>
+    <p id="copyStatus" role="status"></p>
+  </details>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p>Curated with pride for Vasavi · CSE 1st Year · IIT Indore</p>
+    <p><a href="README.html">Google STEP Guide</a> · <a href="?view=winter">Winter sprint</a></p>
+  </div>
+</footer>
+<dialog id="reflectionDialog" aria-labelledby="reflectionTitle">
+  <form id="reflectionForm">
+    <h2 id="reflectionTitle">What did you learn or revise?</h2>
+    <p id="reflectionProblem" class="muted"></p>
+    <label for="reflectionNote">What you learned or revised</label>
+    <textarea id="reflectionNote" rows="4" maxlength="1500" required autofocus placeholder="One useful takeaway, an edge case you caught, or what changed in your approach."></textarea>
+    <p id="reflectionError" class="muted" role="status"></p>
+    <div class="actions">
+      <button type="button" id="cancelReflection">Cancel</button>
+      <button type="submit" class="gold">Save and mark done</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="calendar" aria-labelledby="calendarTitle">
+  <div class="bar"><h2 id="calendarTitle">Choose a practice day</h2><button type="button" id="closeCalendar">Close</button></div>
+  <div class="bar calendar-nav">
+    <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
+    <strong id="calendarMonth" aria-live="polite"></strong>
+    <button type="button" id="nextMonth" aria-label="Next month">›</button>
+  </div>
+  <div class="calendar-grid" id="calendarDays"></div>
+  <p class="muted calendar-key">Sundays are for revision. Exam days offer optional practice only.</p>
+</dialog>
+</template>
+
+<template id="winter-extras">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../assets/desk-buddies/animals.js"></script>
+  <script src="zz_Backend/sprint-clock.js"></script>
+  <script src="zz_Backend/study-buddy.js"></script>
+  <script src="zz_Backend/sprint-letters.js"></script>
+  <script src="zz_Backend/step-scene.js"></script>
+  <script src="zz_Backend/step-motion.js"></script>
+</template>
+<script>window.StartSprintView();</script>
 </body>
 </html>
